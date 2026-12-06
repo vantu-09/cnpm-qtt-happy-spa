@@ -1,0 +1,76 @@
+{% extends 'layout/base.html' %}
+{% block title %}Báo cáo tổng quan{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid p-3">
+    <h1 class ='fw-bold text-center'>XEM BÁO CÁO TỔNG QUAN</h1>
+
+    <h5 class="fw-bold mb-2">Tiêu chí chọn lọc</h5>
+
+    <div class="border border-3  p-4 mb-4">
+
+        <form >
+            <div class="row ">
+                <div class="col-md-3">
+                    <label class="form-label fw-bold">Loại báo cáo</label>
+                    <select class="form-select">
+                        <option value="" selected></option>
+                        <option value="revenue">Doanh thu</option>
+                        <option value="service">Dịch vụ</option>
+                        <option value="employee">Nhân viên</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label fw-bold">Thời gian</label>
+                    <input type="date" class="form-control mb-3" id="start" placeholder="dd/mm/yyy" />
+                    <input type="date" class="form-control" placeholder="dd/mm/yyy" />
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label fw-bold">Nhân viên</label>
+                    <select class="form-select">
+                        <option value="" selected></option>
+                        <option value="1">Nhân viên 1</option>
+                        <option value="2">Nhân viên 2</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label fw-bold">Dịch vụ</label>
+                    <select class="form-select">
+                        <option value="" selected></option>
+                        <option value="1">Chăm sóc da</option>
+                        <option value="2">Massage</option>
+                    </select>
+                </div>
+
+            </div>
+        </form>
+
+    </div>
+
+
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <h5 class="fw-bold mb-0"> Biểu đồ thống kê</h5>
+        <div class="d-flex gap-3">
+            <button type="button" class="btn btn-brand">Xem thống kê</button>
+            <button type="button" class="btn btn-brand">Xuất báo cáo (PDF/Excel)</button>
+        </div>
+    </div>
+
+    <div class="border border-3 mb-4 p-3" style="height: 175px;">
+<!--        Biểu đồ-->
+    </div>
+
+
+
+    <h5 class="fw-bold mb-2">Bảng dữ liệu chi tiết</h5>
+    <div class="border border-3 p-3" style="min-height: 220px;">
+
+<!--        Bảng dl-->
+
+    </div>
+</div>
+{% endblock %}
