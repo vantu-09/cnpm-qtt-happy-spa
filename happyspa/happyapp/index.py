@@ -24,6 +24,18 @@ def index():
 def login_view():
     return render_template('login.html')
 
+@app.route('/report')
+def report_view():
+    return render_template('report.html')
+
+@app.route('/receipt_service')
+def receipt_service_view():
+    return render_template('receipt_service.html')
+
+@app.route('/invoice')
+def invoice_view():
+    return render_template('invoice.html')
+
 
 @app.route('/login', methods=['post'])
 def login_process():
@@ -51,3 +63,4 @@ def logout_view():
 @login.user_loader
 def load_user(user_id):
     return dao.get_user_by_id(int(user_id))
+
