@@ -7,12 +7,12 @@
 
     <div class="d-flex  align-items-md-center gap-3 ms-2">
         <h4 class="fw-bold mb-0 me-auto">Thông tin khách hàng và lịch hẹn</h4>
-        <div class="d-flex flex-wrap gap-2 me-2">
+        <form class="d-flex flex-wrap gap-2 me-2">
             <button class="btn btn-brand fw-bold" type="button"><span class="text-danger me-1">&#215;</span>Hủy</button>
             <button class="btn btn-brand fw-bold" type="button"><span class="me-1">&#x1F4BE;</span>Lưu</button>
             <button class="btn btn-brand fw-bold" type="button"><span class="me-1">&#x2795;</span>Tạo mới</button>
             <a class="btn btn-brand fw-bold" href="/invoice"><span class="me-1">&#x1F9FE;</span>Lập hóa đơn</a>
-        </div>
+        </form>
     </div>
 
     <div class="row g-3 p-2">
@@ -45,24 +45,22 @@
                 <div class="card-header  fw-bold">Lịch hẹn</div>
 
                 <div class="card-body">
-                    <div class="row mb-3">
+                    <form class="row mb-3">
                         <label class="col-3 col-form-label">Ngày hẹn</label>
                         <div class="col-9">
                             <input type="date" class="form-control" id="appointment">
                         </div>
-                    </div>
+                    </form>
 
-                    <div class="row  mb-3">
+                    <form class="row  mb-3">
                         <label class="col-3 col-form-label" for="staff">Kỹ thuật viên</label>
                         <div class="col-9">
                             <input type="text" class="form-control" id="staff" placeholder="Nhân viên">
                         </div>
-                    </div>
+                    </form>
 
-                    <div class="row ">
-                        <label class="col-3 col-form-label" for="source">
-                            Nguồn khách
-                        </label>
+                    <form class="row ">
+                        <label class="col-3 col-form-label" for="source">Nguồn khách</label>
                         <div class="col-9">
                             <select class="form-select" id="source">
                                 <option value="" selected>Chọn nguồn khách</option>
@@ -70,7 +68,7 @@
                                 <option value="2">On site</option>
                             </select>
                         </div>
-                    </div>
+                    </form>
 
                 </div>
             </div>
@@ -115,14 +113,13 @@
             </div>
         </div>
 
-        <div class="col-12 col-md-3 ">
+        <form class="col-12 col-md-3 ">
             <div class="card bg-main h-100  border-3 p-3" >
                 <div class="fw-bold">Ghi chú</div>
                 <input class="form-control" type="text" placeholder="Nhập ghi chú (nếu có)" />
             </div>
+        </form>
 
-
-        </div>
     </div>
 
 </div>
