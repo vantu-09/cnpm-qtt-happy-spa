@@ -4,6 +4,8 @@ from flask_login import login_user, logout_user, login_required
 from happyapp import app, dao, login
 
 
+
+# --------------------Nguyễn Văn Tú-----------------#
 @app.route("/")
 @login_required
 def index():
@@ -23,19 +25,6 @@ def index():
 @app.route('/login')
 def login_view():
     return render_template('login.html')
-
-@app.route('/report')
-def report_view():
-    return render_template('report.html')
-
-@app.route('/receipt_service')
-def receipt_service_view():
-    return render_template('receipt_service.html')
-
-@app.route('/invoice')
-def invoice_view():
-    return render_template('invoice.html')
-
 
 @app.route('/login', methods=['post'])
 def login_process():
@@ -64,3 +53,24 @@ def logout_view():
 def load_user(user_id):
     return dao.get_user_by_id(int(user_id))
 
+
+# -----------------------Võ Trọng Tú----------------------#
+
+@app.route('/report')
+def report_view():
+    return render_template('report.html')
+
+@app.route('/receipt_service')
+def receipt_service_view():
+    return render_template('receipt_service.html')
+
+@app.route('/invoice')
+def invoice_view():
+    return render_template('invoice.html')
+
+@app.route('/payment')
+def payment_view():
+    return render_template('payment.html')
+
+
+# -----------------------Trần Anh Quốc-----------------#

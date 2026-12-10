@@ -1,5 +1,6 @@
 from flask import Flask, render_template
 
+#-----------------------Nguyên Văn Tú-------------#
 app = Flask(
     __name__,
     template_folder="happyapp/templates",
@@ -12,7 +13,7 @@ def login():
     return render_template("login.html")
 
 
-#
+#------------------Võ Trọng Tú-------------------
 @app.route('/report')
 def report():
     return render_template("report.html")
@@ -22,8 +23,23 @@ def receipt_service():
     return render_template("receipt_service.html")
 
 @app.route('/invoice')
-def invoice_view():
+def invoice():
     return render_template('invoice.html')
+
+@app.route('/payment')
+def payment():
+    return render_template('payment.html')
+
+
+
+
+# ------------------------Trần Anh Quốc--------------------#
+
+
+
+
+
+
 
 if __name__ == "__main__":
     app.run(debug=True)
