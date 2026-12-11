@@ -5,7 +5,9 @@
       <sourceFolder url="file://$MODULE_DIR$" isTestSource="false" />
       <excludeFolder url="file://$MODULE_DIR$/.venv" />
     </content>
-    <orderEntry type="jdk" jdkName="D:\tu_temp\hehe\cnpm-qtt-happy-spa\happyspa\.venv" jdkType="Python SDK" />
+
+    <orderEntry type="jdk" jdkName="D:\HK1_261_\cnpm-qtt-happy-spa\happyspa\.venv" jdkType="Python SDK" />
+
     <orderEntry type="sourceFolder" forTests="false" />
     <orderEntry type="library" name="bootstrap" level="application" />
   </component>

@@ -1,0 +1,46 @@
+
+:root {
+    --primary: #BE745B;      /* Màu chủ đạo: Header, nút chính, icon nổi */
+    --secondary: #D98C73;    /* Màu khi di chuột (hover) */
+    --accent: #E3A792 ;       /* Màu nút nhấn phụ */
+    --bg-main: #F0CBB7 ;      /* Màu nền toàn trang */
+    --text-main: #4A2521;    /* Màu chữ chính */
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+}
+
+.bg-brand { background-color: var(--primary) !important; }
+.bg-main {background-color: var(--bg-main) !important;}
+.bg-gold{background-color: goldenrod !important;}
+.border-brand { border-color: var(--primary) !important; }
+.text-brand { color: var(--primary) !important; }
+
+.btn-brand {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+.btn-brand:hover {
+    background-color: var(--secondary);
+    border-color: var(--secondary);
+    color: #fff;
+}
+
+.btn-accent {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--text-main);
+}
+.btn-accent:hover {
+    background-color: var(--secondary);
+    color: #fff;
+}
+
+.brand-emblem {
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    outline: 1px solid rgba(255, 255, 255, 0.45);
+    outline-offset: -4px;
+}

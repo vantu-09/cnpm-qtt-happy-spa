@@ -1,0 +1,57 @@
+{% extends 'layout/base.html' %}
+{% block title %}Đăng nhập{% endblock %}
+
+{% block content %}
+<div class="container flex-grow-1 d-flex justify-content-center align-items-center py-5">
+    <div class="card bg-transparent border-brand rounded-4 p-4 p-md-5 w-100" style="max-width: 440px;">
+        <h3 class="fw-bold mb-1">Đăng nhập</h3>
+        <p class="small opacity-75 mb-4">Nhập tên đăng nhập và mật khẩu của bạn để đăng nhập</p>
+
+        {% if err_msg %}
+        <div class="alert alert-danger py-2 small">{{ err_msg }}</div>
+        {% endif %}
+
+        <form method="post" action="/login">
+            <div class="mb-3">
+                <label class="form-label fw-semibold small">Số điện thoại</label>
+                <input type="tel"
+                       name="username"
+                       inputmode="numeric"
+                       pattern="0[0-9]{9}"
+                       maxlength="10"
+                       oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                       title="Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0"
+                       class="form-control bg-white bg-opacity-50 border-brand rounded-3"
+                       placeholder="Nhập số điện thoại (VD: 0912345678)"
+                       required>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label fw-semibold small">Mật khẩu</label>
+                <div class="input-group">
+                    <input type="password" id="pwd" name="password" class="form-control bg-white bg-opacity-50 border-brand rounded-start-3 border-end-0" placeholder="Nhập mật khẩu của bạn" required>
+                    <button type="button" class="btn bg-white bg-opacity-50 border-brand border-start-0 rounded-end-3" onclick="const p=document.getElementById('pwd'); p.type=p.type==='password'?'text':'password'">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-brand w-100 rounded-3 py-2 fw-semibold mb-2">Đăng nhập</button>
+        </form>
+
+        <div class="d-flex align-items-center my-3 small opacity-75">
+            <hr class="flex-grow-1 border-brand">
+            <span class="px-2">HOẶC</span>
+            <hr class="flex-grow-1 border-brand">
+        </div>
+
+        <a href="/" class="btn btn-accent w-100 rounded-3 py-2 fw-medium">
+            Xem dịch vụ không cần tài khoản
+        </a>
+
+        <p class="text-center small mt-3 mb-0">
+            Chưa có tài khoản? <a href="/register" class="text-brand fw-semibold text-decoration-none">Đăng ký</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
