@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="cae08d7f-78b6-4511-b1aa-d71390913c2a" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/happyspa.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/happyspa.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/happyapp/templates/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/happyapp/templates/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/happyapp/templates/layout/footer.html" beforeDir="false" afterPath="$PROJECT_DIR$/happyapp/templates/layout/footer.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/happyapp/templates/layout/header.html" beforeDir="false" afterPath="$PROJECT_DIR$/happyapp/templates/layout/header.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="4.855833042354245E-86" />
+      <entry key="S5" value="1.209458979844355E-34" />
+      <entry key="S10" value="2.207194223542147E-17" />
+      <entry key="S30" value="1.1286208319418204E-5" />
+      <entry key="S60" value="0.011078421780371604" />
+      <entry key="M2" value="0.43694906726656774" />
+      <entry key="M5" value="5.0728013601746165" />
+      <entry key="M10" value="12.16298125217122" />
+      <entry key="M15" value="16.396130993117197" />
+      <entry key="M30" value="22.934534292947653" />
+      <entry key="H1" value="32.73545845838555" />
+      <entry key="H2" value="49.03464996973359" />
+      <entry key="H4" value="66.21958834203444" />
+      <entry key="D1" value="89.81163065844567" />
+      <entry key="W1" value="95.07991485531905" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0" />
+      <entry key="S60" value="1.0" />
+      <entry key="M2" value="1.0" />
+      <entry key="M5" value="1.0000000002915135" />
+      <entry key="M10" value="1.0000175812599272" />
+      <entry key="M15" value="1.000727131154402" />
+      <entry key="M30" value="1.0337630546801595" />
+      <entry key="H1" value="1.2499935057322895" />
+      <entry key="H2" value="1.6997978916588832" />
+      <entry key="H4" value="2.17992335632493" />
+      <entry key="D1" value="2.830938540799227" />
+      <entry key="W1" value="2.9749068089884476" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.00189971669416462" />
+      <entry key="MS500" value="0.2855865617121363" />
+      <entry key="S2" value="0.7310287242000166" />
+      <entry key="S5" value="0.8822136575021938" />
+      <entry key="S10" value="0.9392622943045217" />
+      <entry key="S30" value="0.9793409421361068" />
+      <entry key="S60" value="1.0006225806482125" />
+      <entry key="M2" value="1.4306312456034762" />
+      <entry key="M5" value="6.066953004592052" />
+      <entry key="M10" value="13.158071198293017" />
+      <entry key="M15" value="17.39285452333291" />
+      <entry key="M30" value="23.96572432831372" />
+      <entry key="H1" value="33.983590194045924" />
+      <entry key="H2" value="50.73297513406506" />
+      <entry key="H4" value="68.39848049394311" />
+      <entry key="D1" value="92.64232898080725" />
+      <entry key="W1" value="98.05478515527567" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 2,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3NJBAoGxl0ryfNUR13dsHIcbg8s" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Python.main.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "junie.onboarding.icon.badge.shown": "true",
+    "last_opened_file_path": "D:/tu_temp/hehe/cnpm-qtt-happy-spa/happyspa",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
+    "settings.editor.selected.configurable": "com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable",
+    "to.speed.mode.migration.done": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\tu_temp\hehe\cnpm-qtt-happy-spa\happyspa\happyapp\static" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-f644669ce6d9-5c0e4880bfa8-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-262.13037.18" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="cae08d7f-78b6-4511-b1aa-d71390913c2a" name="Changes" comment="" />
+      <created>1796955148353</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1796955148353</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

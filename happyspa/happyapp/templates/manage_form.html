@@ -1,0 +1,173 @@
+{% extends 'layout/base.html' %}
+
+{% block title %}{{ 'Cập nhật' if service else 'Thêm mới' }} dịch vụ | HappySpa{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Thanh điều hướng phụ -->
+    <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-4">
+        <a href="#" class="text-decoration-none text-brand small fw-medium">
+            <i class="bi bi-arrow-left me-1"></i> Quay lại danh sách
+        </a>
+        <span class="small text-muted">
+            Vai trò: <strong class="text-brand">Quản lý</strong>
+        </span>
+    </div>
+
+    <!-- Tiêu đề chính căn giữa -->
+    <h2 class="text-center fw-bold mb-4">Thêm/Cập nhật</h2>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <h5 class="fw-semibold mb-3">Thông tin chi tiết (Thêm/Cập nhật)</h5>
+
+            {% if errors.get('db') %}
+            <div class="alert alert-danger" role="alert">{{ errors['db'] }}</div>
+            {% endif %}
+
+            <!-- Khung form nền xám 2 cột dùng Bootstrap Card + Grid -->
+            <div class="card bg-light border shadow-sm">
+                <div class="card-body p-4 p-md-5">
+                    <form method="post"
+                          action="#"
+                          novalidate>
+
+                        <div class="row g-4">
+                            <!-- Cột trái hàng 1: Mã dịch vụ -->
+                            <div class="col-md-5">
+                                <label for="code" class="form-label fw-medium">
+                                    Mã dịch vụ <span class="text-danger">*</span>
+                                </label>
+                                <input type="text"
+                                       id="code"
+                                       name="code"
+                                       value="{{ form_data.code }}"
+                                       placeholder="VD: DV01"
+                                       class="form-control bg-white {% if errors.get('code') %}is-invalid{% endif %}">
+                                {% if errors.get('code') %}
+                                <div class="invalid-feedback">{{ errors['code'] }}</div>
+                                {% endif %}
+                            </div>
+
+                            <!-- Cột phải hàng 1: Tên -->
+                            <div class="col-md-7">
+                                <label for="name" class="form-label fw-medium">
+                                    Tên <span class="text-danger">*</span>
+                                </label>
+                                <input type="text"
+                                       id="name"
+                                       name="name"
+                                       value="{{ form_data.name }}"
+                                       placeholder="VD: Massage toàn thân"
+                                       class="form-control bg-white {% if errors.get('name') %}is-invalid{% endif %}">
+                                {% if errors.get('name') %}
+                                <div class="invalid-feedback">{{ errors['name'] }}</div>
+                                {% endif %}
+                            </div>
+
+                            <!-- Cột trái hàng 2: Giá -->
+                            <div class="col-md-5">
+                                <label for="price" class="form-label fw-medium">
+                                    Giá <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group has-validation">
+                                    <input type="text"
+                                           id="price"
+                                           name="price"
+                                           value="{{ form_data.price }}"
+                                           placeholder="VD: 350000"
+                                           class="form-control bg-white {% if errors.get('price') %}is-invalid{% endif %}">
+                                    <span class="input-group-text">VND</span>
+                                    {% if errors.get('price') %}
+                                    <div class="invalid-feedback">{{ errors['price'] }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <!-- Cột phải hàng 2: Thời gian thực hiện -->
+                            <div class="col-md-7">
+                                <label for="duration" class="form-label fw-medium">
+                                    Thời gian thực hiện <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group has-validation">
+                                    <input type="number"
+                                           id="duration"
+                                           name="duration"
+                                           min="1"
+                                           value="{{ form_data.duration }}"
+                                           placeholder="VD: 60"
+                                           class="form-control bg-white {% if errors.get('duration') %}is-invalid{% endif %}">
+                                    <span class="input-group-text">phút</span>
+                                    {% if errors.get('duration') %}
+                                    <div class="invalid-feedback">{{ errors['duration'] }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <!-- Nhóm dịch vụ & Mô tả theo đặc tả UC01 -->
+                            <div class="col-md-5">
+                                <label for="category_id" class="form-label fw-medium">Nhóm dịch vụ</label>
+                                <select id="category_id" name="category_id" class="form-select bg-white">
+                                    {% for c in categories %}
+                                        {% if form_data.category_id|string == c.id|string %}
+                                            <option value="{{ c.id }}" selected>{{ c.name }}</option>
+                                        {% else %}
+                                            <option value="{{ c.id }}">{{ c.name }}</option>
+                                        {% endif %}
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="col-md-7">
+                                <label for="description" class="form-label fw-medium">Mô tả</label>
+                                <textarea id="description"
+                                          name="description"
+                                          rows="2"
+                                          placeholder="Mô tả ngắn gọn liệu trình dịch vụ..."
+                                          class="form-control bg-white">{{ form_data.description }}</textarea>
+                            </div>
+
+                            <!-- Hàng cuối: Trái Trạng thái hoạt động (Radio) | Phải 2 nút Lưu/Xác nhận & Hủy Bỏ -->
+                            <div class="col-md-6 pt-2">
+                                <label class="form-label fw-medium d-block mb-2">Trạng thái hoạt động</label>
+                                <div class="form-check">
+                                    {% if form_data.active == '1' %}
+                                        <input class="form-check-input" type="radio" name="active" value="1" checked>
+                                    {% else %}
+                                        <input class="form-check-input" type="radio" name="active"  value="1">
+                                    {% endif %}
+                                    <label class="form-check-label" >
+                                        Hoạt động
+                                    </label>
+                                </div>
+
+                                <div class="form-check">
+                                    {% if form_data.active == '0' %}
+                                        <input class="form-check-input" type="radio" name="active" value="0" checked>
+                                    {% else %}
+                                        <input class="form-check-input" type="radio" name="active"  value="0">
+                                    {% endif %}
+                                    <label class="form-check-label" >
+                                        Ngừng hoạt động
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 d-flex flex-column justify-content-end pt-2">
+                                <div class="d-grid gap-2 col-md-7 ms-md-auto">
+                                    <button type="submit" class="btn btn-brand">
+                                        Lưu/Xác nhận
+                                    </button>
+                                    <a href="#" class="btn btn-outline-secondary bg-white">
+                                        Hủy Bỏ
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

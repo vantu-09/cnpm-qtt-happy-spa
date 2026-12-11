@@ -1,0 +1,194 @@
+{% extends 'layout/base.html' %}
+
+{% block title %}Quản lý danh mục dịch vụ | HappySpa{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Thanh vai trò trên cùng theo wireframe -->
+    <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-4">
+        <a href="/" class="text-decoration-none text-brand small fw-medium">
+            <i class="bi bi-list fs-5 align-middle me-1"></i> Trang chủ
+        </a>
+        <span class="small text-muted">
+            Vai trò: <strong class="text-brand">Quản lý</strong>
+            {% if current_user is defined and current_user.is_authenticated %}
+                ({{ current_user.name }})
+            {% else %}
+                (Chưa đăng nhập)
+            {% endif %}
+        </span>
+    </div>
+
+    <!-- Tiêu đề chính -->
+    <h2 class="text-center fw-bold mb-4">Quản lý danh mục dịch vụ</h2>
+
+    <!-- Thông báo flash & lỗi kết nối CSDL -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% if db_error %}
+    <div class="alert alert-danger" role="alert">{{ db_error }}</div>
+    {% endif %}
+
+    <!-- Hàng tìm kiếm: Tên dịch vụ | Trạng thái | Nút Tìm kiếm -->
+    <form method="get" action="/manage" class="row g-3 align-items-end mb-4">
+        <div class="col-md-5">
+            <label for="kw" class="form-label fw-medium mb-1">Tên dịch vụ</label>
+            <input type="text"
+                   id="kw"
+                   name="kw"
+                   value="{{ kw }}"
+                   class="form-control bg-white"
+                   placeholder="Nhập tên hoặc mã dịch vụ...">
+        </div>
+        <div class="col-md-4">
+            <label for="status" class="form-label fw-medium mb-1">Trạng thái</label>
+            <select id="status" name="status" class="form-select bg-white rounded-0">
+                {% if not status %}
+                    <option value="" selected>-- Tất cả trạng thái --</option>
+                {% else %}
+                    <option value="">-- Tất cả trạng thái --</option>
+                {% endif %}
+
+                {% if status == 'active' %}
+                    <option value="active" selected>Hoạt động</option>
+                {% else %}
+                    <option value="active">Hoạt động</option>
+                {% endif %}
+
+                {% if status == 'inactive' %}
+                    <option value="inactive" selected>Ngừng hoạt động</option>
+                {% else %}
+                    <option value="inactive">Ngừng hoạt động</option>
+                {% endif %}
+            </select>
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-outline-brand w-100">
+                <i class="bi bi-search me-1"></i> Tìm kiếm
+            </button>
+        </div>
+    </form>
+
+    <!-- Hàng tiêu đề danh sách + nút Thêm mới -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="fw-semibold mb-0">Danh sách dịch vụ</h4>
+        <a href="/manage_form" class="btn btn-brand btn-sm px-3">
+            <i class="bi bi-plus-lg me-1"></i> Thêm mới
+        </a>
+    </div>
+
+    <!-- Khung nền xám chứa bảng dữ liệu bằng Bootstrap Card + Table -->
+    <div class="card bg-light border shadow-sm">
+        <div class="card-body p-3 p-md-4">
+            <div class="table-responsive bg-white">
+                <table class="table table-bordered table-hover align-middle text-center mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Mã dịch vụ</th>
+                            <th>Tên</th>
+                            <th>Thời gian</th>
+                            <th>Giá (VND)</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if services %}
+                            {% for s in services %}
+                            <tr>
+                                <td class="fw-semibold">{{ s.code or ('DV%02d' % s.id) }}</td>
+                                <td class="text-start ps-3">{{ s.name }}</td>
+                                <td>{{ s.duration or 60 }} phút</td>
+                                <td>{{ "{:,.0f}".format(s.price).replace(',', '.') }}</td>
+                                <td>
+                                    {% if s.active %}
+                                        <span class="badge bg-success">Hoạt động</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">Ngừng hoạt động</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <div class="d-flex justify-content-center gap-1 flex-wrap">
+                                        <a href="#"
+                                           class="btn btn-secondary btn-sm">
+                                            Sửa
+                                        </a>
+
+                                        <button type="button"
+                                                class="btn btn-dark btn-sm"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#confirmDeleteModal"
+                                                data-action="#"
+                                                data-name="{{ s.name }}">
+                                            Xóa/Khóa
+                                        </button>
+
+                                        {% if not s.active %}
+                                        <form method="post" action="#" class="d-inline">
+                                            <button type="submit" class="btn btn-success btn-sm">
+                                                Mở
+                                            </button>
+                                        </form>
+                                        {% endif %}
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="6" class="py-4 text-muted">Không có dịch vụ nào phù hợp.</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Hộp thoại xác nhận Xóa/Khóa dùng Bootstrap Modal -->
+<div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-semibold">Xác nhận Xóa / Khóa dịch vụ</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Bạn có chắc chắn muốn xóa hoặc khóa dịch vụ <strong id="modalServiceName"></strong> không?
+                <div class="form-text mt-2">
+                    * Nếu dịch vụ đã phát sinh giao dịch, hệ thống sẽ tự động chuyển sang trạng thái <strong>Ngừng hoạt động</strong>.
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Hủy</button>
+                <form id="confirmDeleteForm" method="post" action="">
+                    <button type="submit" class="btn btn-danger btn-sm">Xác nhận</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const deleteModal = document.getElementById('confirmDeleteModal');
+    if (deleteModal) {
+        deleteModal.addEventListener('show.bs.modal', function (event) {
+            const btn = event.relatedTarget;
+            document.getElementById('modalServiceName').textContent = btn.getAttribute('data-name');
+            document.getElementById('confirmDeleteForm').action = btn.getAttribute('data-action');
+        });
+    }
+});
+</script>
+{% endblock %}
