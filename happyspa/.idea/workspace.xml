@@ -5,9 +5,16 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="cae08d7f-78b6-4511-b1aa-d71390913c2a" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/happyapp/templates/booking.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/happyapp/templates/booking_list.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/happyapp/templates/manage_customer.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/happyapp/templates/services.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/happyspa.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/happyspa.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/happyapp/templates/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/happyapp/templates/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/happyapp/templates/layout/footer.html" beforeDir="false" afterPath="$PROJECT_DIR$/happyapp/templates/layout/footer.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/happyapp/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/happyapp/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/happyapp/dao.py" beforeDir="false" afterPath="$PROJECT_DIR$/happyapp/dao.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/happyapp/index.py" beforeDir="false" afterPath="$PROJECT_DIR$/happyapp/index.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/happyapp/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/happyapp/models.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/happyapp/templates/layout/header.html" beforeDir="false" afterPath="$PROJECT_DIR$/happyapp/templates/layout/header.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
     </list>
@@ -16,66 +23,73 @@
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="HTML File" />
+      </list>
+    </option>
+  </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="4.855833042354245E-86" />
-      <entry key="S5" value="1.209458979844355E-34" />
-      <entry key="S10" value="2.207194223542147E-17" />
-      <entry key="S30" value="1.1286208319418204E-5" />
-      <entry key="S60" value="0.011078421780371604" />
-      <entry key="M2" value="0.43694906726656774" />
-      <entry key="M5" value="5.0728013601746165" />
-      <entry key="M10" value="12.16298125217122" />
-      <entry key="M15" value="16.396130993117197" />
-      <entry key="M30" value="22.934534292947653" />
-      <entry key="H1" value="32.73545845838555" />
-      <entry key="H2" value="49.03464996973359" />
-      <entry key="H4" value="66.21958834203444" />
-      <entry key="D1" value="89.81163065844567" />
-      <entry key="W1" value="95.07991485531905" />
-    </decayedCancelled>
-    <decayedSelected>
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0" />
-      <entry key="S30" value="1.0" />
-      <entry key="S60" value="1.0" />
-      <entry key="M2" value="1.0" />
-      <entry key="M5" value="1.0000000002915135" />
-      <entry key="M10" value="1.0000175812599272" />
-      <entry key="M15" value="1.000727131154402" />
-      <entry key="M30" value="1.0337630546801595" />
-      <entry key="H1" value="1.2499935057322895" />
-      <entry key="H2" value="1.6997978916588832" />
-      <entry key="H4" value="2.17992335632493" />
-      <entry key="D1" value="2.830938540799227" />
-      <entry key="W1" value="2.9749068089884476" />
+      <entry key="S2" value="1.0000000250935412" />
+      <entry key="S5" value="1.001549068002063" />
+      <entry key="S10" value="1.0658627980624766" />
+      <entry key="S30" value="1.8324694548185656" />
+      <entry key="S60" value="2.578408764965679" />
+      <entry key="M2" value="3.175587462299591" />
+      <entry key="M5" value="3.793388810571189" />
+      <entry key="M10" value="7.4360648345649265" />
+      <entry key="M15" value="17.173408167827752" />
+      <entry key="M30" value="66.64032058337163" />
+      <entry key="H1" value="169.04548984132714" />
+      <entry key="H2" value="296.36920844732083" />
+      <entry key="H4" value="408.1128375284869" />
+      <entry key="D1" value="549.675600015791" />
+      <entry key="W1" value="580.6074903864547" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="2.575050793260672E-178" />
+      <entry key="S10" value="1.6046975931122743E-89" />
+      <entry key="S30" value="2.5487942968567323E-30" />
+      <entry key="S60" value="1.808324579619497E-15" />
+      <entry key="M2" value="6.420977630991587E-8" />
+      <entry key="M5" value="0.00323054407975569" />
+      <entry key="M10" value="0.1442411684594164" />
+      <entry key="M15" value="0.5849482536652659" />
+      <entry key="M30" value="3.2655524221641374" />
+      <entry key="H1" value="9.713562879256465" />
+      <entry key="H2" value="18.0615636942136" />
+      <entry key="H4" value="25.2235837772188" />
+      <entry key="D1" value="33.86568307176317" />
+      <entry key="W1" value="35.68526475172383" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.00189971669416462" />
-      <entry key="MS500" value="0.2855865617121363" />
-      <entry key="S2" value="0.7310287242000166" />
-      <entry key="S5" value="0.8822136575021938" />
-      <entry key="S10" value="0.9392622943045217" />
-      <entry key="S30" value="0.9793409421361068" />
-      <entry key="S60" value="1.0006225806482125" />
-      <entry key="M2" value="1.4306312456034762" />
-      <entry key="M5" value="6.066953004592052" />
-      <entry key="M10" value="13.158071198293017" />
-      <entry key="M15" value="17.39285452333291" />
-      <entry key="M30" value="23.96572432831372" />
-      <entry key="H1" value="33.983590194045924" />
-      <entry key="H2" value="50.73297513406506" />
-      <entry key="H4" value="68.39848049394311" />
-      <entry key="D1" value="92.64232898080725" />
-      <entry key="W1" value="98.05478515527567" />
+      <entry key="MS100" value="0.9201876506248751" />
+      <entry key="MS500" value="0.9835020740262483" />
+      <entry key="S2" value="0.995849778094179" />
+      <entry key="S5" value="0.9998844084758624" />
+      <entry key="S10" value="1.0649751990421086" />
+      <entry key="S30" value="1.8319430307292996" />
+      <entry key="S60" value="2.5780305258897083" />
+      <entry key="M2" value="3.1753507857693744" />
+      <entry key="M5" value="3.7961938993613433" />
+      <entry key="M10" value="7.576765389609678" />
+      <entry key="M15" value="17.74995227355514" />
+      <entry key="M30" value="69.88622704063972" />
+      <entry key="H1" value="178.73305166566885" />
+      <entry key="H2" value="314.4078920380177" />
+      <entry key="H4" value="433.3208272382117" />
+      <entry key="D1" value="583.5378534708834" />
+      <entry key="W1" value="616.2922402120771" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -89,16 +103,17 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "DefaultHtmlFileTemplate": "HTML File",
     "Python.main.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "Services/Booking__Customer/Booking__receptionist/Managa__Customer",
     "ignore.virus.scanning.warn.message": "true",
     "junie.onboarding.icon.badge.shown": "true",
-    "last_opened_file_path": "D:/tu_temp/hehe/cnpm-qtt-happy-spa/happyspa",
+    "last_opened_file_path": "D:/BAIHOC/CNPM/cnpm-qtt-happy-spa/happyspa",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
     "node.js.detected.package.tslint": "true",
@@ -116,10 +131,41 @@
       <recent name="D:\tu_temp\hehe\cnpm-qtt-happy-spa\happyspa\happyapp\static" />
     </key>
   </component>
+  <component name="RunManager">
+    <configuration name="main" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="happyspa" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/main.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Python.main" />
+      </list>
+    </recent_temporary>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-python-sdk-f644669ce6d9-5c0e4880bfa8-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-262.13037.18" />
+        <option value="bundled-python-sdk-73a66231627c-5bd6d13a2a75-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-262.10968.92" />
       </set>
     </attachedChunks>
   </component>
