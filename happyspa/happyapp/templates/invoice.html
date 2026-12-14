@@ -4,7 +4,7 @@
 {% block content %}
 <div class="container-fluid mb-2">
     <h1 class="fw-bold text-center p-2">LẬP HÓA ĐƠN</h1>
-
+<form>
     <div class="row g-3 p-2">
         <div class="col-12">
             <div class="card bg-main h-100 mb-4 border-3">
@@ -106,6 +106,38 @@
                 </div>
                 <div class="ps-5 fs-3">
                     <div class="fs-3">
+                        <label class="control-label fw-bold">Phương thức thanh toán</label>
+
+                        <div class="row">
+                            <div class="d-flex ps-3 align-items-center col-6">
+                                <input class="form-check-input" type="radio" value="cash" onchange="checkPayment()"
+                                       name="payment"/>
+                                <label class="form-check-label ms-2"><span>&#x1F4B5; </span>Tiền mặt (Cash)</label>
+                            </div>
+
+                            <div class="d-flex ps-3 align-items-center col-6">
+                                <input class="form-check-input" type="radio" value="bank" onchange="checkPayment()"
+                                       name="payment"/>
+                                <label class="form-check-label ms-2"><span>&#x1F3E6; </span>Chuyển khoản (Bank Transfer)</label>
+                            </div>
+                        </div>
+
+                        <div class="row ">
+                            <div class="d-flex ps-3 align-items-center col-6">
+                                <input class="form-check-input" type="radio" value="card" onchange="checkPayment()"
+                                       name="payment"/>
+                                <label class="form-check-label ms-2"><span>&#x1F4B3; </span>Thẻ ngân hàng (Bank
+                                    Card)</label>
+                            </div>
+
+                            <div class="d-flex ps-3 align-items-center col-6">
+                                <input class="form-check-input" type="radio" value="wallet" onchange="checkPayment()"
+                                       name="payment"/>
+                                <label class="form-check-label ms-2"><span>&#x1F45B; </span>Ví điện tử
+                                    (E-wallet)</label>
+                            </div>
+                        </div>
+
                         <label class="control-label fw-bold">Nội dung thanh toán</label>
                         <div class="ps-2">
                             <div class="row col-10">
@@ -132,14 +164,14 @@
     </div>
 
 
-    <form class="d-flex justify-content-end gap-3  me-0 mt-2">
+    <div class="d-flex justify-content-end gap-3  me-0 mt-2">
         <div class="d-flex flex-wrap gap-2 me-2">
             <a class="btn btn-brand fw-bold" href="/receipt_service"><span class="text-danger me-1">&#215;</span>Hủy</a>
             <button class="btn btn-brand fw-bold" type="button"><span class="me-1">&#x1F4BE;</span>Lưu hóa đơn</button>
             <a class="btn btn-brand fw-bold" href="/payment" type="button"><span class="me-1">&#x2714;</span>Thanh toán</a>
             <button class="btn btn-brand fw-bold" type="button"><span class="me-1">&#x1F5A8;</span>In hóa đơn</button>
         </div>
-    </form>
-
+    </div>
+</form>
 </div>
 {% endblock %}
