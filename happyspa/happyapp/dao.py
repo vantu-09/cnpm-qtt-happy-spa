@@ -1,6 +1,10 @@
 from datetime import time
+from happyapp.models import User, Services, Employee, Customer, Booking, BookingDetail
+
+from datetime import time
 
 from happyapp.models import User, Services, Employee, Customer, Booking, BookingDetail
+
 from happyapp import app, db
 import hashlib
 from sqlalchemy import func, or_
@@ -10,19 +14,33 @@ import cloudinary.uploader
 def authenticate(username, password):
     if not username or not password:
         return None
+    u_str = username.strip()
+    p_str = password.strip()
+
+    emp = Employee.query.filter(
+        Employee.phone_number == u_str,
+        Employee.password == p_str
+    ).first()
+    if emp:
+        return emp
 
     return User.query.filter(
-        User.username.__eq__(username.strip()),
-        User.password.__eq__(password.strip())
+        User.phone_number == u_str,
+        User.password == p_str
     ).first()
 
+def get_account(account_token):
+    if not account_token:
+        return None
+    token = str(account_token)
+    if token.startswith('emp:'):
+        return Employee.query.get(token.split(':', 1)[1])
+    if token.startswith('user:'):
+        return User.query.get(token.split(':', 1)[1])
+    if token.isdigit():
+        return User.query.get(token)
+    return None
 
-def add_user(name, username, password, avatar=None):
-    u = User(name=name.strip(), username=username.strip(), password=password.strip())
-    if avatar:
-        res = cloudinary.uploader.upload(avatar)
-        u.avatar = res['secure_url']
-    db.session.add(u)
     db.session.commit()
 
 def load_services(kw=None, tags=None, page=1):
@@ -203,4 +221,5 @@ def delete_customer(customer_id):
         raise ValueError('Không thể xóa khách hàng đã có lịch đặt!')
 
     db.session.delete(customer)
+
     db.session.commit()

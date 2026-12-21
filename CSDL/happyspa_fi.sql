@@ -1,6 +1,6 @@
 -- MySQL dump 10.13  Distrib 8.0.46, for Win64 (x86_64)
 --
--- Host: 127.0.0.1    Database: happyspa
+-- Host: localhost    Database: happyspa
 -- ------------------------------------------------------
 -- Server version	8.0.46
 
@@ -253,8 +253,10 @@ CREATE TABLE `khachhang` (
   `ho` varchar(45) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL,
   `ten` varchar(45) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL,
   `soDienThoai` varchar(10) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL,
+
   `matKhau` varchar(255) NOT NULL DEFAULT '123456',
   `email` varchar(100) DEFAULT NULL,
+
   PRIMARY KEY (`maKhachHang`),
   UNIQUE KEY `soDienThoai_UNIQUE` (`soDienThoai`),
   UNIQUE KEY `email` (`email`)
@@ -267,7 +269,10 @@ CREATE TABLE `khachhang` (
 
 LOCK TABLES `khachhang` WRITE;
 /*!40000 ALTER TABLE `khachhang` DISABLE KEYS */;
+INSERT INTO `khachhang` VALUES ('KH01','Nguyễn','Thị Hồng','0912000001','123456','hong.nt01@gmail.com',2),('KH02','Trần','Văn Hùng','0912000002','123456','hung.tv02@gmail.com',2),('KH03','Lê','Thị Bích','0912000003','123456','bich.lt03@gmail.com',2),('KH04','Phạm','Minh Khoa','0912000004','123456','khoa.pm04@gmail.com',2),('KH05','Hoàng','Thị Loan','0912000005','123456','loan.ht05@gmail.com',2),('KH06','Phan','Quốc Bảo','0912000006','123456','bao.pq06@gmail.com',2),('KH07','Vũ','Thị Hạnh','0912000007','123456','hanh.vt07@gmail.com',2),('KH08','Đặng','Tuấn Kiệt','0912000008','123456','kiet.dt08@gmail.com',2),('KH09','Bùi','Thị Trang','0912000009','123456','trang.bt09@gmail.com',2),('KH10','Đỗ','Hoàng Phúc','0912000010','123456','phuc.dh10@gmail.com',2),('KH11','Hồ','Ngọc Diệp','0912000011','123456','diep.hn11@gmail.com',2),('KH12','Ngô','Gia Huy','0912000012','123456','huy.ng12@gmail.com',2),('KH13','Dương','Thị Nhung','0912000013','123456','nhung.dt13@gmail.com',2),('KH14','Lý','Thanh Phong','0912000014','123456','phong.lt14@gmail.com',2),('KH15','Trương','Cẩm Tú','0912000015','123456','tu.tc15@gmail.com',2),('KH16','Võ','Đức Thắng','0912000016','123456','thang.vd16@gmail.com',2),('KH17','Trịnh','Thanh Vân','0912000017','123456','van.tt17@gmail.com',2),('KH18','Đinh','Công Danh','0912000018','123456','danh.dc18@gmail.com',2),('KH19','Lâm','Tuyết Nhi','0912000019','123456','nhi.lt19@gmail.com',2),('KH20','Mai','Anh Thư','0912000020','123456','thu.ma20@gmail.com',2);
+
 INSERT INTO `khachhang` VALUES ('KH01','Nguyễn','Thị Hồng','0912000001','123456','hong.nt01@gmail.com'),('KH02','Trần','Văn Hùng','0912000002','123456','hung.tv02@gmail.com'),('KH03','Lê','Thị Bích','0912000003','123456','bich.lt03@gmail.com'),('KH04','Phạm','Minh Khoa','0912000004','123456','khoa.pm04@gmail.com'),('KH05','Hoàng','Thị Loan','0912000005','123456','loan.ht05@gmail.com'),('KH06','Phan','Quốc Bảo','0912000006','123456','bao.pq06@gmail.com'),('KH07','Vũ','Thị Hạnh','0912000007','123456','hanh.vt07@gmail.com'),('KH08','Đặng','Tuấn Kiệt','0912000008','123456','kiet.dt08@gmail.com'),('KH09','Bùi','Thị Trang','0912000009','123456','trang.bt09@gmail.com'),('KH10','Đỗ','Hoàng Phúc','0912000010','123456','phuc.dh10@gmail.com'),('KH11','Hồ','Ngọc Diệp','0912000011','123456','diep.hn11@gmail.com'),('KH12','Ngô','Gia Huy','0912000012','123456','huy.ng12@gmail.com'),('KH13','Dương','Thị Nhung','0912000013','123456','nhung.dt13@gmail.com'),('KH14','Lý','Thanh Phong','0912000014','123456','phong.lt14@gmail.com'),('KH15','Trương','Cẩm Tú','0912000015','123456','tu.tc15@gmail.com'),('KH16','Võ','Đức Thắng','0912000016','123456','thang.vd16@gmail.com'),('KH17','Trịnh','Thanh Vân','0912000017','123456','van.tt17@gmail.com'),('KH18','Đinh','Công Danh','0912000018','123456','danh.dc18@gmail.com'),('KH19','Lâm','Tuyết Nhi','0912000019','123456','nhi.lt19@gmail.com'),('KH20','Mai','Anh Thư','0912000020','123456','thu.ma20@gmail.com');
+
 /*!40000 ALTER TABLE `khachhang` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -315,11 +320,12 @@ DROP TABLE IF EXISTS `nhanvien`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `nhanvien` (
   `maNhanVien` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
-  `chucVu` varchar(45) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `chucVu` enum('Quản lý','Quản trị viên','Lễ tân','Thu ngân','Kỹ thuật viên') NOT NULL DEFAULT 'Kỹ thuật viên',
   `ho` varchar(45) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
   `ten` varchar(45) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
   `soDienThoai` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
   `matKhau` varchar(255) NOT NULL,
+  `role_id` int DEFAULT NULL,
   PRIMARY KEY (`maNhanVien`),
   UNIQUE KEY `soDienThoai_UNIQUE` (`soDienThoai`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
@@ -331,7 +337,7 @@ CREATE TABLE `nhanvien` (
 
 LOCK TABLES `nhanvien` WRITE;
 /*!40000 ALTER TABLE `nhanvien` DISABLE KEYS */;
-INSERT INTO `nhanvien` VALUES ('NV01','Quản lý','Nguyễn','Minh Tuấn','0901000001','123456'),('NV02','Quản trị viên','Trần','Hoàng Nam','0901000002','123456'),('NV03','Lễ tân','Lê','Thị Mai','0901000003','123456'),('NV04','Lễ tân','Phạm','Ngọc Lan','0901000004','123456'),('NV05','Lễ tân','Võ','Thu Thảo','0901000005','123456'),('NV06','Thu ngân','Đặng','Thị Hương','0901000006','123456'),('NV07','Thu ngân','Bùi','Thanh Trúc','0901000007','123456'),('NV08','Thu ngân','Đỗ','Kim Ngân','0901000008','123456'),('NV09','Kỹ thuật viên','Hồ','Thị Yến','0901000009','123456'),('NV10','Kỹ thuật viên','Ngô','Minh Châu','0901000010','123456'),('NV11','Kỹ thuật viên','Dương','Ngọc Ánh','0901000011','123456'),('NV12','Kỹ thuật viên','Lý','Thu Hà','0901000012','123456'),('NV13','Kỹ thuật viên','Trương','Mỹ Linh','0901000013','123456'),('NV14','Kỹ thuật viên','Phan','Thanh Tâm','0901000014','123456'),('NV15','Kỹ thuật viên','Vũ','Quỳnh Như','0901000015','123456'),('NV16','Kỹ thuật viên','Trịnh','Bảo Ngọc','0901000016','123456'),('NV17','Kỹ thuật viên','Đinh','Thủy Tiên','0901000017','123456'),('NV18','Kỹ thuật viên','Lâm','Khánh Vy','0901000018','123456'),('NV19','Kỹ thuật viên','Mai','Phương Thảo','0901000019','123456'),('NV20','Kỹ thuật viên','Đào','Kiều Oanh','0901000020','123456');
+INSERT INTO `nhanvien` VALUES ('NV01','Quản lý','Nguyễn','Minh Tuấn','0901000001','123456',1),('NV02','Quản trị viên','Trần','Hoàng Nam','0901000002','123456',4),('NV03','Lễ tân','Lê','Thị Mai','0901000003','123456',3),('NV04','Lễ tân','Phạm','Ngọc Lan','0901000004','123456',3),('NV05','Lễ tân','Võ','Thu Thảo','0901000005','123456',3),('NV06','Thu ngân','Đặng','Thị Hương','0901000006','123456',5),('NV07','Thu ngân','Bùi','Thanh Trúc','0901000007','123456',5),('NV08','Thu ngân','Đỗ','Kim Ngân','0901000008','123456',5),('NV09','Kỹ thuật viên','Hồ','Thị Yến','0901000009','123456',6),('NV10','Kỹ thuật viên','Ngô','Minh Châu','0901000010','123456',6),('NV11','Kỹ thuật viên','Dương','Ngọc Ánh','0901000011','123456',6),('NV12','Kỹ thuật viên','Lý','Thu Hà','0901000012','123456',6),('NV13','Kỹ thuật viên','Trương','Mỹ Linh','0901000013','123456',6),('NV14','Kỹ thuật viên','Phan','Thanh Tâm','0901000014','123456',6),('NV15','Kỹ thuật viên','Vũ','Quỳnh Như','0901000015','123456',6),('NV16','Kỹ thuật viên','Trịnh','Bảo Ngọc','0901000016','123456',6),('NV17','Kỹ thuật viên','Đinh','Thủy Tiên','0901000017','123456',6),('NV18','Kỹ thuật viên','Lâm','Khánh Vy','0901000018','123456',6),('NV19','Kỹ thuật viên','Mai','Phương Thảo','0901000019','123456',6),('NV20','Kỹ thuật viên','Đào','Kiều Oanh','0901000020','123456',6);
 /*!40000 ALTER TABLE `nhanvien` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -379,4 +385,7 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
+-- Dump completed on 2026-12-21 10:22:07
+
 -- Dump completed on 2026-12-16 21:32:36
+
