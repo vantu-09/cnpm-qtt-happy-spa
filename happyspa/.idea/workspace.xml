@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="cae08d7f-78b6-4511-b1aa-d71390913c2a" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/happyspa.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/happyspa.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/happyapp/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/happyapp/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/happyapp/dao.py" beforeDir="false" afterPath="$PROJECT_DIR$/happyapp/dao.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/happyapp/index.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/happyapp/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/happyapp/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/happyapp/templates/layout/base.html" beforeDir="false" afterPath="$PROJECT_DIR$/happyapp/templates/layout/base.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/happyapp/templates/layout/header.html" beforeDir="false" afterPath="$PROJECT_DIR$/happyapp/templates/layout/header.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/happyapp/utils.py" beforeDir="false" afterPath="$PROJECT_DIR$/happyapp/utils.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="HTML File" />
+        <option value="Python Script" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0000000000088145" />
+      <entry key="S10" value="1.000004198653468" />
+      <entry key="S30" value="1.025608817222938" />
+      <entry key="S60" value="1.226372174992712" />
+      <entry key="M2" value="1.6817636104836162" />
+      <entry key="M5" value="2.5816554537238674" />
+      <entry key="M10" value="3.8085542685725247" />
+      <entry key="M15" value="5.199307722197703" />
+      <entry key="M30" value="15.312317333189297" />
+      <entry key="H1" value="65.34407499005928" />
+      <entry key="H2" value="189.44348537091665" />
+      <entry key="H4" value="353.2207245224182" />
+      <entry key="D1" value="625.6463670221387" />
+      <entry key="W1" value="693.8189790833302" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="6.633465582276209E-198" />
+      <entry key="S5" value="1.3449191952355411E-79" />
+      <entry key="S10" value="3.6673139969677277E-40" />
+      <entry key="S30" value="7.157851740582956E-14" />
+      <entry key="S60" value="2.675416180818034E-7" />
+      <entry key="M2" value="5.17244253803282E-4" />
+      <entry key="M5" value="0.04847586593589904" />
+      <entry key="M10" value="0.22638638733832378" />
+      <entry key="M15" value="0.4382019901137066" />
+      <entry key="M30" value="1.6377365480379813" />
+      <entry key="H1" value="5.972916040504113" />
+      <entry key="H2" value="15.25263884876813" />
+      <entry key="H4" value="26.72449815131504" />
+      <entry key="D1" value="44.83245004275229" />
+      <entry key="W1" value="49.22106555036683" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.6113201388460343" />
+      <entry key="MS500" value="0.9062619382673344" />
+      <entry key="S2" value="0.9756935525550692" />
+      <entry key="S5" value="0.9902055907836356" />
+      <entry key="S10" value="0.99509491138333" />
+      <entry key="S30" value="1.023903865671941" />
+      <entry key="S60" value="1.2252612908424563" />
+      <entry key="M2" value="1.681430321303543" />
+      <entry key="M5" value="2.629385474901065" />
+      <entry key="M10" value="4.0340319082153515" />
+      <entry key="M15" value="5.636307707431023" />
+      <entry key="M30" value="16.946616397893933" />
+      <entry key="H1" value="71.30795694536124" />
+      <entry key="H2" value="204.6823869710415" />
+      <entry key="H4" value="379.9323175258191" />
+      <entry key="D1" value="670.4750339070745" />
+      <entry key="W1" value="743.0394469939218" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 2,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3NJBAoGxl0ryfNUR13dsHIcbg8s" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "DefaultHtmlFileTemplate": "HTML File",
+    "Python.main.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "junie.onboarding.icon.badge.shown": "true",
+    "last_opened_file_path": "D:/tu_temp/moi/cnpm-qtt-happy-spa/happyspa",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
+    "settings.editor.selected.configurable": "com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable",
+    "to.speed.mode.migration.done": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\tu_temp\hehe\cnpm-qtt-happy-spa\happyspa\happyapp\static" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="main" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="happyspa" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/main.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Python.main" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-f644669ce6d9-5c0e4880bfa8-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-262.13037.18" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="cae08d7f-78b6-4511-b1aa-d71390913c2a" name="Changes" comment="" />
+      <created>1796955148353</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1796955148353</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

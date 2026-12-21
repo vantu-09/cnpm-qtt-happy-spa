@@ -2,16 +2,22 @@ from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager
 import cloudinary
+from urllib.parse import quote_plus
+
+
 
 app = Flask(__name__)
 app.secret_key = 'JKHGIUGYUF(*&^&*^*YTTDYFJHGH*T^&T*T&GHKJHJGH'
-app.config["SQLALCHEMY_DATABASE_URI"] = "mysql+pymysql://root:root@localhost/happyspa?charset=utf8mb4"
+password = quote_plus("Tudepzai0321@")
+app.config["SQLALCHEMY_DATABASE_URI"] = f"mysql+pymysql://root:{password}@localhost/happyspa?charset=utf8mb4"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = True
 app.config['PAGE_SIZE'] = 8
 
 db = SQLAlchemy(app=app)
 login = LoginManager(app=app)
 login.login_view = 'login_view'
+login.login_message = 'Vui lòng đăng nhập để tiếp tục'
+login.login_message_category = 'warning'
 
 cloudinary.config(
     cloud_name='dxxwcby8l',
