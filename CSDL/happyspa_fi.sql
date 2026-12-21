@@ -3,9 +3,6 @@
 -- Host: localhost    Database: happyspa
 -- ------------------------------------------------------
 -- Server version	8.0.46
-CREATE DATABASE IF NOT EXISTS happyspa;
-USE happyspa;
-
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -162,6 +159,7 @@ CREATE TABLE `dichvu` (
   `maDichVu` varchar(10) NOT NULL,
   `tenDichVu` varchar(100) NOT NULL,
   `moTa` longtext,
+  `moTaChiTiet` longtext,
   `giaDichVu` decimal(12,2) NOT NULL,
   `thoiLuong` int NOT NULL,
   `trangThai` tinyint NOT NULL DEFAULT '1',
@@ -175,7 +173,7 @@ CREATE TABLE `dichvu` (
 
 LOCK TABLES `dichvu` WRITE;
 /*!40000 ALTER TABLE `dichvu` DISABLE KEYS */;
-INSERT INTO `dichvu` VALUES ('DV01','Chăm sóc da mặt cơ bản','Làm sạch sâu, tẩy tế bào chết và đắp mặt nạ dưỡng ẩm',250000.00,60,1),('DV02','Trị mụn chuyên sâu','Lấy nhân mụn chuẩn y khoa kết hợp chiếu ánh sáng sinh học',450000.00,75,1),('DV03','Cấy tinh chất Vitamin C','Điện di Vitamin C giúp sáng da, mờ thâm nám',550000.00,60,1),('DV04','Trẻ hóa da công nghệ RF','Nâng cơ, xóa nhăn vùng mặt và cổ bằng sóng RF',850000.00,90,1),('DV05','Peel da sinh học','Tái tạo bề mặt da, cải thiện lỗ chân lông to',600000.00,45,1),('DV06','Massage body tinh dầu','Thư giãn toàn thân với tinh dầu thiên nhiên',350000.00,60,1),('DV07','Massage đá nóng','Sử dụng đá núi lửa giúp lưu thông khí huyết, giảm đau mỏi',450000.00,75,1),('DV08','Massage cổ vai gáy','Trị liệu chuyên sâu vùng cổ vai gáy cho dân văn phòng',220000.00,45,1),('DV09','Gội đầu dưỡng sinh','Gội đầu thảo dược kết hợp bấm huyệt đầu mặt cổ',180000.00,45,1),('DV10','Tắm trắng phi thuyền','Ủ trắng toàn thân công nghệ ánh sáng hồng ngoại',1200000.00,90,1),('DV11','Tẩy tế bào chết body','Tẩy da chết bằng muối biển và cà phê nguyên chất',300000.00,45,1),('DV12','Xông hơi thảo mộc','Giải độc cơ thể bằng lá xông thảo dược tự nhiên',150000.00,30,1),('DV13','Ngâm chân thuốc bắc','Ngâm chân thảo dược kết hợp massage bàn chân',160000.00,40,1),('DV14','Triệt lông vùng nách','Triệt lông công nghệ Diode Laser không đau rát',200000.00,20,1),('DV15','Triệt lông tay chân','Triệt lông toàn bộ tay hoặc chân',700000.00,45,1),('DV16','Chăm sóc vùng mắt','Giảm quầng thâm và bọng mắt bằng tinh chất peptide',280000.00,40,1),('DV17','Giảm mỡ bụng chuyên sâu','Massage đánh tan mỡ kết hợp quấn nóng định hình',650000.00,60,1),('DV18','Dưỡng sinh vùng đầu','Khai thông kinh lạc, giảm stress và mất ngủ',250000.00,50,1),('DV19','Liệu trình thải độc chì','Hút chì thải độc tố cho da hay trang điểm',380000.00,60,1),('DV20','Combo thư giãn toàn diện','Xông hơi, massage đá nóng và chăm sóc da mặt cơ bản',790000.00,120,0);
+INSERT INTO `dichvu` VALUES ('DV01','Chăm sóc da mặt cơ bản','Làm sạch sâu, tẩy tế bào chết và đắp mặt nạ dưỡng ẩm','Liệu trình 60 phút gồm các bước: tẩy trang dịu nhẹ, rửa mặt tạo bọt chuyên sâu, tẩy tế bào chết sinh học, xông hơi hút bã nhờn, massage nâng cơ mặt và đắp mặt nạ cấp ẩm phục hồi hàng rào bảo vệ da.',250000.00,60,1),('DV02','Trị mụn chuyên sâu','Lấy nhân mụn chuẩn y khoa kết hợp chiếu ánh sáng sinh học','Quy trình lấy nhân mụn chuẩn y khoa vô khuẩn 100% trong 75 phút, kết hợp sát khuẩn điện tím, thoa tinh chất kháng viêm và chiếu ánh sáng sinh học Bio-Light giúp gom cồi mụn nhanh, ngừa thâm sẹo.',450000.00,75,1),('DV03','Cấy tinh chất Vitamin C','Điện di Vitamin C giúp sáng da, mờ thâm nám','Sử dụng công nghệ điện di Ion đưa tinh chất Vitamin C nguyên chất thẩm thấu sâu vào lớp hạ bì trong 60 phút, hỗ trợ ức chế melanin, làm đều màu da, mờ vết thâm sau mụn và tăng sinh collagen.',550000.00,60,1),('DV04','Trẻ hóa da công nghệ RF','Nâng cơ, xóa nhăn vùng mặt và cổ bằng sóng RF','Ứng dụng sóng tần số vô tuyến RF đa cực tác động nhiệt sâu dưới da trong 90 phút, kích thích tái cấu trúc sợi collagen và elastin, giúp nâng cơ chảy xệ, xóa mờ rãnh cười và nếp nhăn vùng mắt.',850000.00,90,1),('DV05','Peel da sinh học','Tái tạo bề mặt da, cải thiện lỗ chân lông to','Sử dụng hoạt chất AHA/BHA nồng độ chuẩn y khoa trong 45 phút giúp loại bỏ lớp sừng già cỗi, thông thoáng lỗ chân lông, kiểm soát dầu thừa và tái tạo bề mặt da mịn màng, tươi sáng.',600000.00,45,1),('DV06','Massage body tinh dầu','Thư giãn toàn thân với tinh dầu thiên nhiên','Liệu pháp massage Thụy Điển kết hợp tinh dầu thiên nhiên nguyên chất (oải hương, sả chanh hoặc cam ngọt) trong 60 phút giúp giải tỏa căng thẳng thần kinh, thư giãn cơ bắp và cải thiện giấc ngủ.',350000.00,60,1),('DV07','Massage đá nóng','Sử dụng đá núi lửa giúp lưu thông khí huyết, giảm đau mỏi','Sử dụng đá bazan núi lửa tự nhiên được làm nóng ở nhiệt độ chuẩn kết hợp kỹ thuật ấn huyệt toàn thân trong 75 phút, giúp đả thông kinh lạc, tăng cường tuần hoàn máu và giảm đau nhức xương khớp.',450000.00,75,1),('DV08','Massage cổ vai gáy','Trị liệu chuyên sâu vùng cổ vai gáy cho dân văn phòng','Tập trung xoa bóp, bấm huyệt và day ấn chuyên sâu vùng cổ, vai, gáy và lưng trên trong 45 phút, giải phóng các điểm bó cơ do ngồi làm việc lâu, giảm nhanh triệu chứng đau đầu và tê mỏi cánh tay.',220000.00,45,1),('DV09','Gội đầu dưỡng sinh','Gội đầu thảo dược kết hợp bấm huyệt đầu mặt cổ','Gội đầu kết hợp nước nấu từ 12 loại thảo dược tự nhiên (bồ kết, vỏ bưởi, sả, gừng...) cùng kỹ thuật massage bấm huyệt vùng đầu, cổ, vai trong 45 phút giúp sạch gàu, mượt tóc và thư giãn tối đa.',180000.00,45,1),('DV10','Tắm trắng phi thuyền','Ủ trắng toàn thân công nghệ ánh sáng hồng ngoại','Liệu trình 90 phút kết hợp ủ dưỡng tinh chất ngọc trai, sữa non và công nghệ vòm ánh sáng hồng ngoại giúp dưỡng chất thẩm thấu sâu, bật tông da sáng mịn tự nhiên mà không gây bắt nắng hay bào mòn.',1200000.00,90,1),('DV11','Tẩy tế bào chết body','Tẩy da chết bằng muối biển và cà phê nguyên chất','Sử dụng hỗn hợp muối biển khoáng mịn và hạt cà phê Arabica nguyên chất massage toàn thân trong 45 phút, loại bỏ tế bào chết sần sùi, kích thích lưu thông máu và giúp da hấp thụ kem dưỡng tốt hơn.',300000.00,45,1),('DV12','Xông hơi thảo mộc','Giải độc cơ thể bằng lá xông thảo dược tự nhiên','Xông hơi khô hoặc ướt với tinh dầu sả, gừng, lá bạc hà và ngải cứu trong 30 phút giúp giãn nở lỗ chân lông, đào thải độc tố qua tuyến mồ hôi, giải cảm và giảm căng thẳng hiệu quả.',150000.00,30,1),('DV13','Ngâm chân thuốc bắc','Ngâm chân thảo dược kết hợp massage bàn chân','Ngâm chân trong nước ấm pha thang thuốc bắc gia truyền kết hợp massage bấm huyệt lòng bàn chân trong 40 phút, hỗ trợ lưu thông khí huyết, giảm tê bì chân tay và mang lại giấc ngủ sâu.',160000.00,40,1),('DV14','Triệt lông vùng nách','Triệt lông công nghệ Diode Laser không đau rát','Ứng dụng công nghệ Diode Laser bước sóng 808nm hiện đại với đầu làm lạnh Sapphire trong 20 phút, tác động chính xác vào nang lông vùng nách, giúp triệt lông nhẹ nhàng, không đau rát và giảm thâm sạm.',200000.00,20,1),('DV15','Triệt lông tay chân','Triệt lông toàn bộ tay hoặc chân','Liệu trình triệt lông toàn bộ hai tay hoặc hai chân bằng công nghệ Diode Laser trong 45 phút, giúp loại bỏ nang lông tận gốc, se khít lỗ chân lông và duy trì làn da mịn màng dài lâu.',700000.00,45,1),('DV16','Chăm sóc vùng mắt','Giảm quầng thâm và bọng mắt bằng tinh chất peptide','Massage nhẹ nhàng vùng quanh mắt kết hợp điện di tinh chất Peptide và đắp mặt nạ collagen vàng 24K trong 40 phút, giúp giảm quầng thâm, tan bọng mắt và cải thiện vết chân chim.',280000.00,40,1),('DV17','Giảm mỡ bụng chuyên sâu','Massage đánh tan mỡ kết hợp quấn nóng định hình','Kết hợp kỹ thuật massage đánh tan mỡ thủ công chuyên sâu, thoa kem gừng ớt tiêu mỡ và quấn nóng định hình trong 60 phút, hỗ trợ làm săn chắc vùng bụng và thu gọn số đo vòng eo.',650000.00,60,1),('DV18','Dưỡng sinh vùng đầu','Khai thông kinh lạc, giảm stress và mất ngủ','Kỹ thuật day ấn các huyệt đạo quan trọng trên vùng đầu, thái dương và gáy trong 50 phút giúp khai thông khí huyết lên não, giảm áp lực căng thẳng, trị chứng đau nửa đầu và mất ngủ kinh niên.',250000.00,50,1),('DV19','Liệu trình thải độc chì','Hút chì thải độc tố cho da hay trang điểm','Sử dụng máy siêu âm đầu dò kết hợp viên nang thải độc chuyên dụng trong 60 phút để hút sạch chì, cặn trang điểm và bụi mịn tích tụ sâu dưới lỗ chân lông, trả lại làn da khỏe khoắn, sáng sạch.',380000.00,60,1),('DV20','Combo thư giãn toàn diện','Xông hơi, massage đá nóng và chăm sóc da mặt cơ bản','Gói trải nghiệm trọn vẹn 120 phút bao gồm: 30 phút xông hơi thảo mộc giải độc, 60 phút massage body đá nóng thư giãn toàn thân và 30 phút chăm sóc da mặt cơ bản cấp ẩm chuyên sâu.',790000.00,120,0);
 /*!40000 ALTER TABLE `dichvu` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -255,14 +253,13 @@ CREATE TABLE `khachhang` (
   `ho` varchar(45) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL,
   `ten` varchar(45) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL,
   `soDienThoai` varchar(10) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL,
-<<<<<<< Updated upstream
-=======
+
   `matKhau` varchar(255) NOT NULL DEFAULT '123456',
   `email` varchar(100) DEFAULT NULL,
-  `role_id` int NOT NULL DEFAULT '2',
->>>>>>> Stashed changes
+
   PRIMARY KEY (`maKhachHang`),
-  UNIQUE KEY `soDienThoai_UNIQUE` (`soDienThoai`)
+  UNIQUE KEY `soDienThoai_UNIQUE` (`soDienThoai`),
+  UNIQUE KEY `email` (`email`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -272,11 +269,10 @@ CREATE TABLE `khachhang` (
 
 LOCK TABLES `khachhang` WRITE;
 /*!40000 ALTER TABLE `khachhang` DISABLE KEYS */;
-<<<<<<< Updated upstream
-INSERT INTO `khachhang` VALUES ('KH01','Nguyễn','Thị Hồng','0912000001'),('KH02','Trần','Văn Hùng','0912000002'),('KH03','Lê','Thị Bích','0912000003'),('KH04','Phạm','Minh Khoa','0912000004'),('KH05','Hoàng','Thị Loan','0912000005'),('KH06','Phan','Quốc Bảo','0912000006'),('KH07','Vũ','Thị Hạnh','0912000007'),('KH08','Đặng','Tuấn Kiệt','0912000008'),('KH09','Bùi','Thị Trang','0912000009'),('KH10','Đỗ','Hoàng Phúc','0912000010'),('KH11','Hồ','Ngọc Diệp','0912000011'),('KH12','Ngô','Gia Huy','0912000012'),('KH13','Dương','Thị Nhung','0912000013'),('KH14','Lý','Thanh Phong','0912000014'),('KH15','Trương','Cẩm Tú','0912000015'),('KH16','Võ','Đức Thắng','0912000016'),('KH17','Trịnh','Thanh Vân','0912000017'),('KH18','Đinh','Công Danh','0912000018'),('KH19','Lâm','Tuyết Nhi','0912000019'),('KH20','Mai','Anh Thư','0912000020');
-=======
 INSERT INTO `khachhang` VALUES ('KH01','Nguyễn','Thị Hồng','0912000001','123456','hong.nt01@gmail.com',2),('KH02','Trần','Văn Hùng','0912000002','123456','hung.tv02@gmail.com',2),('KH03','Lê','Thị Bích','0912000003','123456','bich.lt03@gmail.com',2),('KH04','Phạm','Minh Khoa','0912000004','123456','khoa.pm04@gmail.com',2),('KH05','Hoàng','Thị Loan','0912000005','123456','loan.ht05@gmail.com',2),('KH06','Phan','Quốc Bảo','0912000006','123456','bao.pq06@gmail.com',2),('KH07','Vũ','Thị Hạnh','0912000007','123456','hanh.vt07@gmail.com',2),('KH08','Đặng','Tuấn Kiệt','0912000008','123456','kiet.dt08@gmail.com',2),('KH09','Bùi','Thị Trang','0912000009','123456','trang.bt09@gmail.com',2),('KH10','Đỗ','Hoàng Phúc','0912000010','123456','phuc.dh10@gmail.com',2),('KH11','Hồ','Ngọc Diệp','0912000011','123456','diep.hn11@gmail.com',2),('KH12','Ngô','Gia Huy','0912000012','123456','huy.ng12@gmail.com',2),('KH13','Dương','Thị Nhung','0912000013','123456','nhung.dt13@gmail.com',2),('KH14','Lý','Thanh Phong','0912000014','123456','phong.lt14@gmail.com',2),('KH15','Trương','Cẩm Tú','0912000015','123456','tu.tc15@gmail.com',2),('KH16','Võ','Đức Thắng','0912000016','123456','thang.vd16@gmail.com',2),('KH17','Trịnh','Thanh Vân','0912000017','123456','van.tt17@gmail.com',2),('KH18','Đinh','Công Danh','0912000018','123456','danh.dc18@gmail.com',2),('KH19','Lâm','Tuyết Nhi','0912000019','123456','nhi.lt19@gmail.com',2),('KH20','Mai','Anh Thư','0912000020','123456','thu.ma20@gmail.com',2);
->>>>>>> Stashed changes
+
+INSERT INTO `khachhang` VALUES ('KH01','Nguyễn','Thị Hồng','0912000001','123456','hong.nt01@gmail.com'),('KH02','Trần','Văn Hùng','0912000002','123456','hung.tv02@gmail.com'),('KH03','Lê','Thị Bích','0912000003','123456','bich.lt03@gmail.com'),('KH04','Phạm','Minh Khoa','0912000004','123456','khoa.pm04@gmail.com'),('KH05','Hoàng','Thị Loan','0912000005','123456','loan.ht05@gmail.com'),('KH06','Phan','Quốc Bảo','0912000006','123456','bao.pq06@gmail.com'),('KH07','Vũ','Thị Hạnh','0912000007','123456','hanh.vt07@gmail.com'),('KH08','Đặng','Tuấn Kiệt','0912000008','123456','kiet.dt08@gmail.com'),('KH09','Bùi','Thị Trang','0912000009','123456','trang.bt09@gmail.com'),('KH10','Đỗ','Hoàng Phúc','0912000010','123456','phuc.dh10@gmail.com'),('KH11','Hồ','Ngọc Diệp','0912000011','123456','diep.hn11@gmail.com'),('KH12','Ngô','Gia Huy','0912000012','123456','huy.ng12@gmail.com'),('KH13','Dương','Thị Nhung','0912000013','123456','nhung.dt13@gmail.com'),('KH14','Lý','Thanh Phong','0912000014','123456','phong.lt14@gmail.com'),('KH15','Trương','Cẩm Tú','0912000015','123456','tu.tc15@gmail.com'),('KH16','Võ','Đức Thắng','0912000016','123456','thang.vd16@gmail.com'),('KH17','Trịnh','Thanh Vân','0912000017','123456','van.tt17@gmail.com'),('KH18','Đinh','Công Danh','0912000018','123456','danh.dc18@gmail.com'),('KH19','Lâm','Tuyết Nhi','0912000019','123456','nhi.lt19@gmail.com'),('KH20','Mai','Anh Thư','0912000020','123456','thu.ma20@gmail.com');
+
 /*!40000 ALTER TABLE `khachhang` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -389,8 +385,7 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
-<<<<<<< Updated upstream
--- Dump completed on 2026-11-30  9:39:38
-=======
 -- Dump completed on 2026-12-21 10:22:07
->>>>>>> Stashed changes
+
+-- Dump completed on 2026-12-16 21:32:36
+

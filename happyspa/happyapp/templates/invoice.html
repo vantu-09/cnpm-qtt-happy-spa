@@ -1,0 +1,177 @@
+{% extends 'layout/base.html' %}
+{% block title %}Lập phiếu dịch vụ{% endblock %}
+
+{% block content %}
+<div class="container-fluid mb-2">
+    <h1 class="fw-bold text-center p-2">LẬP HÓA ĐƠN</h1>
+<form>
+    <div class="row g-3 p-2">
+        <div class="col-12">
+            <div class="card bg-main h-100 mb-4 border-3">
+                <div class="card-header">
+                    <h3 class="fw-bold">Thông tin hóa đơn</h3>
+                </div>
+
+                <div class="ps-5 fs-3">
+                    <div class="card-body d-flex align-items-center ">
+                        <div class="d-flex  col-6">
+                            <label class="me-2">Mã hóa đơn:</label>
+                            <div class="fw-bold"> HD01</div>
+                        </div>
+
+                        <div class="d-flex  col-6">
+                            <label class="me-2">Ngày lập:</label>
+                            <div class="fw-bold"> 12/06/2026</div>
+                        </div>
+                    </div>
+
+                    <div class="card-body d-flex align-items-center ">
+                        <div class="d-flex  col-6">
+                            <label class="me-2">Nhân viên lập:</label>
+                            <div class="fw-bold"> Nguyên Văn Tèo</div>
+                        </div>
+
+                        <div class="d-flex  col-6 align-items-center">
+                            <label class="me-2">Trạng thái:</label>
+                            <div class="rounded-pill text-danger  p-1">Chưa thanh toán</div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="card-header">
+                    <h3 class="fw-bold">Thông tin khách hàng</h3>
+                </div>
+
+                <div class="ps-5 fs-3">
+                    <div class="card-body d-flex align-items-center ">
+                        <div class="d-flex  col-6">
+                            <label class="me-2">Mã khách hàng:</label>
+                            <div class="fw-bold"> KH01</div>
+                        </div>
+
+                        <div class="d-flex  col-6">
+                            <label class="me-2">Học và tên:</label>
+                            <div class="fw-bold">Nguyễn Thị Hồng</div>
+                        </div>
+                    </div>
+
+                    <div class="card-body d-flex align-items-center ">
+                        <div class="d-flex  col-6">
+                            <label class="me-2">Số điện thoại:</label>
+                            <div class="fw-bold"> 0912000001</div>
+                        </div>
+
+                        <div class="d-flex  col-6 align-items-center">
+                            <label class="me-2">Email:</label>
+                            <div>không có</div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="card-header">
+                    <h3 class="fw-bold">Chi tiết dịch vụ</h3>
+                </div>
+                <div class="ps-5 fs-3">
+                    <div class="card-body ">
+                        <table class="table">
+                            <tr>
+                                <th>STT</th>
+                                <th>Tên dịch vụ</th>
+                                <th>Thời gian</th>
+                                <th>Đơn giá</th>
+                                <th>Thành tiền</th>
+                            </tr>
+                            <tr>
+                                <td>1</td>
+                                <td>Chăm sóc da mặt cơ bản</td>
+                                <td>60</td>
+                                <td>250000.00</td>
+                                <td>250000.00</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Chăm sóc da mặt cơ bản</td>
+                                <td>60</td>
+                                <td>250000.00</td>
+                                <td>250000.00</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card-header">
+                    <h3 class="fw-bold">Thông tin thanh toán</h3>
+                </div>
+                <div class="ps-5 fs-3">
+                    <div class="fs-3">
+                        <label class="control-label fw-bold">Phương thức thanh toán</label>
+
+                        <div class="row">
+                            <div class="d-flex ps-3 align-items-center col-6">
+                                <input class="form-check-input" type="radio" value="cash" onchange="checkPayment()"
+                                       name="payment"/>
+                                <label class="form-check-label ms-2"><span>&#x1F4B5; </span>Tiền mặt (Cash)</label>
+                            </div>
+
+                            <div class="d-flex ps-3 align-items-center col-6">
+                                <input class="form-check-input" type="radio" value="bank" onchange="checkPayment()"
+                                       name="payment"/>
+                                <label class="form-check-label ms-2"><span>&#x1F3E6; </span>Chuyển khoản (Bank Transfer)</label>
+                            </div>
+                        </div>
+
+                        <div class="row ">
+                            <div class="d-flex ps-3 align-items-center col-6">
+                                <input class="form-check-input" type="radio" value="card" onchange="checkPayment()"
+                                       name="payment"/>
+                                <label class="form-check-label ms-2"><span>&#x1F4B3; </span>Thẻ ngân hàng (Bank
+                                    Card)</label>
+                            </div>
+
+                            <div class="d-flex ps-3 align-items-center col-6">
+                                <input class="form-check-input" type="radio" value="wallet" onchange="checkPayment()"
+                                       name="payment"/>
+                                <label class="form-check-label ms-2"><span>&#x1F45B; </span>Ví điện tử
+                                    (E-wallet)</label>
+                            </div>
+                        </div>
+
+                        <label class="control-label fw-bold">Nội dung thanh toán</label>
+                        <div class="ps-2">
+                            <div class="row col-10">
+                                <div class="col-7">Tổng tiền dịch vụ:</div>
+                                <div class="col-5 text-end">500000 VNĐ</div>
+                            </div>
+                            <div class="row col-10">
+                                <div class="col-7">Giảm giá:</div>
+                                <div class="col-5 text-end">20000 VNĐ</div>
+                            </div>
+                            <div class="row col-10">
+                                <div class="col-7">Tổng tiền thanh toán:</div>
+                                <div class="col-5 text-end">480000 VNĐ</div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="d-flex justify-content-end gap-3  me-0 mt-2">
+        <div class="d-flex flex-wrap gap-2 me-2">
+            <a class="btn btn-brand fw-bold" href="/receipt_service"><span class="text-danger me-1">&#215;</span>Hủy</a>
+            <button class="btn btn-brand fw-bold" type="button"><span class="me-1">&#x1F4BE;</span>Lưu hóa đơn</button>
+            <a class="btn btn-brand fw-bold" href="/payment" type="button"><span class="me-1">&#x2714;</span>Thanh toán</a>
+            <button class="btn btn-brand fw-bold" type="button"><span class="me-1">&#x1F5A8;</span>In hóa đơn</button>
+        </div>
+    </div>
+</form>
+</div>
+{% endblock %}

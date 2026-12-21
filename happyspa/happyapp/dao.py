@@ -1,12 +1,13 @@
-<<<<<<< Updated upstream
-from happyapp.models import  User
-=======
 from datetime import time
 from happyapp.models import User, Services, Employee, Customer, Booking, BookingDetail
->>>>>>> Stashed changes
+
+from datetime import time
+
+from happyapp.models import User, Services, Employee, Customer, Booking, BookingDetail
+
 from happyapp import app, db
 import hashlib
-from sqlalchemy import func
+from sqlalchemy import func, or_
 import cloudinary.uploader
 
 
@@ -40,14 +41,7 @@ def get_account(account_token):
         return User.query.get(token)
     return None
 
-<<<<<<< Updated upstream
-def add_user(name, username, password, avatar=None):
-    u = User(name=name.strip(), username=username.strip(), password=password.strip())
-    if avatar:
-        res = cloudinary.uploader.upload(avatar)
-        u.avatar = res['secure_url']
-    db.session.add(u)
-=======
+    db.session.commit()
 
 def load_services(kw=None, tags=None, page=1):
     query = Services.query.filter(Services.status.__eq__(1))
@@ -227,5 +221,5 @@ def delete_customer(customer_id):
         raise ValueError('Không thể xóa khách hàng đã có lịch đặt!')
 
     db.session.delete(customer)
->>>>>>> Stashed changes
+
     db.session.commit()

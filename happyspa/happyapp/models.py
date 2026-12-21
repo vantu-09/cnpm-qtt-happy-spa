@@ -1,9 +1,8 @@
-<<<<<<< Updated upstream
-from sqlalchemy import Column, Integer, String, Float, ForeignKey, Boolean, Text, Enum, DateTime
-=======
 from sqlalchemy import Column, Integer, String, Float, ForeignKey, Boolean, Text, Enum, DateTime, Numeric, Date, Time, \
     column
->>>>>>> Stashed changes
+
+from sqlalchemy import Column, Integer, String, Float, ForeignKey, Boolean, Text, Enum, DateTime, Numeric, Date, Time
+
 from enum import Enum as RoleEnum
 from flask_login import UserMixin
 from happyapp import db, app
@@ -30,13 +29,6 @@ CHUC_VU_TO_ROLE = {
 }
 
 class User(BaseModel, UserMixin):
-<<<<<<< Updated upstream
-    name = Column(String(50), nullable=False)
-    username = Column(String(50), nullable=False, unique=True)
-    password = Column(String(100), nullable=False)
-    avatar = Column(String(100), default='https://res.cloudinary.com/dxxwcby8l/image/upload/v1647056401/ipmsmnxjydrhpo21xrd8.jpg')
-    user_role = Column(Enum(UserRoleEnum), default=UserRoleEnum.USER)
-=======
     id = Column( String(10), primary_key=True)
     first_name = Column(String(45), nullable=False)
     last_name = Column(String(45), nullable=False)
@@ -142,4 +134,4 @@ class BookingDetail(db.Model):
 
     booking_id = Column('maDat', String(10), ForeignKey('lichdat.maLichDat'), primary_key=True)
     service_id = Column('maDichVu', String(10), ForeignKey('dichvu.maDichVu'), primary_key=True)
->>>>>>> Stashed changes
+
