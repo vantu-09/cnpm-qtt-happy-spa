@@ -1,9 +1,9 @@
 from datetime import time
-from happyapp.models import User, Services, Employee, Customer, Booking, BookingDetail
+from happyapp.models import User, Services, Employee, Booking, BookingDetail, UserRoleEnum
 
 from datetime import time
 
-from happyapp.models import User, Services, Employee, Customer, Booking, BookingDetail
+from happyapp.models import User, Services, Employee, Booking, BookingDetail
 
 from happyapp import app, db
 import hashlib
@@ -41,8 +41,6 @@ def get_account(account_token):
         return User.query.get(token)
     return None
 
-    db.session.commit()
-
 def load_services(kw=None, tags=None, page=1):
     query = Services.query.filter(Services.status.__eq__(1))
 
@@ -50,11 +48,13 @@ def load_services(kw=None, tags=None, page=1):
         query = query.filter(or_(Services.name.contains(kw), Services.description.contains(kw)))
 
     if tags:
-        query = query.filter(or_(*([or_(Services.name.contains(t), Services.description.contains(t)) for t in tags])))
+        query = query.filter(or_(*[
+            or_(Services.name.contains(t), Services.description.contains(t)) for t in tags
+        ]))
 
     page_size = app.config['PAGE_SIZE']
     start = (page - 1) * page_size
-    query =query.slice(start, start + page_size)
+    query = query.slice(start, start + page_size)
 
     return query.all()
 
@@ -72,16 +72,34 @@ def count_services(kw=None, tags=None):
 def load_all_services():
     return Services.query.filter(Services.status.__eq__(1)).all()
 
+def create_customer_user(full_name, phone, email=None):
+    parts = full_name.strip().rsplit(' ', 1)
+    ho = parts[0] if len(parts) > 1 else ''
+    ten = parts[-1]
+    phone = phone.strip()
+
+    ma_kh = next_customer_id()
+    if not email:
+        email = f'{phone}@happyspa.vn'
+
+    u = User(
+        id=ma_kh,
+        first_name=ho,
+        last_name=ten,
+        phone_number=phone,
+        password='123456',
+        email=email,
+        role_id=UserRoleEnum.KHACHHANG.value
+    )
+    db.session.add(u)
+    db.session.flush()
+    return u
+
 def add_booking_customer(ho_ten, sdt, ngay_dat, ma_dv):
-    kh = Customer.query.filter(Customer.phone.__eq__(sdt.strip())).first()
+    sdt = sdt.strip()
+    kh = User.query.filter(User.phone_number.__eq__(sdt)).first()
     if not kh:
-        parts = ho_ten.strip().rsplit(' ', 1)
-        ho = parts[0] if len(parts) > 1 else ''
-        ten = parts[-1]
-        ma_kh = 'KH%02d' % (Customer.query.count() + 1)
-        kh = Customer(id=ma_kh, last_name=ho, first_name=ten, phone=sdt.strip())
-        db.session.add(kh)
-        db.session.flush()
+        kh = create_customer_user(ho_ten, sdt)
 
     ma_ld = 'LD%02d' % (Booking.query.count() + 1)
     ld = Booking(
@@ -103,8 +121,8 @@ def load_staff():
     return Employee.query.filter(Employee.role.__eq__('Kỹ thuật viên')).all()
 
 def load_booking(booking_date=None):
-    query = (db.session.query(Booking, Customer, Services, Employee)
-             .join(Customer, Booking.customer_id.__eq__(Customer.id))
+    query = (db.session.query(Booking, User, Services, Employee)
+             .join(User, Booking.customer_id.__eq__(User.id))
              .join(BookingDetail, Booking.id.__eq__(BookingDetail.booking_id))
              .join(Services, BookingDetail.service_id.__eq__(Services.id))
              .outerjoin(Employee, Booking.staff_id.__eq__(Employee.id)))
@@ -115,7 +133,7 @@ def load_booking(booking_date=None):
     return query.order_by(Booking.booking_date.desc(), Booking.start_time.asc()).all()
 
 def add_booking(full_name, phone, service_id, staff_id, booking_date, start_time):
-    if len(start_time)==5:
+    if len(start_time) == 5:
         start_time = start_time + ':00'
 
     daily_count = Booking.query.filter(
@@ -135,15 +153,10 @@ def add_booking(full_name, phone, service_id, staff_id, booking_date, start_time
     if existing:
         raise ValueError('Nhân viên này đã có lịch vào khung giờ đó!')
 
-    customer = Customer.query.filter(Customer.phone.__eq__(phone.strip())).first()
-    if not customer:
-        parts = full_name.strip().rsplit(' ', 1)
-        last_name = parts[0] if len(parts) > 1 else ''
-        first_name = parts[-1]
-        customer_id = 'KH%02d' % (Customer.query.count() + 1)
-        customer = Customer(id=customer_id, last_name=last_name, first_name=first_name, phone=phone.strip())
-        db.session.add(customer)
-        db.session.flush()
+    phone = phone.strip()
+    kh = User.query.filter(User.phone_number.__eq__(phone)).first()
+    if not kh:
+        kh = create_customer_user(full_name, phone)
 
     booking_id = 'LD%02d' % (Booking.query.count() + 1)
     booking = Booking(
@@ -151,7 +164,7 @@ def add_booking(full_name, phone, service_id, staff_id, booking_date, start_time
         booking_date=booking_date,
         start_time=start_time,
         status='Đã xác nhận',
-        customer_id=customer.id,
+        customer_id=kh.id,
         receptionist_id='NV03',
         staff_id=staff_id
     )
@@ -162,64 +175,117 @@ def add_booking(full_name, phone, service_id, staff_id, booking_date, start_time
     db.session.add(detail)
     db.session.commit()
 
+def confirm_booking(booking_id, staff_id):
+    b = Booking.query.get(booking_id)
+    if not b:
+        raise ValueError('Không tìm thấy lịch đặt!')
+    if not staff_id:
+        raise ValueError('Vui lòng chọn kỹ thuật viên')
+
+    daily_count = Booking.query.filter(
+        Booking.staff_id.__eq__(staff_id),
+        Booking.booking_date.__eq__(b.booking_date),
+        Booking.status != 'Đã hủy',
+        Booking.id != booking_id
+    ).count()
+    if daily_count >= 5:
+        raise ValueError('Nhân viên này đã đạt tối đa 5 khách trên ngày')
+
+    existing = Booking.query.filter(
+        Booking.staff_id.__eq__(staff_id),
+        Booking.booking_date.__eq__(b.booking_date),
+        Booking.start_time.__eq__(b.start_time),
+        Booking.status != 'Đã hủy',
+        Booking.id != booking_id
+    ).first()
+    if existing:
+        raise ValueError('Nhân viên này đã có lịch trùng vào khung giờ đó')
+
+    b.staff_id = staff_id
+    b.status = 'Đã xác nhận'
+    db.session.commit()
+
+def cancel_booking(booking_id):
+    b = Booking.query.get(booking_id)
+    if not b:
+        raise ValueError('Không tìm thấy lịch đặt!')
+
+    b.status = 'Đã hủy'
+    db.session.commit()
+
+
 def load_customers(kw=None):
-    query = Customer.query
+    query = User.query
     if kw:
         query = query.filter(or_(
-            Customer.last_name.contains(kw),
-            Customer.first_name.contains(kw),
-            Customer.phone.contains(kw)
+            User.last_name.contains(kw),
+            User.first_name.contains(kw),
+            User.phone_number.contains(kw)
         ))
-    return query.order_by(Customer.id).all()
+    return query.order_by(User.id).all()
 
 
 def get_customer_by_id(customer_id):
-    return Customer.query.get(customer_id)
+    return User.query.get(customer_id)
 
 
-def add_customer(last_name, first_name, phone):
+def add_customer(ho, ten, phone, email=None):
     phone = phone.strip()
-    if Customer.query.filter(Customer.phone.__eq__(phone)).first():
+    if User.query.filter(User.phone_number.__eq__(phone)).first():
         raise ValueError('Số điện thoại này đã tồn tại!')
 
-    customer_id = 'KH%02d' % (Customer.query.count() + 1)
-    customer = Customer(
+    if not email or not email.strip():
+        email = f'{phone}@happyspa.vn'
+    else:
+        email = email.strip()
+
+    if User.query.filter(User.email.__eq__(email)).first():
+        raise ValueError('Email này đã tồn tại!')
+
+    customer_id = next_customer_id()
+    u = User(
         id=customer_id,
-        last_name=last_name.strip(),
-        first_name=first_name.strip(),
-        phone=phone
+        first_name=ho.strip(),
+        last_name=ten.strip(),
+        phone_number=phone,
+        email=email,
+        password='123456',
+        role_id=UserRoleEnum.KHACHHANG.value
     )
-    db.session.add(customer)
+    db.session.add(u)
     db.session.commit()
 
+def next_customer_id():
+    last = User.query.order_by(User.id.desc()).first()
+    if not last:
+        return 'KH01'
+    num = int(last.id[2:]) + 1
+    return 'KH%02d' % num
 
-def update_customer(customer_id, last_name, first_name, phone):
-    customer = Customer.query.get(customer_id)
-    if not customer:
+
+def update_customer(customer_id, ho, ten, phone, email=None):
+    u = User.query.get(customer_id)
+    if not u:
         raise ValueError('Không tìm thấy khách hàng!')
 
     phone = phone.strip()
-    existing = Customer.query.filter(
-        Customer.phone.__eq__(phone),
-        Customer.id != customer_id
-    ).first()
-    if existing:
+    if User.query.filter(User.phone_number.__eq__(phone), User.id != customer_id).first():
         raise ValueError('Số điện thoại này đã được dùng cho khách hàng khác!')
 
-    customer.last_name = last_name.strip()
-    customer.first_name = first_name.strip()
-    customer.phone = phone
+    u.first_name = ho.strip()
+    u.last_name = ten.strip()
+    u.phone_number = phone
+    if email and email.strip():
+        u.email = email.strip()
     db.session.commit()
 
-
 def delete_customer(customer_id):
-    customer = Customer.query.get(customer_id)
-    if not customer:
+    u = User.query.get(customer_id)
+    if not u:
         raise ValueError('Không tìm thấy khách hàng!')
 
     if Booking.query.filter(Booking.customer_id.__eq__(customer_id)).first():
         raise ValueError('Không thể xóa khách hàng đã có lịch đặt!')
 
-    db.session.delete(customer)
-
+    db.session.delete(u)
     db.session.commit()
