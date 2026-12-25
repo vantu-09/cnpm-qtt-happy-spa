@@ -113,14 +113,6 @@ class Services(db.Model):
     duration = Column('thoiLuong', Integer, nullable=False)
     status = Column('trangThai', Integer, nullable=False, default=1)
 
-
-class Customer(db.Model):
-    # __tablename__ = 'khachhang'
-    id = Column('maKhachHang', String(10), primary_key=True)
-    last_name = Column('ho', String(45), nullable=False)
-    first_name = Column('ten', String(45), nullable=False)
-    phone = Column('soDienThoai', String(10), nullable=False, unique=True)
-
 class Booking(db.Model):
     __tablename__ = 'lichdat'
 
