@@ -74,6 +74,34 @@ def count_services(kw=None, tags=None):
 def load_all_services():
     return Services.query.filter(Services.status.__eq__(1)).all()
 
+def get_service_by_id(service_id):
+    return Services.query.get(service_id)
+
+DEFAULT_SERVICE_IMAGE = 'https://placehold.co/800x500/c98f76/ffffff?text=Happy+Spa'
+
+SERVICE_IMAGES = {
+    'DV01': '/static/images/dv01.jpg',
+    'DV02': '/static/images/dv02.jpg',
+    'DV03': '/static/images/dv03.jpg',
+    'DV04': '/static/images/dv04.jpg',
+    'DV05': '/static/images/dv05.jpg',
+    'DV06': '/static/images/dv06.jpg',
+    'DV07': '/static/images/dv07.jpg',
+    'DV08': '/static/images/dv08.jpg',
+    'DV09': '/static/images/dv09.jpg',
+    'DV10': '/static/images/dv10.jpg',
+    'DV11': '/static/images/dv11.jpg',
+    'DV12': '/static/images/dv12.jpg',
+    'DV13': '/static/images/dv13.jpg',
+    'DV14': '/static/images/dv14.jpg',
+    'DV15': '/static/images/dv15.jpg',
+    'DV16': '/static/images/dv16.jpg',
+    'DV17': '/static/images/dv17.jpg',
+    'DV18': '/static/images/dv18.jpg',
+    'DV19': '/static/images/dv19.jpg',
+    'DV20': '/static/images/dv20.jpg',
+}
+
 def create_customer_user(full_name, phone, email=None):
     parts = full_name.strip().rsplit(' ', 1)
     ho = parts[0] if len(parts) > 1 else ''

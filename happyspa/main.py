@@ -184,6 +184,14 @@ def services():
                            pages=pages,
                            page=page)
 
+@app.route('/services/<service_id>')
+def service_detail(service_id):
+    s = dao.get_service_by_id(service_id)
+    if not s:
+        return redirect('/services')
+    image_url=dao.SERVICE_IMAGES.get(s.id, dao.DEFAULT_SERVICE_IMAGE)
+    return render_template('detail_service.html',s=s, image_url=image_url)
+
 @app.route('/booking', methods=['GET', 'POST'])
 def booking():
     err_msg = None

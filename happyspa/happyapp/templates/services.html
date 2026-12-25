@@ -24,13 +24,13 @@
 
     {% if services %}
         {% for s in services %}
-        <div class="card bg-white mb-3">
+        <div class="card bg-white mb-3" style="cursor: pointer" onclick="window.location.href='/services/{{s.id}}'">
             <div class="card-body">
                 <h4 class="card-title">{{ s.name }}</h4>
                 <p class="card-text">{{ s.description or '' }}</p>
                 <div class="d-flex justify-content-end align-items-center gap-3">
                     <span>{{ "{:,.0f}".format(s.price) }} VNĐ</span>
-                    <a href="/booking?ma_dv={{ s.id }}" class="btn btn-primary">Đặt lịch</a>
+                    <a href="/booking?ma_dv={{ s.id }}" class="btn btn-primary" onclick="event.stopPropagation();">Đặt lịch</a>
                 </div>
             </div>
         </div>
