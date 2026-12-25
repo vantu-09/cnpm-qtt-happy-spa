@@ -88,8 +88,7 @@ def create_customer_user(full_name, phone, email=None):
         last_name=ten,
         phone_number=phone,
         password='123456',
-        email=email,
-        role_id=UserRoleEnum.KHACHHANG.value
+        email=email
     )
     db.session.add(u)
     db.session.flush()
@@ -249,8 +248,7 @@ def add_customer(ho, ten, phone, email=None):
         last_name=ten.strip(),
         phone_number=phone,
         email=email,
-        password='123456',
-        role_id=UserRoleEnum.KHACHHANG.value
+        password='123456'
     )
     db.session.add(u)
     db.session.commit()

@@ -265,4 +265,4 @@ def delete_customer(customer_id):
 if __name__ == '__main__':
     with app.app_context():
         from happyapp import admin
-    app.run(debug=True)
+    app.run(debug=True, port=1111)
