@@ -17,6 +17,13 @@
                     <a class="nav-link text-white" href="/booking">Đặt lịch</a>
                 </li>
 
+                <!--                 {% if not (current_user.is_authenticated and current_user.has_role('Khách hàng')) %}-->
+                <li class="nav-item">
+                    <a href="/cart">&#x1F552;<span class="text-light cart-counter">0</span></a>
+                </li>
+<!--                {% endif %}-->
+
+
                 {% if current_user.is_authenticated and current_user.has_role('Quản lý', 'Lễ tân') %}
                 <li class="nav-item">
                     <a class="nav-link text-white" href="/bookings">Danh sách đặt lịch</a>
@@ -54,7 +61,7 @@
                     <ul class="dropdown-menu dropdown-menu-end">
                         <li><a class="dropdown-item" href="/manage">Quản lý danh mục dịch vụ</a></li>
                         <li><a class="dropdown-item" href="/setting">Cập nhật hệ thống</a></li>
-                        <li><a class="dropdown-item" href="/report">Báo cáo thống kê</a></li>
+                        <li><a class="dropdown-item" href="/stats">Báo cáo thống kê</a></li>
                     </ul>
                 </li>
                 {% endif %}

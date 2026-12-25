@@ -6,6 +6,7 @@ from sqlalchemy import Column, Integer, String, Float, ForeignKey, Boolean, Text
 from enum import Enum as RoleEnum
 from flask_login import UserMixin
 from happyapp import db, app
+from datetime import    datetime
 
 class BaseModel(db.Model):
     __abstract__ = True
@@ -130,3 +131,19 @@ class BookingDetail(db.Model):
     booking_id = Column('maDat', String(10), ForeignKey('lichdat.maLichDat'), primary_key=True)
     service_id = Column('maDichVu', String(10), ForeignKey('dichvu.maDichVu'), primary_key=True)
 
+
+class Receipt(db.Model):
+    __tablename__ = 'phieudichvu'
+    id = Column('maPhieu', String(10), primary_key=True)
+    created_date = Column('ngayLapPhieu', DateTime, nullable=False, default=datetime.now)
+    note = Column('ghiChu', Text, nullable=True)
+    feedback = Column('phanHoi', Text, nullable=True)
+    booking_id = Column('maDat', String(10), ForeignKey('lichdat.maLichDat'), nullable=True)
+    customer_id = Column('maKhachHang', String(10), ForeignKey('khachhang.maKhachHang'), nullable=False)
+    staff_id = Column('maKyThuatVien', String(10), ForeignKey('nhanvien.maNhanVien'), nullable=False)
+
+class ReceiptDetails(db.Model):
+    __tablename__ = 'chitietphieudichvu'
+    receipt_id = Column('maPhieu', String(10), ForeignKey('phieudichvu.maPhieu'), primary_key=True)
+    service_id = Column('maDichVu', String(10), ForeignKey('dichvu.maDichVu'), primary_key=True)
+    unit_price = Column('donGia', Numeric(12, 2), nullable=False)

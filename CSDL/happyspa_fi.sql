@@ -1,6 +1,6 @@
 -- MySQL dump 10.13  Distrib 8.0.46, for Win64 (x86_64)
 --
--- Host: localhost    Database: happyspa
+-- Host: 127.0.0.1    Database: happyspa
 -- ------------------------------------------------------
 -- Server version	8.0.46
 
@@ -116,7 +116,7 @@ CREATE TABLE `chitietlichdat` (
 
 LOCK TABLES `chitietlichdat` WRITE;
 /*!40000 ALTER TABLE `chitietlichdat` DISABLE KEYS */;
-INSERT INTO `chitietlichdat` VALUES ('LD01','DV01'),('LD18','DV01'),('LD03','DV02'),('LD07','DV03'),('LD09','DV04'),('LD16','DV05'),('LD02','DV06'),('LD19','DV06'),('LD06','DV07'),('LD04','DV08'),('LD05','DV09'),('LD20','DV09'),('LD17','DV10'),('LD08','DV11'),('LD10','DV12'),('LD11','DV13'),('LD12','DV14'),('LD13','DV16'),('LD14','DV18'),('LD15','DV19');
+INSERT INTO `chitietlichdat` VALUES ('LD01','DV01'),('LD18','DV01'),('LD24','DV01'),('LD03','DV02'),('LD21','DV02'),('LD22','DV02'),('LD23','DV02'),('LD25','DV02'),('LD26','DV02'),('LD07','DV03'),('LD09','DV04'),('LD16','DV05'),('LD02','DV06'),('LD19','DV06'),('LD06','DV07'),('LD04','DV08'),('LD05','DV09'),('LD20','DV09'),('LD17','DV10'),('LD08','DV11'),('LD10','DV12'),('LD11','DV13'),('LD12','DV14'),('LD13','DV16'),('LD14','DV18'),('LD15','DV19');
 /*!40000 ALTER TABLE `chitietlichdat` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -253,10 +253,9 @@ CREATE TABLE `khachhang` (
   `ho` varchar(45) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL,
   `ten` varchar(45) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL,
   `soDienThoai` varchar(10) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL,
-
   `matKhau` varchar(255) NOT NULL DEFAULT '123456',
   `email` varchar(100) DEFAULT NULL,
-
+  `role_id` int NOT NULL DEFAULT '2',
   PRIMARY KEY (`maKhachHang`),
   UNIQUE KEY `soDienThoai_UNIQUE` (`soDienThoai`),
   UNIQUE KEY `email` (`email`)
@@ -269,7 +268,7 @@ CREATE TABLE `khachhang` (
 
 LOCK TABLES `khachhang` WRITE;
 /*!40000 ALTER TABLE `khachhang` DISABLE KEYS */;
-INSERT INTO `khachhang` VALUES ('KH01','Nguyễn','Thị Hồng','0912000001','123456','hong.nt01@gmail.com',2),('KH02','Trần','Văn Hùng','0912000002','123456','hung.tv02@gmail.com',2),('KH03','Lê','Thị Bích','0912000003','123456','bich.lt03@gmail.com',2),('KH04','Phạm','Minh Khoa','0912000004','123456','khoa.pm04@gmail.com',2),('KH05','Hoàng','Thị Loan','0912000005','123456','loan.ht05@gmail.com',2),('KH06','Phan','Quốc Bảo','0912000006','123456','bao.pq06@gmail.com',2),('KH07','Vũ','Thị Hạnh','0912000007','123456','hanh.vt07@gmail.com',2),('KH08','Đặng','Tuấn Kiệt','0912000008','123456','kiet.dt08@gmail.com',2),('KH09','Bùi','Thị Trang','0912000009','123456','trang.bt09@gmail.com',2),('KH10','Đỗ','Hoàng Phúc','0912000010','123456','phuc.dh10@gmail.com',2),('KH11','Hồ','Ngọc Diệp','0912000011','123456','diep.hn11@gmail.com',2),('KH12','Ngô','Gia Huy','0912000012','123456','huy.ng12@gmail.com',2),('KH13','Dương','Thị Nhung','0912000013','123456','nhung.dt13@gmail.com',2),('KH14','Lý','Thanh Phong','0912000014','123456','phong.lt14@gmail.com',2),('KH15','Trương','Cẩm Tú','0912000015','123456','tu.tc15@gmail.com',2),('KH16','Võ','Đức Thắng','0912000016','123456','thang.vd16@gmail.com',2),('KH17','Trịnh','Thanh Vân','0912000017','123456','van.tt17@gmail.com',2),('KH18','Đinh','Công Danh','0912000018','123456','danh.dc18@gmail.com',2),('KH19','Lâm','Tuyết Nhi','0912000019','123456','nhi.lt19@gmail.com',2),('KH20','Mai','Anh Thư','0912000020','123456','thu.ma20@gmail.com',2);
+INSERT INTO `khachhang` VALUES ('KH01','Nguyễn','Thị Hồng','0912000001','123456','hong.nt01@gmail.com',2),('KH02','Trần','Văn Hùng','0912000002','123456','hung.tv02@gmail.com',2),('KH03','Lê','Thị Bích','0912000003','123456','bich.lt03@gmail.com',2),('KH04','Phạm','Minh Khoa','0912000004','123456','khoa.pm04@gmail.com',2),('KH05','Hoàng','Thị Loan','0912000005','123456','loan.ht05@gmail.com',2),('KH06','Phan','Quốc Bảo','0912000006','123456','bao.pq06@gmail.com',2),('KH07','Vũ','Thị Hạnh','0912000007','123456','hanh.vt07@gmail.com',2),('KH08','Đặng','Tuấn Kiệt','0912000008','123456','kiet.dt08@gmail.com',2),('KH09','Bùi','Thị Trang','0912000009','123456','trang.bt09@gmail.com',2),('KH10','Đỗ','Hoàng Phúc','0912000010','123456','phuc.dh10@gmail.com',2),('KH11','Hồ','Ngọc Diệp','0912000011','123456','diep.hn11@gmail.com',2),('KH12','Ngô','Gia Huy','0912000012','123456','huy.ng12@gmail.com',2),('KH13','Dương','Thị Nhung','0912000013','123456','nhung.dt13@gmail.com',2),('KH14','Lý','Thanh Phong','0912000014','123456','phong.lt14@gmail.com',2),('KH15','Trương','Cẩm Tú','0912000015','123456','tu.tc15@gmail.com',2),('KH16','Võ','Đức Thắng','0912000016','123456','thang.vd16@gmail.com',2),('KH17','Trịnh','Thanh Vân','0912000017','123456','van.tt17@gmail.com',2),('KH18','Đinh','Công Danh','0912000018','123456','danh.dc18@gmail.com',2),('KH19','Lâm','Tuyết Nhi','0912000019','123456','nhi.lt19@gmail.com',2),('KH20','Mai','Anh Thư','0912000020','123456','thu.ma20@gmail.com',2),('KH21','Trần Anh','Quốc','0913424170','123456','0913424170@happyspa.vn',2);
 /*!40000 ALTER TABLE `khachhang` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -304,7 +303,7 @@ CREATE TABLE `lichdat` (
 
 LOCK TABLES `lichdat` WRITE;
 /*!40000 ALTER TABLE `lichdat` DISABLE KEYS */;
-INSERT INTO `lichdat` VALUES ('LD01','2026-11-01','09:00:00','Đã hoàn thành','KH01','NV03','NV09'),('LD02','2026-11-02','10:00:00','Đã hoàn thành','KH02','NV03','NV10'),('LD03','2026-11-03','14:00:00','Đã hoàn thành','KH03','NV04','NV11'),('LD04','2026-11-04','15:30:00','Đã hoàn thành','KH04','NV04','NV12'),('LD05','2026-11-05','09:30:00','Đã hoàn thành','KH05','NV05','NV13'),('LD06','2026-11-06','11:00:00','Đã hoàn thành','KH06','NV03','NV14'),('LD07','2026-11-07','13:30:00','Đã hoàn thành','KH07','NV04','NV15'),('LD08','2026-11-08','16:00:00','Đã hoàn thành','KH08','NV05','NV16'),('LD09','2026-11-09','10:30:00','Đã hoàn thành','KH09','NV03','NV17'),('LD10','2026-11-10','14:30:00','Đã hoàn thành','KH10','NV04','NV18'),('LD11','2026-11-11','09:00:00','Đã hoàn thành','KH11','NV05','NV19'),('LD12','2026-11-12','15:00:00','Đã hoàn thành','KH12','NV03','NV20'),('LD13','2026-11-13','11:30:00','Đã hoàn thành','KH13','NV04','NV09'),('LD14','2026-11-14','17:00:00','Đã hoàn thành','KH14','NV05','NV10'),('LD15','2026-11-15','08:30:00','Đã hoàn thành','KH15','NV03','NV11'),('LD16','2026-11-16','10:00:00','Đã hủy','KH16','NV04',NULL),('LD17','2026-11-17','14:00:00','Đã hủy','KH17','NV05',NULL),('LD18','2026-12-01','09:00:00','Đã xác nhận','KH18','NV03','NV12'),('LD19','2026-12-02','10:30:00','Chờ xác nhận','KH19','NV04',NULL),('LD20','2026-12-03','15:00:00','Chờ xác nhận','KH20','NV05',NULL);
+INSERT INTO `lichdat` VALUES ('LD01','2026-11-01','09:00:00','Đã hoàn thành','KH01','NV03','NV09'),('LD02','2026-11-02','10:00:00','Đã hoàn thành','KH02','NV03','NV10'),('LD03','2026-11-03','14:00:00','Đã hoàn thành','KH03','NV04','NV11'),('LD04','2026-11-04','15:30:00','Đã hoàn thành','KH04','NV04','NV12'),('LD05','2026-11-05','09:30:00','Đã hoàn thành','KH05','NV05','NV13'),('LD06','2026-11-06','11:00:00','Đã hoàn thành','KH06','NV03','NV14'),('LD07','2026-11-07','13:30:00','Đã hoàn thành','KH07','NV04','NV15'),('LD08','2026-11-08','16:00:00','Đã hoàn thành','KH08','NV05','NV16'),('LD09','2026-11-09','10:30:00','Đã hoàn thành','KH09','NV03','NV17'),('LD10','2026-11-10','14:30:00','Đã hoàn thành','KH10','NV04','NV18'),('LD11','2026-11-11','09:00:00','Đã hoàn thành','KH11','NV05','NV19'),('LD12','2026-11-12','15:00:00','Đã hoàn thành','KH12','NV03','NV20'),('LD13','2026-11-13','11:30:00','Đã hoàn thành','KH13','NV04','NV09'),('LD14','2026-11-14','17:00:00','Đã hoàn thành','KH14','NV05','NV10'),('LD15','2026-11-15','08:30:00','Đã hoàn thành','KH15','NV03','NV11'),('LD16','2026-11-16','10:00:00','Đã hủy','KH16','NV04',NULL),('LD17','2026-11-17','14:00:00','Đã hủy','KH17','NV05',NULL),('LD18','2026-12-01','09:00:00','Đã xác nhận','KH18','NV03','NV12'),('LD19','2026-12-02','10:30:00','Chờ xác nhận','KH19','NV04',NULL),('LD20','2026-12-03','15:00:00','Chờ xác nhận','KH20','NV05',NULL),('LD21','2027-01-01','17:00:00','Đã xác nhận','KH21','NV03','NV09'),('LD22','2027-01-01','19:00:00','Đã xác nhận','KH21','NV03','NV10'),('LD23','2026-12-27','09:05:00','Đã xác nhận','KH21','NV03','NV09'),('LD24','2027-01-01','09:00:00','Đã hủy','KH21','NV03',NULL),('LD25','2027-01-11','09:00:00','Đã hủy','KH21','NV03',NULL),('LD26','2027-01-11','09:00:00','Đã xác nhận','KH21','NV03','NV14');
 /*!40000 ALTER TABLE `lichdat` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -382,7 +381,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-21 10:22:07
-
--- Dump completed on 2026-12-16 21:32:36
-
+-- Dump completed on 2026-12-25 18:31:38

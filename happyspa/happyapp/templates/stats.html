@@ -1,0 +1,178 @@
+{% extends 'layout/base.html' %}
+{% block title %}Báo cáo tổng quan{% endblock %}
+
+{% block content %}
+
+<div class="container p-3">
+    <h1 class='fw-bold text-center'>XEM BÁO CÁO TỔNG QUAN</h1>
+
+    {% if err_msg %}
+    <div class="alert alert-danger text-center">{{ err_msg }}</div>
+    {% endif%}
+
+    <form method="get" action="">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5 class="fw-bold mb-2">Tiêu chí thống kê</h5>
+            <div class="d-flex gap-3">
+                <button class="btn btn-brand">Xem thống kê</button>
+            </div>
+        </div>
+
+        <div class="border border-3  p-4 mb-4 bg-light">
+            <div>
+                <div class="row ">
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Loại báo cáo</label>
+                        <select class="form-select" name="stats_type">
+                            <option value="revenue" selected>Doanh thu</option>
+                            <option value="frequency">Tần suất</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Thời gian</label>
+                        <select class="form-select col-6 mb-2" name="time">
+                            <option value="" selected>--Chọn thời gian--</option>
+                            <option value="month">Theo tháng</option>
+                            <option value="quarter">Theo quý</option>
+                        </select>
+                        <input class="form-control col-6" placeholder="Năm......" name='year'/>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Dịch vụ</label>
+                        <select class="form-select" name="service_id">
+                            <option value="" selected>--Chọn loại dịch vụ--</option>
+                            <option value="all">All</option>
+                            {% for s in services %}
+                            <option value="{{s.id}}">{{ s.name}}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </form>
+
+    <h5 class="fw-bold mb-3"> Biểu đồ thống kê</h5>
+    <div class="border border-3 mb-4 p-3 bg-light d-flex justify-content-center align-items-center" style="min-height: 175px;">
+        {% if revenue_service or revenue_times or frequency_service or frequency_times %}
+        <canvas id="myChart" ></canvas>
+        {% else %}
+        <div class="text-center text-muted">Chưa có dữ liệu thống kê</div>
+        {% endif %}
+    </div>
+
+
+    <h5 class="fw-bold mb-2">Bảng dữ liệu chi tiết</h5>
+    <div class="border border-3 p-3 bg-light overflow-auto" style="min-height: 220px;max-height: 500px ">
+        <table class="table">
+            {% if revenue_service %}
+            <tr>
+                <th>Id</th>
+                <th>Tên sản phẩm</th>
+                <th>Doanh thu</th>
+            </tr>
+            {% for s in revenue_service %}
+            <tr>
+                <td>{{ s[0] }}</td>
+                <td>{{ s[1] }}</td>
+                <td>{{ "{:,}".format(s[2]) }} VNĐ</td>
+            </tr>
+            {% endfor %}
+
+            {%elif revenue_times %}
+            <tr>
+                <th>Thời gian</th>
+                <th>Doanh thu</th>
+            </tr>
+            {% for t in revenue_times %}
+            <tr>
+                <td>{{ t[0] }}</td>
+                <td>{{ "{:,}".format(t[1]) }} VNĐ</td>
+            </tr>
+            {%endfor%}
+
+            {% elif frequency_service %}
+            <tr>
+                <th>Id</th>
+                <th>Tên sản phẩm</th>
+                <th>Tần suất</th>
+            </tr>
+            {% for s in frequency_service %}
+            <tr>
+                <td>{{ s[0] }}</td>
+                <td>{{ s[1] }}</td>
+                <td>{{ s[2] }} Lượt</td>
+            </tr>
+            {% endfor %}
+
+            {%elif frequency_times %}
+            <tr>
+                <th>Thời gian</th>
+                <th>Tần suất</th>
+            </tr>
+            {% for t in frequency_times %}
+            <tr>
+                <td>{{ t[0] }}</td>
+                <td>{{ t[1] }} Lượt</td>
+            </tr>
+            {%endfor%}
+
+            {% else %}
+            <div>
+                <td colspan="7" class="text-center text-muted">
+                    Chưa có dữ liệu thống kê
+                </td>
+            </div>
+            {% endif %}
+        </table>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/draw.js') }}"></script>
+<script>
+    window.onload = function () {
+        {% if revenue_service %}
+            let data1 = [];
+            let label1 = [];
+            {% for s in revenue_service %}
+                data1.push({{ s[2] }});
+                label1.push('{{ s[1] }}');
+            {% endfor %}
+            drawChart(data1, label1, 'Doanh thu theo dịch vụ', 'bar', 'myChart');
+
+        {% elif revenue_times %}
+            let data2 = [];
+            let label2 = [];
+            {% for s in revenue_times %}
+                data2.push({{ s[1] }});
+                label2.push({{ s[0] }});
+            {% endfor %}
+            drawChart(data2, label2, 'Doanh thu theo thời gian', 'bar', 'myChart');
+
+        {% elif frequency_service %}
+            let data3 = [];
+            let label3 = [];
+            {% for s in frequency_service %}
+                data3.push({{ s[2] }});
+                label3.push('{{ s[1] }}');
+            {% endfor %}
+            drawChart(data3, label3, 'Tần suất theo dịch vụ', 'bar', 'myChart');
+
+        {% elif frequency_times %}
+            let data4 = [];
+            let label4 = [];
+            {% for s in frequency_times %}
+                data4.push({{ s[1] }});
+                label4.push({{ s[0] }});
+            {% endfor %}
+            drawChart(data4, label4, 'Tần suất theo thời gian', 'bar', 'myChart');
+        {% endif %}
+    }
+</script>
+
+{% endblock %}
