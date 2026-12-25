@@ -5,9 +5,17 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="cae08d7f-78b6-4511-b1aa-d71390913c2a" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/../CSDL/happyspa_fi.sql" beforeDir="false" afterPath="$PROJECT_DIR$/../CSDL/happyspa_fi.sql" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/happyspa.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/happyspa.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/happyapp/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/happyapp/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/happyapp/dao.py" beforeDir="false" afterPath="$PROJECT_DIR$/happyapp/dao.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/happyapp/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/happyapp/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/happyapp/static/js/main.js" beforeDir="false" afterPath="$PROJECT_DIR$/happyapp/static/js/main.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/happyapp/templates/layout/header.html" beforeDir="false" afterPath="$PROJECT_DIR$/happyapp/templates/layout/header.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/happyapp/templates/payment.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/happyapp/templates/report.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -88,6 +96,9 @@
   &quot;fromUser&quot;: false
 }</component>
   <component name="ProjectId" id="3NJBAoGxl0ryfNUR13dsHIcbg8s" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="1" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -104,7 +115,7 @@
     "git-widget-placeholder": "main",
     "ignore.virus.scanning.warn.message": "true",
     "junie.onboarding.icon.badge.shown": "true",
-    "last_opened_file_path": "D:/tu_temp/cnpm-qtt-happy-spa/happyspa",
+    "last_opened_file_path": "D:/HK1_261_/cnpm-qtt-happy-spa/happyspa/happyapp/templates",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
     "node.js.detected.package.tslint": "true",
@@ -118,6 +129,10 @@
   }
 }]]></component>
   <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\HK1_261_\cnpm-qtt-happy-spa\happyspa\happyapp\templates" />
+      <recent name="D:\HK1_261_\cnpm-qtt-happy-spa\happyspa\happyapp\static\js" />
+    </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="D:\tu_temp\hehe\cnpm-qtt-happy-spa\happyspa\happyapp\static" />
     </key>
@@ -156,7 +171,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-python-sdk-f644669ce6d9-5c0e4880bfa8-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-262.13037.18" />
+        <option value="bundled-python-sdk-73a66231627c-5bd6d13a2a75-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-262.10968.92" />
       </set>
     </attachedChunks>
   </component>

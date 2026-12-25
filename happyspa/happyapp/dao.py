@@ -1,14 +1,16 @@
 from datetime import time
 from happyapp.models import User, Services, Employee, Booking, BookingDetail, UserRoleEnum
 
-from datetime import time
+from flask_login import login_user
+from datetime import time, datetime
 
-from happyapp.models import User, Services, Employee, Booking, BookingDetail
+from happyapp.models import User, Services, Employee, Booking, BookingDetail,  Receipt, ReceiptDetails
 
 from happyapp import app, db
 import hashlib
 from sqlalchemy import func, or_
 import cloudinary.uploader
+from flask_login import current_user
 
 
 def authenticate(username, password):
@@ -287,3 +289,61 @@ def delete_customer(customer_id):
 
     db.session.delete(u)
     db.session.commit()
+
+
+def add_receipt(cart):
+    if cart:
+        r = Receipt(user=current_user)
+        db.session.add(r)
+
+        for c in cart.values():
+            d = ReceiptDetails(quantity=c['quantity'], price=c['price'], receipt=r, product_id=c['id'])
+            db.session.add(d)
+
+        db.session.commit()
+
+def stats_revenue_by_service(service_id, year=None):
+
+    query = (db.session.query(Services.id, Services.name, func.sum(ReceiptDetails.unit_price))
+             .join(ReceiptDetails, ReceiptDetails.service_id==Services.id).group_by(Services.id))
+
+    if year:
+        query = (
+            query.join(Receipt, ReceiptDetails.receipt_id == Receipt.id)
+            .filter(func.extract('year', Receipt.created_date) == year)
+        )
+
+    if service_id and service_id!='all':
+        query = query.filter(Services.id==service_id)
+
+    return query.group_by(Services.id, Services.name).all()
+
+def stats_revenue_by_time(time, year=None):
+    if not year:
+        year = datetime.now().year
+
+    return (db.session.query(func.extract(time, Receipt.created_date), func.sum(ReceiptDetails.unit_price))
+            .join(ReceiptDetails, ReceiptDetails.receipt_id==Receipt.id).filter(func.extract('year', Receipt.created_date)==year)
+            .group_by(func.extract(time, Receipt.created_date)).all())
+
+def stats_frequency_by_service(service_id, year=None):
+
+    query = (db.session.query(Services.id, Services.name, func.count(Receipt.id))
+             .join(ReceiptDetails, ReceiptDetails.service_id==Services.id)
+             .join(Receipt, ReceiptDetails.receipt_id==Receipt.id))
+
+    if year:
+        query = query.filter(func.extract('year', Receipt.created_date) == year)
+
+    if service_id and service_id!='all':
+        query = query.filter(Services.id==service_id)
+
+    return query.group_by(Services.id, Services.name).all()
+
+def stats_frequency_by_time(time, year=None):
+    if not year:
+        year = datetime.now().year
+
+    return (db.session.query(func.extract(time, Receipt.created_date), func.count(Receipt.id))
+            .join(ReceiptDetails, ReceiptDetails.receipt_id==Receipt.id).filter(func.extract('year', Receipt.created_date)==year)
+            .group_by(func.extract(time, Receipt.created_date)).all())

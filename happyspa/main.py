@@ -1,6 +1,6 @@
 import traceback
 
-from flask import request, redirect
+from flask import request, redirect,session
 from flask import Flask, render_template
 import math
 
@@ -8,7 +8,7 @@ from flask_login import login_user, login_required, logout_user
 
 from happyapp import app as db_app, dao, login
 from happyapp.utils import role_required
-from happyapp import app
+from happyapp import app,utils
 
 
 #-----------------------Nguyên Văn Tú-------------#
@@ -74,10 +74,35 @@ def setting():
     return render_template("setting.html", errors={}, config=sample_config, services=[], kw="")
 
 #------------------Võ Trọng Tú-------------------
-@app.route('/report')
+@app.route('/stats', methods = ['get'])
 @role_required("Quản lý")
-def report():
-    return render_template("report.html")
+def stats():
+    err_msg=None
+    revenue_times = revenue_service= frequency_service= frequency_times=[]
+    services=dao.load_all_services()
+
+    if request.args:
+        stats_type = request.args.get('stats_type')
+        service_id = request.args.get('service_id')
+        time = request.args.get('time')
+        year = request.args.get('year')
+
+        if not service_id and not time:
+            err_msg = 'Vui lòng chọn điền kiện thống kê!'
+        elif stats_type == 'revenue':
+            if service_id:
+                revenue_service = dao.stats_revenue_by_service(service_id, year)
+            else:
+                revenue_times = dao.stats_revenue_by_time(time, year)
+        else:
+            if service_id:
+                frequency_service = dao.stats_frequency_by_service(service_id, year)
+            else:
+                frequency_times = dao.stats_frequency_by_time(time, year)
+
+    return render_template("stats.html", services=services,err_msg=err_msg,
+                           revenue_service=revenue_service,revenue_times=revenue_times,
+                           frequency_service=frequency_service, frequency_times=frequency_times)
 
 @app.route('/receipt_service')
 @role_required('Quản lý', 'Lễ tân', 'Kỹ thuật viên')
@@ -90,6 +115,55 @@ def invoice():
     return render_template('invoice.html')
 
 
+
+@app.route('/cart')
+@role_required('Khách hàng')
+def cart():
+    return render_template('cart.html')
+
+@app.route('/api/carts', methods=['post'])
+def add_to_cart():
+    cart = session.get('cart')
+    if not cart:
+        cart = {}
+
+    id = str(request.json.get('id'))
+    if id in cart:
+        cart[id]["quantity"] += 1
+    else:
+        cart[id] = {
+            "id": id,
+            "name": request.json.get('name'),
+            "price": request.json.get('price'),
+            "quantity": 1
+        }
+
+    session['cart'] = cart
+
+    return utils.count_cart(cart)
+
+
+@app.route('/api/carts/<product_id>', methods=['put'])
+def update_cart(product_id):
+    cart = session.get('cart')
+
+    if cart and product_id in cart:
+        cart[product_id]['quantity'] = int(request.json.get('quantity', cart[product_id]['quantity']))
+
+        session['cart'] = cart
+
+    return utils.count_cart(cart)
+
+@app.route('/api/carts/<product_id>', methods=['delete'])
+def delete_cart(product_id):
+    cart = session.get('cart')
+
+    if cart and product_id in cart:
+        del cart[product_id]
+
+        session['cart'] = cart
+
+    return utils.count_cart(cart)
 
 # ------------------------Trần Anh Quốc--------------------#
 
@@ -265,4 +339,4 @@ def delete_customer(customer_id):
 if __name__ == '__main__':
     with app.app_context():
         from happyapp import admin
-    app.run(debug=True, port=1111)
+    app.run(debug=True)
