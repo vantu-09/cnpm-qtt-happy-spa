@@ -110,6 +110,7 @@ class Services(db.Model):
     id = Column('maDichVu', String(10), primary_key=True)
     name = Column('tenDichVu', String(10), nullable=False)
     description = Column('moTa', Text, nullable=False)
+    detail_description = Column('moTaChiTiet', Text, nullable=False)
     price = Column('giaDichVu', Numeric(12, 2), nullable=False)
     duration = Column('thoiLuong', Integer, nullable=False)
     status = Column('trangThai', Integer, nullable=False, default=1)

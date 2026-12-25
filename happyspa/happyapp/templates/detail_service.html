@@ -1,0 +1,36 @@
+{% extends 'layout/base.html' %}
+{% block title %}{{ s.name }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="card bg-white p-4">
+        <div class="row g-4 align-items-center">
+            <div class="col-md-6">
+                <img src="{{ image_url }}" alt="{{ s.name }}" class="img-fluid rounded w-100">
+            </div>
+            <div class="col-md-6">
+                <h3 class="fw-bold mb-3">{{ s.name }}</h3>
+                <p class="fs-5 text-danger fw-bold mb-2">
+                    {{ "{:,.0f}".format(s.price) }} VNĐ
+                </p>
+                <p class="mb-3">
+                    <strong>Thời lượng:</strong> {{ s.duration }} phút
+                </p>
+                <p class="mb-3">{{ s.description or '' }}</p>
+
+                {% if s.detail_description %}
+                <div class="p-3 bg-light rounded mb-4">
+                    <h6 class="fw-bold mb-1">Chi tiết liệu trình</h6>
+                    <p class="mb-0">{{ s.detail_description }}</p>
+                </div>
+                {% endif %}
+
+                <div class="d-flex gap-2">
+                    <a href="/booking?ma_dv={{ s.id }}" class="btn btn-success">Đặt lịch ngay</a>
+                    <a href="/services" class="btn btn-secondary">Quay lại</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
