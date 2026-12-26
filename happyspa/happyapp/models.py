@@ -31,6 +31,7 @@ CHUC_VU_TO_ROLE = {
 
 class User(BaseModel, UserMixin):
     __tablename__ = 'khachhang'
+    PREFIX = 'KH'
     id = Column('maKhachHang', String(10), primary_key=True)
     last_name = Column('ho', String(45), nullable=False)
     first_name = Column('ten', String(45), nullable=False)
@@ -68,7 +69,7 @@ class User(BaseModel, UserMixin):
 
 class Employee(db.Model, UserMixin):
     __tablename__ = 'nhanvien'
-
+    PREFIX = 'NV'
     id = Column('maNhanVien', String(10), primary_key=True)
     role = Column(
         'chucVu',
@@ -106,7 +107,7 @@ class Employee(db.Model, UserMixin):
 
 class Services(db.Model):
     __tablename__ = 'dichvu'
-
+    PREFIX = 'DV'
     id = Column('maDichVu', String(10), primary_key=True)
     name = Column('tenDichVu', String(100), nullable=False)
     description = Column('moTa', Text, nullable=False)
@@ -117,7 +118,7 @@ class Services(db.Model):
 
 class Booking(db.Model):
     __tablename__ = 'lichdat'
-
+    PREFIX = 'LD'
     id = Column('maLichDat', String(10), primary_key=True)
     booking_date = Column('ngayDat', Date, nullable=False)
     start_time = Column('gioBatDau', Time, nullable=False)
@@ -135,6 +136,7 @@ class BookingDetail(db.Model):
 
 class Receipt(db.Model):
     __tablename__ = 'phieudichvu'
+    PREFIX = 'PDV'
     id = Column('maPhieu', String(10), primary_key=True)
     created_date = Column('ngayLapPhieu', DateTime, nullable=False, default=datetime.now)
     note = Column('ghiChu', Text, nullable=True)
@@ -161,3 +163,15 @@ class SystemConfig(db.Model):
 
     def __str__(self):
         return f'{self.id} - {self.spa_name}'
+
+class Invoice(db.Model):
+    __tablename__ = 'hoadon'
+    PREFIX = 'HD'
+    id = Column('maHoaDon', String(10), primary_key=True)
+    payment_date = Column('ngayThanhToan', DateTime, nullable=False, default=datetime.now)
+    payment_method = Column('phuongThucThanhToan', String(45), nullable=False)
+    vat = Column('thueVAT', Numeric(5, 2), nullable=False)
+    discount = Column('giamGia', Numeric(12, 2), nullable=False, default=0.00)
+    total_amount = Column('tongTien', Numeric(12, 2), nullable=False)
+    receipt_id = Column('maPhieu', String(10), ForeignKey('phieudichvu.maPhieu'), nullable=False)
+    cashier_id = Column('maThuNgan', String(10), ForeignKey('nhanvien.maNhanVien'), nullable=False)

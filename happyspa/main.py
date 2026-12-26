@@ -1,17 +1,17 @@
 import traceback
 from decimal import Decimal, InvalidOperation
-
+from datetime import datetime
 from flask import request, redirect,session,flash, url_for
 from flask import Flask, render_template
 from sqlalchemy.exc import SQLAlchemyError
 import math
 
-from flask_login import login_user, login_required, logout_user
+from flask_login import login_user, login_required, logout_user, current_user
 
-from happyapp import app as db_app, dao, login
+from happyapp import app as db_app, dao, login,db
 from happyapp.utils import role_required
 from happyapp import app,utils
-
+from happyapp.models import Invoice
 
 #-----------------------Nguyên Văn Tú-------------#
 
@@ -392,9 +392,14 @@ def receipt_service():
             if receipts and receipts.booking_id:
                 services_booking = dao.get_services_by_booking(receipts.booking_id)
                 if request.method == 'POST' and services_booking:
-                    if dao.update_receipt_note_feedback(services_booking[0].receipt_id, note, fb):
-                        success_msg = 'Lưu phản hồi thành công!'
-                        services_booking = dao.get_services_by_booking(receipts.booking_id)
+                    if dao.update_note_feedback_and_create_receipt(receipt_id=services_booking[0].receipt_id,
+                                                                    note=note,
+                                                                    fb=fb,
+                                                                    booking_id=receipts.booking_id,
+                                                                    customer_id=receipts.id,
+                                                                    staff_id=receipts.staff_id):
+                            success_msg = 'Lưu phản hồi thành công!'
+                            services_booking = dao.get_services_by_booking(receipts.booking_id)
             else:
                 err_msg='khách hàng chưa đặt lịch!'
         except ValueError as ex:
@@ -403,10 +408,79 @@ def receipt_service():
     return render_template("receipt_service.html", err_msg=err_msg, receipts=receipts,
                            staffs=staffs, services_booking=services_booking, success_msg=success_msg)
 
-@app.route('/invoice')
+@app.route('/invoice', methods=['GET', 'POST'])
 @role_required( 'Thu ngân')
 def invoice():
-    return render_template('invoice.html')
+    err_msg = success_msg = customer =  None
+    services=[]
+    invoice_id = dao.generate_id(Invoice)
+    total_all =0
+    total_discount = 0
+    date_now = datetime.now().date()
+    kw = (request.args.get('kw'))
+    status = 'Chưa thanh toán'
+
+    if request.args:
+        try:
+            customer = dao.get_receipt_data_by_customer(kw)
+            if not customer:
+                err_msg = 'Không tìm thấy thông tin khách hàng!'
+            else:
+                status = dao.get_status_invoice(customer.booking_id)
+                raw_services = dao.get_invoice_data_by_customer(customer.id)
+                for s in raw_services:
+                    price = float(s.unit_price)
+                    if price >= 1000000:
+                        discount = price * 0.1
+                    elif price >= 500000:
+                        discount = price * 0.05
+                    else:
+                        discount = 0
+
+                    vat = (price - discount) * 0.1
+                    total = price - discount + vat
+                    total_discount += discount
+                    total_all += total
+
+                    services.append({
+                        'id': s.id,
+                        'name': s.name,
+                        'price': price,
+                        'discount': discount,
+                        'vat': vat,
+                        'total': total
+                    })
+        except ValueError as ex:
+            err_msg = str(ex)
+
+    if request.method == 'POST' and not err_msg:
+        payment_method = request.form.get('payment')
+        if not customer and not services:
+            err_msg = 'Không có thông tin khách hàng hoặc dịch vụ để thanh toán!'
+        elif not payment_method:
+            err_msg = 'Vui lòng chọn phương thức thanh toán!'
+        else:
+            try:
+                inv_id = dao.pay_invoice(booking_id=customer.booking_id,
+                                         customer_id=customer.id,
+                                         staff_id=customer.staff_id,
+                                         cashier_id=current_user.id,
+                                         payment_method=payment_method,
+                                         total_discount=total_discount,
+                                         total_all=total_all)
+                invoice_id = inv_id
+                status = dao.get_status_invoice(customer.booking_id)
+                success_msg='Lưu hóa đơn thành công'
+            except ValueError as ex:
+                db.session.rollback()
+                err_msg = str(ex)
+            except Exception as ex:
+                db.session.rollback()
+                err_msg = 'Lưu hóa đơn thất bại: ' + str(ex)
+
+    return render_template('invoice.html', date_now=date_now,  err_msg=err_msg,
+                           customer=customer, services=services, total_all=total_all, status=status,
+                           success_msg=success_msg,invoice_id=invoice_id)
 
 
 
