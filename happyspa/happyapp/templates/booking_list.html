@@ -78,7 +78,7 @@
                 {% for b, c, s, emp in bookings %}
                 <tr>
                     <td class="text-center">{{ loop.index }}</td>
-                    <td>{{ c.first_name }} {{ c.last_name }}</td>
+                    <td>{{ c.last_name }} {{ c.first_name }}</td>
                     <td>{{ s.name }}</td>
                     <td>{% if emp %}{{ emp.last_name }} {{ emp.first_name }}{% else %}Chưa gán{% endif %}</td>
                     <td class="text-center">{{ b.start_time.strftime('%H:%M') }} ({{ b.booking_date.strftime('%d/%m/%Y')
@@ -128,7 +128,7 @@
                                 {%set ns.found = true%}
                                 <tr>
                                     <td class="text-center">{{ b.id }}</td>
-                                    <td>{{c.first_name}} {{c.last_name}}</td>
+                                    <td>{{c.last_name}} {{c.first_name}}</td>
                                     <td>{{s.name}}</td>
                                     <td>{{ b.start_time.strftime('%H:%M') }} ({{ b.booking_date.strftime('%d/%m/%Y')
                                         }})
@@ -185,7 +185,7 @@
                                 {% set ns.found = true %}
                                 <tr>
                                     <td class="text-center">{{ b.id }}</td>
-                                    <td>{{ c.first_name }} {{ c.last_name }}</td>
+                                    <td>{{ c.last_name }} {{ c.first_name }}</td>
                                     <td>{{ s.name }}</td>
                                     <td class="text-center">{{ b.start_time.strftime('%H:%M') }} ({{
                                         b.booking_date.strftime('%d/%m/%Y') }})
