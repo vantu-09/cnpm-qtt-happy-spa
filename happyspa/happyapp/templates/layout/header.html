@@ -17,11 +17,11 @@
                     <a class="nav-link text-white" href="/booking">Đặt lịch</a>
                 </li>
 
-                <!--                 {% if not (current_user.is_authenticated and current_user.has_role('Khách hàng')) %}-->
+                {% if  current_user.is_authenticated and current_user.has_role('Khách hàng') %}
                 <li class="nav-item">
                     <a href="/cart">&#x1F552;<span class="text-light cart-counter">0</span></a>
                 </li>
-<!--                {% endif %}-->
+                {% endif %}
 
 
                 {% if current_user.is_authenticated and current_user.has_role('Quản lý', 'Lễ tân') %}
@@ -33,13 +33,13 @@
                 </li>
                 {% endif %}
 
-                {% if current_user.is_authenticated and current_user.has_role('Quản lý', 'Lễ tân', 'Kỹ thuật viên') %}
+                {% if current_user.is_authenticated and current_user.has_role('Kỹ thuật viên') %}
                 <li class="nav-item">
                     <a class="nav-link text-white" href="/receipt_service">Lập phiếu dịch vụ</a>
                 </li>
                 {% endif %}
 
-                {% if current_user.is_authenticated and current_user.has_role('Quản lý', 'Thu ngân') %}
+                {% if current_user.is_authenticated and current_user.has_role('Thu ngân') %}
                 <li class="nav-item">
                     <a class="nav-link text-white" href="/invoice">Lập hóa đơn</a>
                 </li>

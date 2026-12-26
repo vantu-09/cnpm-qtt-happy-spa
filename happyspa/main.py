@@ -104,13 +104,35 @@ def stats():
                            revenue_service=revenue_service,revenue_times=revenue_times,
                            frequency_service=frequency_service, frequency_times=frequency_times)
 
-@app.route('/receipt_service')
-@role_required('Quản lý', 'Lễ tân', 'Kỹ thuật viên')
+@app.route('/receipt_service', methods=['GET', 'POST'])
+@role_required('Kỹ thuật viên')
 def receipt_service():
-    return render_template("receipt_service.html")
+    err_msg = success_msg = receipts =None
+    staffs = dao.load_staff()
+    services_booking=[]
+    fb = request.form.get('fb')
+    note = request.form.get('note')
+
+    if request.args:
+        kw=(request.args.get('kw' , '')).strip()
+        try:
+            receipts=dao.get_receipt_data_by_customer(kw)
+            if receipts and receipts.booking_id:
+                services_booking = dao.get_services_by_booking(receipts.booking_id)
+                if request.method == 'POST' and services_booking:
+                    if dao.update_receipt_note_feedback(services_booking[0].receipt_id, note, fb):
+                        success_msg = 'Lưu phản hồi thành công!'
+                        services_booking = dao.get_services_by_booking(receipts.booking_id)
+            else:
+                err_msg='khách hàng chưa đặt lịch!'
+        except ValueError as ex:
+            err_msg=str(ex)
+
+    return render_template("receipt_service.html", err_msg=err_msg, receipts=receipts,
+                           staffs=staffs, services_booking=services_booking, success_msg=success_msg)
 
 @app.route('/invoice')
-@role_required('Quản lý', 'Thu ngân')
+@role_required( 'Thu ngân')
 def invoice():
     return render_template('invoice.html')
 

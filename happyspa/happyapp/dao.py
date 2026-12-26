@@ -1,10 +1,12 @@
 from datetime import time
+from idlelib.query import CustomRun
+
 from happyapp.models import User, Services, Employee, Booking, BookingDetail, UserRoleEnum
 
 from flask_login import login_user
 from datetime import time, datetime
 
-from happyapp.models import User, Services, Employee, Booking, BookingDetail,  Receipt, ReceiptDetails
+from happyapp.models import User, Services, Employee, Booking, BookingDetail,  Receipt, ReceiptDetails, User
 
 from happyapp import app, db
 import hashlib
@@ -318,6 +320,47 @@ def delete_customer(customer_id):
     db.session.delete(u)
     db.session.commit()
 
+def get_receipt_data_by_customer(kw=None):
+    query  = ((db.session.query(User.id,func.concat(User.last_name, ' ', User.first_name).label('user_name'),
+                               User.phone_number,User.email,Booking.id.label('booking_id'), Booking.start_time,
+                               Booking.booking_date, Employee.id, func.concat(Employee.last_name , ' ' , Employee.first_name).label('staff_name'))
+              .join(Booking, Booking.customer_id==User.id))
+              .join(Employee, Booking.staff_id==Employee.id))
+
+
+    if kw:
+        full_name = func.concat(User.last_name, ' ', User.first_name)
+        query = query.filter(or_(User.first_name.contains(kw),
+                                 full_name.contains(kw),
+                                 User.phone_number.contains(kw)))
+    else:
+        raise ValueError('Vui lòng nhập thông tin khách hàng!')
+
+    return query.order_by(Booking.booking_date.desc(), Booking.start_time.desc()).first()
+
+def get_services_by_booking(booking_id=None):
+    if booking_id:
+        query = (db.session.query(Services.id, Services.name, Services.price, Services.duration,Receipt.id.label('receipt_id'),Receipt.feedback,Receipt.note)
+                 .join(BookingDetail, BookingDetail.service_id == Services.id)
+                 .outerjoin(Receipt, Receipt.booking_id == BookingDetail.booking_id)
+                 .filter(BookingDetail.booking_id == booking_id))
+
+    return query.all()
+
+def update_receipt_note_feedback(receipt_id, note, fb):
+
+        r = Receipt.query.get(receipt_id)
+        if not r:
+            raise ValueError('Không tìm thấy phiếu dịch vụ')
+
+        if fb:
+            r.feedback = fb.strip()
+        if note:
+            r.note = note.strip()
+
+        db.session.add(r)
+        db.session.commit()
+        return True
 
 def add_receipt(cart):
     if cart:
