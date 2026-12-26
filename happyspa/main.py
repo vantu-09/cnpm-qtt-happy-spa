@@ -570,18 +570,28 @@ def booking():
         ho_ten = request.form.get('ho_ten')
         sdt = request.form.get('sdt')
         ngay_dat = request.form.get('ngay_dat')
+        gio_dat  = request.form.get('gio_dat')
         ma_dv = request.form.get('ma_dv')
+        ma_ktv = request.form.get('ma_ktv') or None
         selected_dv = ma_dv
 
         try:
-            dao.add_booking_customer(ho_ten=ho_ten, sdt=sdt, ngay_dat=ngay_dat, ma_dv=ma_dv)
+            dao.add_booking_customer(ho_ten=ho_ten,
+                                     sdt=sdt,
+                                     ngay_dat=ngay_dat,
+                                     gio_dat=gio_dat,
+                                     ma_dv=ma_dv,
+                                     ma_ktv=ma_ktv)
             msg = 'Đặt lịch thành công!'
         except Exception as ex:
+            db.session.rollback()
             err_msg = str(ex)
 
     ds_dich_vu = dao.load_all_services()
+    ds_ktv = dao.load_staff()
     return render_template('booking.html',
                            services=ds_dich_vu,
+                           staff=ds_ktv,
                            selected_dv=selected_dv,
                            err_msg=err_msg,
                            msg=msg)

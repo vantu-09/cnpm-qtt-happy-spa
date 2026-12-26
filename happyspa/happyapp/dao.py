@@ -272,17 +272,41 @@ def create_customer_user(full_name, phone, email=None):
 
     u = User(
         id=ma_kh,
-        first_name=ho,
-        last_name=ten,
+        first_name=ten,
+        last_name=ho,
         phone_number=phone,
         password='123456',
-        email=email
+        email=email,
+        role_id=UserRoleEnum.KHACHHANG.value
     )
     db.session.add(u)
     db.session.flush()
     return u
 
-def add_booking_customer(ho_ten, sdt, ngay_dat, ma_dv):
+def add_booking_customer(ho_ten, sdt, ngay_dat,gio_dat, ma_dv, ma_ktv=None):
+    if len(gio_dat) == 5:
+        gio_dat = gio_dat + ':00'
+    if gio_dat < '08:00:00' or gio_dat > '20:00:00':
+        raise ValueError('Spa chỉ mở cửa từ 08:00 đến 20:00!')
+
+    if ma_ktv:
+        daily_count= Booking.query.filter(
+            Booking.staff_id.__eq__(ma_ktv),
+            Booking.booking_date.__eq__(ngay_dat),
+            Booking.status != 'Đã hủy'
+        ).count()
+        if daily_count >= 5:
+            raise ValueError('Kỹ thuật viên này đã đủ tối đa 5 khách trong ngày!')
+
+        existing = Booking.query.filter(
+            Booking.staff_id.__eq__(ma_ktv),
+            Booking.booking_date.__eq__(ngay_dat),
+            Booking.start_time.__eq__(gio_dat),
+            Booking.status != 'Đã hủy'
+        ).first()
+        if existing:
+            raise ValueError('Kỹ thuật viên này đã có lịch vào khung giờ đó!')
+
     sdt = sdt.strip()
     kh = User.query.filter(User.phone_number.__eq__(sdt)).first()
     if not kh:
@@ -292,10 +316,11 @@ def add_booking_customer(ho_ten, sdt, ngay_dat, ma_dv):
     ld = Booking(
         id=ma_ld,
         booking_date=ngay_dat,
-        start_time=time(9, 0),
-        status='Chờ xác nhận',
+        start_time=gio_dat,
+        status='Đã xác nhận',
         customer_id=kh.id,
-        receptionist_id='NV03'
+        receptionist_id='NV03',
+        staff_id=ma_ktv or None
     )
     db.session.add(ld)
     db.session.flush()
@@ -322,6 +347,9 @@ def load_booking(booking_date=None):
 def add_booking(full_name, phone, service_id, staff_id, booking_date, start_time):
     if len(start_time) == 5:
         start_time = start_time + ':00'
+
+    if start_time < '08:00:00' or start_time > '20:00:00':
+        raise ValueError('Spa chỉ mở cửa từ 08:00 đến 20:00!')
 
     daily_count = Booking.query.filter(
         Booking.staff_id.__eq__(staff_id),
@@ -432,11 +460,12 @@ def add_customer(ho, ten, phone, email=None):
     customer_id = next_customer_id()
     u = User(
         id=customer_id,
-        first_name=ho.strip(),
-        last_name=ten.strip(),
+        first_name=ten.strip(),
+        last_name=ho.strip(),
         phone_number=phone,
         email=email,
-        password='123456'
+        password='123456',
+        role_id=UserRoleEnum.KHACHHANG.value
     )
     db.session.add(u)
     db.session.commit()
@@ -458,8 +487,8 @@ def update_customer(customer_id, ho, ten, phone, email=None):
     if User.query.filter(User.phone_number.__eq__(phone), User.id != customer_id).first():
         raise ValueError('Số điện thoại này đã được dùng cho khách hàng khác!')
 
-    u.first_name = ho.strip()
-    u.last_name = ten.strip()
+    u.first_name = ten.strip()
+    u.last_name = ho.strip()
     u.phone_number = phone
     if email and email.strip():
         u.email = email.strip()
