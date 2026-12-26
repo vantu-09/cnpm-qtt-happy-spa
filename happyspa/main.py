@@ -1,7 +1,9 @@
 import traceback
+from decimal import Decimal, InvalidOperation
 
-from flask import request, redirect,session
+from flask import request, redirect,session,flash, url_for
 from flask import Flask, render_template
+from sqlalchemy.exc import SQLAlchemyError
 import math
 
 from flask_login import login_user, login_required, logout_user
@@ -51,28 +53,298 @@ def logout_view():
     return redirect("/index")
 
 @app.route("/manage")
-@role_required('Quản lý')
+@role_required("Quản lý", "Quản trị viên")
 def manage():
-    return render_template("manage.html")
+    kw = request.args.get("kw", "").strip()
+    status = request.args.get("status", "").strip()
+    db_error = None
+    services = []
 
-@app.route('/manage_form')
-def manage_form():
-    return render_template("manage_form.html", errors={}, form_data={}, categories=[])
+    try:
+        services = dao.load_manage_services(kw=kw, status=status)
+    except SQLAlchemyError:
+        db_error = "Không thể kết nối cơ sở dữ liệu. Vui lòng thử lại sau."
 
-@app.route('/setting')
-@role_required('Quản lý')
-def setting():
-    sample_config = {
-        'vat_rate': 8.0,
-        'max_customers_per_staff': 5,
-        'discount_name': 'Ưu đãi cuối tuần',
-        'discount_rate': 10.0,
-        'discount_min_amount': 500000,
-        'discount_active': True,
-        'updated_date': None
+    return render_template(
+        "manage.html",
+        services=services,
+        kw=kw,
+        status=status,
+        db_error=db_error
+    )
+
+
+@app.route("/manage_form", methods=["GET", "POST"])
+@app.route("/manage_form/<service_id>", methods=["GET", "POST"])
+@role_required("Quản lý", "Quản trị viên")
+def manage_form(service_id=None):
+    service = dao.get_service_by_id(service_id) if service_id else None
+    if service_id and not service:
+        flash("Không tìm thấy dịch vụ cần chỉnh sửa!", "danger")
+        return redirect(url_for("manage"))
+
+    errors = {}
+    form_data = {
+        "id": service.id if service else "",
+        "name": service.name if service else "",
+        "price": int(service.price) if service else "",
+        "duration": service.duration if service else "",
+        "description": service.description if service else "",
+        "status": str(service.status) if service else "1"
     }
-    return render_template("setting.html", errors={}, config=sample_config, services=[], kw="")
 
+    if request.method == "POST":
+        form_data = {
+            "id": service.id if service else request.form.get("id", "").strip().upper(),
+            "name": request.form.get("name", "").strip(),
+            "price": request.form.get("price", "").strip(),
+            "duration": request.form.get("duration", "").strip(),
+            "description": request.form.get("description", "").strip(),
+            "status": request.form.get("status", "1")
+        }
+
+        price_val = None
+        duration_val = None
+
+        if not form_data["id"]:
+            errors["id"] = "Vui lòng nhập mã dịch vụ."
+        elif len(form_data["id"]) > 10:
+            errors["id"] = "Mã dịch vụ tối đa 10 ký tự."
+
+        if not form_data["name"]:
+            errors["name"] = "Vui lòng nhập tên dịch vụ."
+
+        if not form_data["description"]:
+            errors["description"] = "Vui lòng nhập mô tả dịch vụ."
+
+        try:
+            price_val = float(form_data["price"].replace(".", "").replace(",", ""))
+            if price_val <= 0:
+                errors["price"] = "Giá dịch vụ phải lớn hơn 0."
+        except ValueError:
+            errors["price"] = "Giá dịch vụ không hợp lệ."
+
+        try:
+            duration_val = int(form_data["duration"])
+            if duration_val <= 0:
+                errors["duration"] = "Thời gian thực hiện phải lớn hơn 0 phút."
+        except ValueError:
+            errors["duration"] = "Thời gian thực hiện phải là số nguyên (phút)."
+
+        if not errors:
+            try:
+                if service:
+                    dao.update_service(
+                        service_id=service.id,
+                        name=form_data["name"],
+                        description=form_data["description"],
+                        price=price_val,
+                        duration=duration_val,
+                        status=form_data["status"]
+                    )
+                    flash(f'Cập nhật dịch vụ "{form_data["name"]}" thành công!', "success")
+                else:
+                    dao.add_service(
+                        service_id=form_data["id"],
+                        name=form_data["name"],
+                        description=form_data["description"],
+                        price=price_val,
+                        duration=duration_val,
+                        status=form_data["status"]
+                    )
+                    flash(f'Thêm mới dịch vụ "{form_data["name"]}" thành công!', "success")
+                return redirect(url_for("manage"))
+            except Exception as ex:
+                errors["common"] = str(ex)
+
+    return render_template(
+        "manage_form.html",
+        service=service,
+        form_data=form_data,
+        errors=errors
+    )
+
+
+@app.route("/manage/delete/<service_id>", methods=["POST"])
+@role_required("Quản lý", "Quản trị viên")
+def manage_delete(service_id):
+    try:
+        ok, msg = dao.delete_or_lock_service(service_id)
+        flash(msg, "success" if ok else "danger")
+    except SQLAlchemyError:
+        flash("Mất kết nối cơ sở dữ liệu. Vui lòng thử lại sau.", "danger")
+    return redirect(url_for("manage"))
+
+
+@app.route("/manage/open/<service_id>", methods=["POST"])
+@role_required("Quản lý", "Quản trị viên")
+def manage_open(service_id):
+    try:
+        ok, msg = dao.open_service(service_id)
+        flash(msg, "success" if ok else "danger")
+    except SQLAlchemyError:
+        flash("Mất kết nối cơ sở dữ liệu. Vui lòng thử lại sau.", "danger")
+    return redirect(url_for("manage"))
+def render_setting_page(kw="", errors=None, form_data=None):
+    db_error = None
+    config = None
+    services = []
+
+    try:
+        config = dao.get_system_config()
+        services = dao.load_manage_services(kw=kw)
+    except SQLAlchemyError:
+        db_error = "Không thể kết nối cơ sở dữ liệu. Vui lòng thử lại sau."
+
+    return render_template(
+        "setting.html",
+        config=config,
+        services=services,
+        kw=kw,
+        errors=errors or {},
+        form_data=form_data or {},
+        db_error=db_error
+    )
+
+
+@app.route("/setting")
+@role_required("Quản lý", "Quản trị viên")
+def setting():
+    kw = request.args.get("kw", "").strip()
+    return render_setting_page(kw=kw)
+
+
+@app.route("/setting/spa-name", methods=["POST"])
+@role_required("Quản lý", "Quản trị viên")
+def setting_spa_name():
+    spa_name = request.form.get("spa_name", "").strip()
+    errors = {}
+
+    if not spa_name:
+        errors["spa_name"] = "Vui lòng nhập tên Spa."
+    elif len(spa_name) > 100:
+        errors["spa_name"] = "Tên Spa tối đa 100 ký tự."
+
+    if errors:
+        return render_setting_page(errors=errors, form_data={"spa_name": spa_name})
+
+    try:
+        dao.update_spa_name(spa_name)
+        flash(f'Đã cập nhật tên Spa thành "{spa_name}".', "success")
+    except ValueError as ex:
+        flash(str(ex), "danger")
+    except SQLAlchemyError:
+        flash("Mất kết nối cơ sở dữ liệu. Vui lòng thử lại sau.", "danger")
+    return redirect(url_for("setting"))
+
+
+@app.route("/setting/vat", methods=["POST"])
+@role_required("Quản lý", "Quản trị viên")
+def setting_vat():
+    raw_vat = request.form.get("vat_rate", "").strip()
+    errors = {}
+    vat_val = None
+
+    if not raw_vat:
+        errors["vat_rate"] = "Vui lòng nhập thuế suất VAT."
+    else:
+        try:
+            vat_val = Decimal(raw_vat.replace(",", "."))
+            if vat_val < 0 or vat_val > 100:
+                errors["vat_rate"] = "Thuế VAT phải từ 0% đến 100%."
+            else:
+                vat_val = vat_val.quantize(Decimal("0.01"))
+        except InvalidOperation:
+            errors["vat_rate"] = "Định dạng thuế VAT không hợp lệ."
+
+    if errors:
+        return render_setting_page(errors=errors, form_data={"vat_rate": raw_vat})
+
+    try:
+        dao.update_vat_rate(vat_val)
+        flash(f"Đã cập nhật thuế VAT hệ thống thành {vat_val:.2f}%.", "success")
+    except ValueError as ex:
+        flash(str(ex), "danger")
+    except SQLAlchemyError:
+        flash("Mất kết nối cơ sở dữ liệu. Vui lòng thử lại sau.", "danger")
+    return redirect(url_for("setting"))
+
+
+@app.route("/setting/limit", methods=["POST"])
+@role_required("Quản lý", "Quản trị viên")
+def setting_limit():
+    raw_limit = request.form.get("max_customers_per_staff", "").strip()
+    errors = {}
+    limit_val = None
+
+    if not raw_limit:
+        errors["max_customers_per_staff"] = "Vui lòng nhập số khách tối đa."
+    else:
+        try:
+            limit_val = int(raw_limit)
+            if limit_val <= 0:
+                errors["max_customers_per_staff"] = "Số khách tối đa phải lớn hơn 0."
+        except ValueError:
+            errors["max_customers_per_staff"] = "Số khách tối đa phải là số nguyên."
+
+    if errors:
+        return render_setting_page(errors=errors, form_data={"max_customers_per_staff": raw_limit})
+
+    try:
+        dao.update_customer_limit(limit_val)
+        flash(f"Đã cập nhật giới hạn phục vụ thành {limit_val} khách/ngày/nhân viên.", "success")
+    except ValueError as ex:
+        flash(str(ex), "danger")
+    except SQLAlchemyError:
+        flash("Mất kết nối cơ sở dữ liệu. Vui lòng thử lại sau.", "danger")
+    return redirect(url_for("setting"))
+
+
+@app.route("/setting/discount", methods=["POST"])
+@role_required("Quản lý", "Quản trị viên")
+def setting_discount():
+    policy_text = request.form.get("discount_policy", "").strip()
+    errors = {}
+
+    if not policy_text:
+        errors["discount_policy"] = "Vui lòng nhập nội dung chính sách giảm giá."
+
+    if errors:
+        return render_setting_page(errors=errors, form_data={"discount_policy": policy_text})
+
+    try:
+        dao.update_discount_policy(policy_text)
+        flash("Đã cập nhật chính sách giảm giá thành công!", "success")
+    except ValueError as ex:
+        flash(str(ex), "danger")
+    except SQLAlchemyError:
+        flash("Mất kết nối cơ sở dữ liệu. Vui lòng thử lại sau.", "danger")
+    return redirect(url_for("setting"))
+
+
+@app.route("/setting/service-price/<service_id>", methods=["POST"])
+@role_required("Quản lý", "Quản trị viên")
+def setting_service_price(service_id):
+    raw_price = request.form.get("new_price", "").strip()
+    kw = request.form.get("kw", "").strip()
+
+    try:
+        new_price = Decimal(raw_price.replace(",", "."))
+        if new_price <= 0:
+            raise ValueError("Giá dịch vụ mới phải lớn hơn 0 VND!")
+        new_price = new_price.quantize(Decimal("0.01"))
+        s = dao.update_service_price(service_id, new_price)
+        formatted = f"{new_price:,.0f}".replace(",", ".")
+        flash(f'Đã cập nhật giá dịch vụ "{s.name}" thành {formatted} VND.', "success")
+    except InvalidOperation:
+        flash("Định dạng giá tiền không hợp lệ.", "danger")
+    except ValueError as ex:
+        flash(str(ex), "danger")
+    except SQLAlchemyError:
+        flash("Mất kết nối cơ sở dữ liệu. Vui lòng thử lại sau.", "danger")
+
+    target_url = url_for("setting", kw=kw) if kw else url_for("setting")
+    return redirect(target_url + "#service-pricing")
 #------------------Võ Trọng Tú-------------------
 @app.route('/stats', methods = ['get'])
 @role_required("Quản lý")

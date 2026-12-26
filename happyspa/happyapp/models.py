@@ -148,3 +148,16 @@ class ReceiptDetails(db.Model):
     receipt_id = Column('maPhieu', String(10), ForeignKey('phieudichvu.maPhieu'), primary_key=True)
     service_id = Column('maDichVu', String(10), ForeignKey('dichvu.maDichVu'), primary_key=True)
     unit_price = Column('donGia', Numeric(12, 2), nullable=False)
+
+class SystemConfig(db.Model):
+    __tablename__ = 'hethong'
+
+    id = Column('maHeThong', String(10), primary_key=True)
+    spa_name = Column('tenSpa', String(100), nullable=False)
+    vat_rate = Column('thueVAT', Numeric(5, 2), nullable=False, default=8.00)
+    max_customers_per_staff = Column('gioiHanKhach', Integer, nullable=False, default=15)
+    discount_policy = Column('chinhSachGiamGia', Text, nullable=True)
+    manager_id = Column('maQuanLySpa', String(10), ForeignKey('nhanvien.maNhanVien'), nullable=True)
+
+    def __str__(self):
+        return f'{self.id} - {self.spa_name}'

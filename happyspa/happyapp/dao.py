@@ -6,7 +6,7 @@ from happyapp.models import User, Services, Employee, Booking, BookingDetail, Us
 from flask_login import login_user
 from datetime import time, datetime
 
-from happyapp.models import User, Services, Employee, Booking, BookingDetail,  Receipt, ReceiptDetails, User
+from happyapp.models import User, Services, Employee, Booking, BookingDetail,  Receipt, ReceiptDetails, User, SystemConfig
 
 from happyapp import app, db
 import hashlib
@@ -44,6 +44,145 @@ def get_account(account_token):
     if token.isdigit():
         return User.query.get(token)
     return None
+
+def load_manage_services(kw=None, status=None):
+    query = Services.query
+
+    if kw:
+        kw = kw.strip()
+        query = query.filter(or_(
+            Services.id.contains(kw),
+            Services.name.contains(kw),
+            Services.description.contains(kw)
+        ))
+
+    if status == 'active':
+        query = query.filter(Services.status.__eq__(1))
+    elif status == 'inactive':
+        query = query.filter(Services.status.__eq__(0))
+
+    return query.order_by(Services.id.asc()).all()
+
+
+# def get_service_by_id(service_id):
+#     return Services.query.get(service_id)
+
+
+def add_service(service_id, name, description, price, duration, status=1):
+    service_id = service_id.strip().upper()
+    if Services.query.get(service_id):
+        raise ValueError(f'Mã dịch vụ "{service_id}" đã tồn tại!')
+
+    s = Services(
+        id=service_id,
+        name=name.strip(),
+        description=description.strip(),
+        price=price,
+        duration=duration,
+        status=int(status)
+    )
+    db.session.add(s)
+    db.session.commit()
+    return s
+
+
+def update_service(service_id, name, description, price, duration, status=1):
+    s = Services.query.get(service_id)
+    if not s:
+        raise ValueError('Không tìm thấy dịch vụ cần cập nhật!')
+
+    s.name = name.strip()
+    s.description = description.strip()
+    s.price = price
+    s.duration = duration
+    s.status = int(status)
+    db.session.commit()
+    return s
+
+
+def delete_or_lock_service(service_id):
+    s = Services.query.get(service_id)
+    if not s:
+        return False, 'Không tìm thấy dịch vụ!'
+
+    has_booking = BookingDetail.query.filter(BookingDetail.service_id.__eq__(service_id)).first()
+    if has_booking:
+        s.status = 0
+        db.session.commit()
+        return True, f'Dịch vụ "{s.name}" đã phát sinh giao dịch nên đã chuyển sang Ngừng hoạt động.'
+
+    db.session.delete(s)
+    db.session.commit()
+    return True, f'Đã xóa dịch vụ "{s.name}" thành công!'
+
+
+def open_service(service_id):
+    s = Services.query.get(service_id)
+    if not s:
+        return False, 'Không tìm thấy dịch vụ!'
+
+    s.status = 1
+    db.session.commit()
+    return True, f'Đã mở lại dịch vụ "{s.name}"!'
+
+
+def get_system_config():
+    return SystemConfig.query.first()
+
+
+def update_spa_name(spa_name):
+    config = get_system_config()
+    if not config:
+        raise ValueError('Chưa có bản ghi cấu hình trong bảng hethong!')
+
+    config.spa_name = spa_name.strip()
+    db.session.commit()
+    return config
+
+
+def update_vat_rate(vat_rate):
+    config = get_system_config()
+    if not config:
+        raise ValueError('Chưa có bản ghi cấu hình trong bảng hethong!')
+
+    config.vat_rate = vat_rate
+    db.session.commit()
+    return config
+
+
+def update_customer_limit(max_customers):
+    config = get_system_config()
+    if not config:
+        raise ValueError('Chưa có bản ghi cấu hình trong bảng hethong!')
+
+    config.max_customers_per_staff = max_customers
+    db.session.commit()
+    return config
+
+
+def update_discount_policy(policy_text):
+    config = get_system_config()
+    if not config:
+        raise ValueError('Chưa có bản ghi cấu hình trong bảng hethong!')
+
+    config.discount_policy = policy_text.strip()
+    db.session.commit()
+    return config
+
+
+
+def update_service_price(service_id, new_price):
+    s = Services.query.get(service_id)
+    if not s:
+        raise ValueError('Không tìm thấy dịch vụ cần cập nhật giá!')
+    if new_price <= 0:
+        raise ValueError('Giá dịch vụ mới phải lớn hơn 0 VND!')
+
+    s.price = new_price
+    db.session.commit()
+    return s
+
+#===========================================
 
 def load_services(kw=None, tags=None, page=1):
     query = Services.query.filter(Services.status.__eq__(1))
