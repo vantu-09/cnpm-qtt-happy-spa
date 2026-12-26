@@ -6,14 +6,14 @@ from happyapp.models import User, Services, Employee, Booking, BookingDetail, Us
 from flask_login import login_user
 from datetime import time, datetime
 
-from happyapp.models import User, Services, Employee, Booking, BookingDetail,  Receipt, ReceiptDetails, User, SystemConfig
+from happyapp.models import User, Services, Employee, Booking, BookingDetail,  Receipt, ReceiptDetails, User, SystemConfig, Invoice
 
 from happyapp import app, db
 import hashlib
 from sqlalchemy import func, or_
 import cloudinary.uploader
 from flask_login import current_user
-
+import re
 
 def authenticate(username, password):
     if not username or not password:
@@ -32,6 +32,23 @@ def authenticate(username, password):
         User.phone_number == u_str,
         User.password == p_str
     ).first()
+
+def generate_id(model):
+    last_record = model.query.order_by(
+        func.length(model.id).desc(),
+        model.id.desc()
+    ).first()
+
+    if not last_record:
+        return f"{model.PREFIX}01"
+
+    match = re.match(r'([^\d]+)(\d+)', last_record.id)
+    if match:
+        prefix, num_str = match.groups()
+        next_num = str(int(num_str) + 1).zfill(len(num_str))
+        new_id =  f"{prefix}{next_num}"
+
+    return new_id
 
 def get_account(account_token):
     if not account_token:
@@ -462,15 +479,16 @@ def delete_customer(customer_id):
 def get_receipt_data_by_customer(kw=None):
     query  = ((db.session.query(User.id,func.concat(User.last_name, ' ', User.first_name).label('user_name'),
                                User.phone_number,User.email,Booking.id.label('booking_id'), Booking.start_time,
-                               Booking.booking_date, Employee.id, func.concat(Employee.last_name , ' ' , Employee.first_name).label('staff_name'))
+                               Booking.booking_date, Employee.id.label('staff_id'), func.concat(Employee.last_name , ' ' , Employee.first_name).label('staff_name'))
               .join(Booking, Booking.customer_id==User.id))
               .join(Employee, Booking.staff_id==Employee.id))
 
-
+    kw=kw.strip().lower()
     if kw:
         full_name = func.concat(User.last_name, ' ', User.first_name)
-        query = query.filter(or_(User.first_name.contains(kw),
-                                 full_name.contains(kw),
+        query = query.filter(or_(func.lower(User.first_name).collate('utf8mb3_bin').contains(kw),
+                                 func.lower(User.last_name).collate('utf8mb3_bin').contains(kw),
+                                 func.lower(full_name).collate('utf8mb3_bin').contains(kw),
                                  User.phone_number.contains(kw)))
     else:
         raise ValueError('Vui lòng nhập thông tin khách hàng!')
@@ -486,31 +504,103 @@ def get_services_by_booking(booking_id=None):
 
     return query.all()
 
-def update_receipt_note_feedback(receipt_id, note, fb):
+def update_note_feedback_and_create_receipt(receipt_id, note, fb, booking_id=None, customer_id=None, staff_id=None):
+    r = Receipt.query.get(receipt_id) if receipt_id else None
 
-        r = Receipt.query.get(receipt_id)
-        if not r:
-            raise ValueError('Không tìm thấy phiếu dịch vụ')
+    if not r:
+        if not (booking_id and customer_id and staff_id):
+            raise ValueError('Thiếu thông tin lịch đặt để tạo phiếu dịch vụ mới!')
+        r = save_receipt_and_receipt_detail(booking_id, customer_id, staff_id)
 
-        if fb:
-            r.feedback = fb.strip()
-        if note:
-            r.note = note.strip()
+    if fb:
+        r.feedback = fb.strip()
+    if note:
+        r.note = note.strip()
 
-        db.session.add(r)
-        db.session.commit()
-        return True
+    db.session.add(r)
+    db.session.commit()
+    return True
 
-def add_receipt(cart):
-    if cart:
-        r = Receipt(user=current_user)
-        db.session.add(r)
+def save_receipt_and_receipt_detail(booking_id, customer_id, staff_id):
+    r = Receipt.query.filter(Receipt.booking_id==booking_id ).first()
+    if r:
+        return r
+    r = Receipt(id=generate_id(Receipt), booking_id=booking_id, customer_id=customer_id, staff_id=staff_id)
+    db.session.add(r)
+    db.session.flush()
 
-        for c in cart.values():
-            d = ReceiptDetails(quantity=c['quantity'], price=c['price'], receipt=r, product_id=c['id'])
-            db.session.add(d)
+    booking_services = (db.session.query(Services.id, Services.price)
+                        .join(BookingDetail,BookingDetail.service_id==Services.id)
+                        .filter(BookingDetail.booking_id == booking_id).all())
+    for b in booking_services:
+        rd = ReceiptDetails(receipt_id=r.id, service_id=b.id, unit_price=b.price)
+        db.session.add(rd)
+    return r
 
-        db.session.commit()
+def save_invoice(receipt_id, cashier_id, payment_method, total_discount, total_all, vat_rate=10.0):
+    method_map = {
+        'cash': 'Tiền mặt',
+        'bank': 'Chuyển khoản',
+        'card': 'Thẻ ngân hàng',
+        'wallet': 'Ví điện tử'
+    }
+    method_label = method_map.get(payment_method, 'Tiền mặt')
+
+    inv = Invoice(
+        id=generate_id(Invoice),
+        payment_date=datetime.now(),
+        payment_method=method_label,
+        vat=vat_rate,
+        discount=total_discount,
+        total_amount=total_all,
+        receipt_id=receipt_id,
+        cashier_id=cashier_id
+    )
+    db.session.add(inv)
+    return inv
+def update_booking_status(booking_id, new_status='Đã hoàn thành'):
+    booking = Booking.query.get(booking_id)
+    if not booking:
+        raise ValueError('Không tìm thấy lịch đặt!')
+    if booking.status == 'Đã hoàn thành':
+        raise ValueError('Hóa đơn này đã được thanh toán!')
+    if booking.status == 'Đã hủy':
+        raise ValueError('Lịch đặt này đã bị hủy, không thể thanh toán!')
+
+    booking.status = new_status
+    return booking
+
+def pay_invoice(booking_id, customer_id, staff_id, cashier_id, payment_method, total_discount, total_all, vat_rate=10.0):
+    update_booking_status(booking_id, 'Đã hoàn thành')
+    receipt = save_receipt_and_receipt_detail(booking_id, customer_id, staff_id)
+    inv = save_invoice(receipt.id, cashier_id, payment_method, total_discount, total_all, vat_rate)
+
+    db.session.commit()
+    return inv.id
+
+def get_invoice_data_by_customer(customer_id):
+    query = ((db.session.query(Services.id, Services.name, func.sum(ReceiptDetails.unit_price).label('unit_price'))
+             .join(ReceiptDetails, ReceiptDetails.service_id == Services.id).group_by(Services.id))
+             .join(Receipt, Receipt.id == ReceiptDetails.receipt_id).filter(Receipt.customer_id==customer_id))
+    return query.all()
+
+def get_status_invoice(booking_id):
+    if not booking_id:
+        return 'Chưa thanh toán'
+
+    query = db.session.query(Booking.status).filter(Booking.id == booking_id).first()
+    if not query:
+        return 'Chưa thanh toán'
+
+    status = query[0]
+    if status == 'Đã hoàn thành':
+        return 'Đã thanh toán'
+    elif status == 'Đã hủy':
+        return 'Đã hủy'
+    else:
+        return 'Chưa thanh toán'
+
+
 
 def stats_revenue_by_service(service_id, year=None):
 

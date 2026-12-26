@@ -100,7 +100,7 @@
                                 <td>{{loop.index}}</td>
                                 <td>{{s.name}}</td>
                                 <td>{{s.duration}}</td>
-                                <td>{{"{:,.0f}".format(s.price)}} VNĐ</td>
+                                <td>{{"{:,}".format(s.price)}} VNĐ</td>
                                 <td>
                                     <input class="form-control border-0 " type="text" value="{{ s.note or ''}}" name="note"/>
                                 </td>
@@ -116,20 +116,6 @@
                     </div>
                 </div>
             </div>
-
-<!--            <div  class="col-4 ">-->
-<!--                <div class="card  h-100  border-3 p-3 me-2">-->
-<!--                    <div class="row g-2 mb-3 ">-->
-<!--                        <div class="fw-bold">Phản hồi</div>-->
-<!--                        <form method="post" action="" class="d-flex justify-content-between gap-2">-->
-<!--                            <input class="form-control" type="text" placeholder="Nhập phản hồi khách hàng (nếu có)"-->
-<!--                                   name="fb"/>-->
-<!--                            <button class="btn btn-accent" type="submit">Lưu</button>-->
-<!--                        </form>-->
-<!--                    </div>-->
-<!--                </div>-->
-<!--            </div>-->
-
         </div>
     </form>
 </div>

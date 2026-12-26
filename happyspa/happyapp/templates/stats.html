@@ -67,58 +67,74 @@
 
 
     <h5 class="fw-bold mb-2">Bảng dữ liệu chi tiết</h5>
-    <div class="border border-3 p-3 bg-light overflow-auto" style="min-height: 220px;max-height: 500px ">
+    <div class="border border-3  bg-light overflow-auto" style="min-height: 220px;max-height: 500px ">
         <table class="table">
             {% if revenue_service %}
+            <thead class="bg-white sticky-top">
             <tr>
                 <th>Id</th>
                 <th>Tên sản phẩm</th>
                 <th>Doanh thu</th>
             </tr>
+            </thead>
             {% for s in revenue_service %}
+            <tbody>
             <tr>
                 <td>{{ s[0] }}</td>
                 <td>{{ s[1] }}</td>
                 <td>{{ "{:,}".format(s[2]) }} VNĐ</td>
             </tr>
+            </tbody>
             {% endfor %}
 
             {%elif revenue_times %}
+            <thead class="bg-white sticky-top ">
             <tr>
                 <th>Thời gian</th>
                 <th>Doanh thu</th>
             </tr>
+            </thead>
             {% for t in revenue_times %}
+            <tbody>
             <tr>
                 <td>{{ t[0] }}</td>
                 <td>{{ "{:,}".format(t[1]) }} VNĐ</td>
             </tr>
+            </tbody>
             {%endfor%}
 
             {% elif frequency_service %}
+            <thead class="bg-white sticky-top">
             <tr>
                 <th>Id</th>
                 <th>Tên sản phẩm</th>
                 <th>Tần suất</th>
             </tr>
+            </thead>
             {% for s in frequency_service %}
+            <tbody>
             <tr>
                 <td>{{ s[0] }}</td>
                 <td>{{ s[1] }}</td>
                 <td>{{ s[2] }} Lượt</td>
             </tr>
+            </tbody>
             {% endfor %}
 
             {%elif frequency_times %}
+            <thead class="bg-white sticky-top">
             <tr>
                 <th>Thời gian</th>
                 <th>Tần suất</th>
             </tr>
+            </thead>
             {% for t in frequency_times %}
+            <tbody>
             <tr>
                 <td>{{ t[0] }}</td>
                 <td>{{ t[1] }} Lượt</td>
             </tr>
+            </tbody>
             {%endfor%}
 
             {% else %}
