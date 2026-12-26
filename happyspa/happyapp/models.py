@@ -42,7 +42,9 @@ class User(BaseModel, UserMixin):
 
     # user_role = Column(Enum(UserRoleEnum), default=UserRoleEnum.KHACHHANG)
 
-
+    @property
+    def name(self):
+        return f'{self.last_name} {self.first_name}'.strip()
 
     def get_id(self):
         return f'user:{self.id}'

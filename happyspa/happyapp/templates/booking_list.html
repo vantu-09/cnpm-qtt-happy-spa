@@ -49,7 +49,7 @@
                     </div>
                     <div class="col-md-4">
                         <label for="start_time" class="form-label">Giờ bắt đầu</label>
-                        <input type="time" id="start_time" name="start_time" class="form-control" required>
+                        <input type="time" id="start_time" name="start_time" class="form-control" min="08:00" max="20:00" required>
                     </div>
                 </div>
                 <div class="mt-3">
@@ -134,7 +134,7 @@
                                         }})
                                     </td>
                                     <td>
-                                        <form method="post" action="/booking/confirm/{{b.id}}">
+                                        <form method="post" action="/bookings/confirm/{{b.id}}">
                                             <select name="staff_id" class="form-select" required>
                                                 <option value="">-- KTV --</option>
                                                 {%for ktv in staff%}

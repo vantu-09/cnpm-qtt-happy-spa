@@ -10,10 +10,10 @@
                     <h4 class="text-center fw-bold mb-3">ĐẶT LỊCH DỊCH VỤ</h4>
 
                     {% if err_msg %}
-                        <div class="alert alert-danger">{{ err_msg }}</div>
+                    <div class="alert alert-danger">{{ err_msg }}</div>
                     {% endif %}
                     {% if msg %}
-                        <div class="alert alert-success">{{ msg }}</div>
+                    <div class="alert alert-success">{{ msg }}</div>
                     {% endif %}
 
                     <form method="post" action="/booking">
@@ -30,10 +30,23 @@
                             <input type="date" class="form-control" id="ngay_dat" name="ngay_dat" required>
                         </div>
                         <div class="mb-3">
+                            <label class="form-label" for="gio_dat">Giờ bắt đầu</label>
+                            <input type="time" class="form-control" id="gio_dat" name="gio_dat" min="08:00" max="20:00" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="ma_ktv">Kỹ thuật viên</label>
+                            <select class="form-select" id="ma_ktv" name="ma_ktv" required>
+                                <option value="">-- Chọn kỹ thuật viên --</option>
+                                {% for emp in staff %}
+                                <option value="{{ emp.id }}">{{ emp.last_name }} {{ emp.first_name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="mb-3">
                             <label class="form-label" for="ma_dv">Chọn dịch vụ</label>
                             <select class="form-select" id="ma_dv" name="ma_dv" required>
                                 {% for s in services %}
-                                <option value="{{ s.id }}" {% if selected_dv == s.id %}selected{% endif %}>
+                                <option value="{{ s.id }}" {% if selected_dv== s.id %}selected{% endif %}>
                                     {{ s.name }}
                                 </option>
                                 {% endfor %}

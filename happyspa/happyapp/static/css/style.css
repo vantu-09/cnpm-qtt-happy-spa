@@ -44,3 +44,18 @@ body {
     outline: 1px solid rgba(255, 255, 255, 0.45);
     outline-offset: -4px;
 }
+
+.service-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(74, 37, 33, 0.15);
+    border-color: var(--primary);
+}
+
+.service-card:hover .card-title {
+    color: var(--primary);
+}
