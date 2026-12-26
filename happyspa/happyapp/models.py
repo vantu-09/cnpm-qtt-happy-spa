@@ -32,8 +32,8 @@ CHUC_VU_TO_ROLE = {
 class User(BaseModel, UserMixin):
     __tablename__ = 'khachhang'
     id = Column('maKhachHang', String(10), primary_key=True)
-    first_name = Column('ho', String(45), nullable=False)
-    last_name = Column('ten', String(45), nullable=False)
+    last_name = Column('ho', String(45), nullable=False)
+    first_name = Column('ten', String(45), nullable=False)
     phone_number = Column('soDienThoai', String(10), nullable=False, unique=True)
     password = Column('matKhau', String(255), nullable=False)
     email = Column('email', String(100), nullable=False, unique=True)
@@ -108,7 +108,7 @@ class Services(db.Model):
     __tablename__ = 'dichvu'
 
     id = Column('maDichVu', String(10), primary_key=True)
-    name = Column('tenDichVu', String(10), nullable=False)
+    name = Column('tenDichVu', String(100), nullable=False)
     description = Column('moTa', Text, nullable=False)
     detail_description = Column('moTaChiTiet', Text, nullable=False)
     price = Column('giaDichVu', Numeric(12, 2), nullable=False)
@@ -123,8 +123,8 @@ class Booking(db.Model):
     start_time = Column('gioBatDau', Time, nullable=False)
     status = Column('trangThai', String(45), nullable=False)
     customer_id = Column('maKhachHang', String(10), ForeignKey('khachhang.maKhachHang'), nullable=False)
-    receptionist_id = Column('maLeTan', String(10), nullable=False)
-    staff_id = Column('maKyThuatVien', String(10), nullable=True)
+    receptionist_id = Column('maLeTan', String(10),ForeignKey('nhanvien.maNhanVien'), nullable=False)
+    staff_id = Column('maKyThuatVien', String(10),ForeignKey('nhanvien.maNhanVien'), nullable=True)
 
 class BookingDetail(db.Model):
     __tablename__ = 'chitietlichdat'

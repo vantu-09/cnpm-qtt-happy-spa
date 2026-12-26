@@ -2,41 +2,51 @@
 {% block title %}Lập phiếu dịch vụ{% endblock %}
 
 {% block content %}
-<div class="container-fluid mb-2">
+<div class="container mb-2">
     <h1 class="fw-bold text-center p-2">LẬP PHIẾU DỊCH VỤ</h1>
-    <form class="d-flex gap-2 ms-2" method="">
-        <input class="form-control" type="text" placeholder="Nhập tên khách hàng hoặc SĐT">
+
+    {% if err_msg %}
+    <div class="alert alert-danger text-center">{{ err_msg }}</div>
+    {% endif %}
+    {% if success_msg %}
+    <div class="alert alert-success text-center">{{ success_msg }}</div>
+    {% endif %}
+
+    <form class="d-flex gap-2 ms-2 me-2" method="get">
+        <input class="form-control" type="text" placeholder="Nhập tên khách hàng hoặc SĐT" name="kw"/>
         <button class="btn btn-accent" type="submit">Tìm</button>
     </form>
 
-    <form>
+    <form method="post" action="">
         <div class="d-flex  align-items-md-center gap-3 ms-2 mt-2">
             <h4 class="fw-bold mb-0 me-auto">Thông tin khách hàng và lịch hẹn</h4>
-            <form class="d-flex flex-wrap gap-2 me-2">
-                <button class="btn btn-brand fw-bold" type="button"><span class="text-danger me-1">&#215;</span>Hủy
-                </button>
-                <button class="btn btn-brand fw-bold" type="button"><span class="me-1">&#x1F4BE;</span>Lưu</button>
-                <button class="btn btn-brand fw-bold" type="button"><span class="me-1">&#x2795;</span>Tạo mới</button>
+            <div  class="d-flex flex-wrap gap-2 me-2">
+                <a class="btn btn-brand fw-bold" href="/" ><span class=" me-1">&#x23CE;</span>Quay lại</a>
+                <button class="btn btn-brand fw-bold" href="/" type="submit"><span class=" me-1">&#x1F4BE;</span>Lưu</button>
+                <a class="btn btn-brand fw-bold" href="/receipt_service"><span class="me-1">&#x2795;</span>Tạo mới</a>
                 <a class="btn btn-brand fw-bold" href="/invoice"><span class="me-1">&#x1F9FE;</span>Lập hóa đơn</a>
-            </form>
+            </div>
         </div>
 
         <div class="row g-3 p-2">
             <div class="col-12 col-md-6">
-                <div class="card bg-main h-100 mb-4 border-3">
+                <div class="card h-100 mb-4 border-3">
                     <div class="card-header fw-bold">Thông tin khách hàng</div>
                     <div class="card-body">
-                        <!--                    search-->
-
-                        <div class="d-flex align-items-center mt-3">
-                            <div class="col-2">
-                                <img src="https://res.cloudinary.com/dxxwcby8l/image/upload/v1647056401/ipmsmnxjydrhpo21xrd8.jpg"
-                                     class="img-fluid rounded-circle" alt="avatar">
+                        <div class="col-10 d-flex flex-column gap-3 ps-3">
+                            <div class="d-flex justify-content-between">
+                                <div>Họ tên:</div>
+                                <div class="fw-3 fs-5">{{ receipts.user_name if receipts
+                                    else '---'}}
+                                </div>
                             </div>
-
-                            <div class="col-10 ps-3">
-                                <h6>Họ tên</h6>
-                                <h6>Số điện thoại</h6>
+                            <div class="d-flex justify-content-between">
+                                <div>Số điện thoại:</div>
+                                <div class="fs-5">{{receipts.phone_number if receipts else '---'}}</div>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <div>Email:</div>
+                                <div class="fs-5">{{receipts.email if receipts else '---'}}</div>
                             </div>
                         </div>
                     </div>
@@ -44,32 +54,23 @@
             </div>
 
             <div class="col-12 col-md-6">
-                <div class="card bg-main h-100 border-3 ">
-                    <div class="card-header  fw-bold">Lịch hẹn</div>
-
+                <div class="card h-100 border-3 ">
+                    <div class="card-header  fw-bold">Lịch hẹn & Thông tin dịch vụ</div>
                     <div class="card-body">
-                        <div class="row mb-3">
-                            <label class="col-3 col-form-label">Ngày hẹn</label>
-                            <div class="col-9">
-                                <input type="date" class="form-control" id="appointment">
+                        <div class="col-10 d-flex flex-column gap-3 ps-3">
+                            <div class="d-flex justify-content-between">
+                                <div>Ngày hẹn:</div>
+                                <div class="fw-3 fs-5">{{ receipts.booking_date if receipts
+                                    else '---'}}
+                                </div>
                             </div>
-                        </div>
-
-                        <div class="row  mb-3">
-                            <label class="col-3 col-form-label" for="staff">Kỹ thuật viên</label>
-                            <div class="col-9">
-                                <input type="text" class="form-control" id="staff" placeholder="Nhân viên">
+                            <div class="d-flex justify-content-between">
+                                <div>Giờ bắt đầu:</div>
+                                <div class="fs-5">{{receipts.start_time if receipts else '---'}}</div>
                             </div>
-                        </div>
-
-                        <div class="row ">
-                            <label class="col-3 col-form-label" for="source">Nguồn khách</label>
-                            <div class="col-9">
-                                <select class="form-select" id="source">
-                                    <option value="" selected>Chọn nguồn khách</option>
-                                    <option value="1">Online</option>
-                                    <option value="2">On site</option>
-                                </select>
+                            <div class="d-flex justify-content-between">
+                                <div>Kỹ thuật viên:</div>
+                                <div class="fs-5">{{receipts.staff_name if receipts else '---'}}</div>
                             </div>
                         </div>
 
@@ -79,58 +80,55 @@
 
         </div>
 
-        <h4 class="fw-bold mt-3">Danh sách dịch vụ khách đã đặt</h4>
-        <div class="row g-2">
-            <div class="col-12 col-md-9">
-                <div class="card bg-main h-100 border-3">
+        <h4 class="fw-bold mt-3">Danh sách dịch vụ đã đặt</h4>
+        <div class="row g-2 me-2">
+            <div class="col-12 ">
+                <div class="card  h-100 border-3">
                     <div class="card-body ">
+                        {% if services_booking %}
                         <table class="table">
                             <tr>
                                 <th>STT</th>
                                 <th>Tên dịch vụ</th>
                                 <th>Thời gian</th>
                                 <th>Đơn giá</th>
-                                <th>Thành tiền</th>
+                                <th>Ghi chú</th>
+                                <th>Phản hồi</th>
                             </tr>
+                            {% for s in services_booking %}
                             <tr>
-                                <td>1</td>
-                                <td>Chăm sóc da mặt cơ bản</td>
-                                <td>60</td>
-                                <td>250000.00</td>
-                                <td>250000.00</td>
+                                <td>{{loop.index}}</td>
+                                <td>{{s.name}}</td>
+                                <td>{{s.duration}}</td>
+                                <td>{{"{:,.0f}".format(s.price)}} VNĐ</td>
+                                <td>
+                                    <input class="form-control border-0 " type="text" value="{{ s.note or ''}}" name="note"/>
+                                </td>
+                                <td>
+                                    <input class="form-control border-0" type="text" value="{{ s.feedback or ''}}" name="fb"/>
+                                </td>
                             </tr>
-                            <tr>
-                                <td>2</td>
-                                <td>Chăm sóc da mặt cơ bản</td>
-                                <td>60</td>
-                                <td>250000.00</td>
-                                <td>250000.00</td>
-                            </tr>
-
+                            {% endfor%}
                         </table>
-                        <div class="d-flex justify-content-between align-content-between">
-                            <h6>Tổng thời gian: 120 phút</h6>
-                            <h6>Tổng dịch vụ: 500000.00 </h6>
-                        </div>
+                        {%else%}
+                        <div class="text-center text-muted">Chưa có dịch vụ nào</div>
+                        {%endif%}
                     </div>
                 </div>
             </div>
 
-            <div class="col-12 col-md-3 ">
-                <div class="card bg-main h-100  border-3 p-3">
-                    <div class="row g-2 mb-3">
-                        <div class="fw-bold">Ghi chú</div>
-                        <input class="form-control" type="text" placeholder="Nhập ghi chú (nếu có)"/>
-                    </div>
-                    <div class="row g-2">
-                        <div class="fw-bold">Ưu đãi</div>
-                        <div class="d-flex gap-2">
-                            <input class="form-control" type="text" placeholder="Nhập mã giảm giá..."/>
-                            <button class="btn btn-accent text-nowrap" type="submit">Áp dụng</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<!--            <div  class="col-4 ">-->
+<!--                <div class="card  h-100  border-3 p-3 me-2">-->
+<!--                    <div class="row g-2 mb-3 ">-->
+<!--                        <div class="fw-bold">Phản hồi</div>-->
+<!--                        <form method="post" action="" class="d-flex justify-content-between gap-2">-->
+<!--                            <input class="form-control" type="text" placeholder="Nhập phản hồi khách hàng (nếu có)"-->
+<!--                                   name="fb"/>-->
+<!--                            <button class="btn btn-accent" type="submit">Lưu</button>-->
+<!--                        </form>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
 
         </div>
     </form>
