@@ -368,7 +368,27 @@ CREATE TABLE `phieudichvu` (
 
 LOCK TABLES `phieudichvu` WRITE;
 /*!40000 ALTER TABLE `phieudichvu` DISABLE KEYS */;
-INSERT INTO `phieudichvu` VALUES ('PDV01','2026-11-01 09:05:00','Da nhạy cảm, dùng sản phẩm dịu nhẹ','Nhân viên nhiệt tình, da mịn hơn','LD01','KH01','NV09'),('PDV02','2026-11-02 10:05:00','Tinh dầu oải hương','Rất thư giãn, sẽ quay lại','LD02','KH02','NV10'),('PDV03','2026-11-03 14:05:00','Tập trung vùng trán và cằm','Làm nhẹ tay, không bị sưng','LD03','KH03','NV11'),('PDV04','2026-11-04 15:35:00','Mỏi nhiều vùng vai trái','Đỡ mỏi hẳn sau buổi đầu','LD04','KH04','NV12'),('PDV05','2026-11-05 09:35:00','Không bấm huyệt mạnh','Dịch vụ tốt, không gian yên tĩnh','LD05','KH05','NV13'),('PDV06','2026-11-06 11:05:00','Đá nóng nhiệt độ vừa phải','Rất hài lòng','LD06','KH06','NV14'),('PDV07','2026-11-07 13:35:00','Khách lần đầu trải nghiệm','Da sáng rõ sau khi cấy','LD07','KH07','NV15'),('PDV08','2026-11-08 16:05:00','Dùng muối biển tẩy tế bào','Da mịn màng, thơm','LD08','KH08','NV16'),('PDV09','2026-11-09 10:35:00','Tập trung vùng dưới mắt','Kỹ thuật viên chuyên nghiệp','LD09','KH09','NV17'),('PDV10','2026-11-10 14:35:00','Xông hơi 25 phút','Nhẹ người, thoải mái','LD10','KH10','NV18'),('PDV11','2026-11-11 09:05:00','Ngâm nước ấm 40 độ','Dễ chịu, ngủ ngon hơn','LD11','KH11','NV19'),('PDV12','2026-11-12 15:05:00','Buổi thứ 2 trong liệu trình','Nhanh gọn, không đau','LD12','KH12','NV20'),('PDV13','2026-11-13 11:35:00','Khách thức khuya nhiều','Giảm quầng thâm rõ rệt','LD13','KH13','NV09'),('PDV14','2026-11-14 17:05:00','Kết hợp tinh dầu bạc hà','Rất sảng khoái','LD14','KH14','NV10'),('PDV15','2026-11-15 08:35:00','Da hay trang điểm','Da sạch thoáng hơn nhiều','LD15','KH15','NV11'),('PDV16','2026-11-18 10:15:00','Khách vãng lai','Dịch vụ ổn áp',NULL,'KH16','NV12'),('PDV17','2026-11-19 14:20:00','Khách vãng lai','Sẽ giới thiệu bạn bè',NULL,'KH17','NV13'),('PDV18','2026-11-20 16:10:00','Khách vãng lai','Nhân viên chu đáo',NULL,'KH18','NV14'),('PDV19','2026-11-21 11:00:00','Khách vãng lai','Rất hài lòng với chất lượng',NULL,'KH19','NV15'),('PDV20','2026-11-22 15:45:00','Khách vãng lai','Không gian sạch sẽ',NULL,'KH20','NV16');
+INSERT INTO `phieudichvu` VALUES
+('PDV01','2024-02-10 09:05:00','Da nhạy cảm, dùng sản phẩm dịu nhẹ','Nhân viên nhiệt tình, da mịn hơn','LD01','KH01','NV09'),
+('PDV02','2024-05-15 10:05:00','Tinh dầu oải hương','Rất thư giãn, sẽ quay lại','LD02','KH02','NV10'),
+('PDV03','2024-08-20 14:05:00','Tập trung vùng trán và cằm','Làm nhẹ tay, không bị sưng','LD03','KH03','NV11'),
+('PDV04','2024-11-12 15:35:00','Mỏi nhiều vùng vai trái','Đỡ mỏi hẳn sau buổi đầu','LD04','KH04','NV12'),
+('PDV05','2025-01-18 09:35:00','Không bấm huyệt mạnh','Dịch vụ tốt, không gian yên tĩnh','LD05','KH05','NV13'),
+('PDV06','2025-04-22 11:05:00','Đá nóng nhiệt độ vừa phải','Rất hài lòng','LD06','KH06','NV14'),
+('PDV07','2025-07-14 13:35:00','Khách lần đầu trải nghiệm','Da sáng rõ sau khi cấy','LD07','KH07','NV15'),
+('PDV08','2025-10-25 16:05:00','Dùng muối biển tẩy tế bào','Da mịn màng, thơm','LD08','KH08','NV16'),
+('PDV09','2026-01-09 10:35:00','Tập trung vùng dưới mắt','Kỹ thuật viên chuyên nghiệp','LD09','KH09','NV17'),
+('PDV10','2026-02-10 14:35:00','Xông hơi 25 phút','Nhẹ người, thoải mái','LD10','KH10','NV18'),
+('PDV11','2026-03-11 09:05:00','Ngâm nước ấm 40 độ','Dễ chịu, ngủ ngon hơn','LD11','KH11','NV19'),
+('PDV12','2026-04-12 15:05:00','Buổi thứ 2 trong liệu trình','Nhanh gọn, không đau','LD12','KH12','NV20'),
+('PDV13','2026-05-13 11:35:00','Khách thức khuya nhiều','Giảm quầng thâm rõ rệt','LD13','KH13','NV09'),
+('PDV14','2026-06-14 17:05:00','Kết hợp tinh dầu bạc hà','Rất sảng khoái','LD14','KH14','NV10'),
+('PDV15','2026-07-15 08:35:00','Da hay trang điểm','Da sạch thoáng hơn nhiều','LD15','KH15','NV11'),
+('PDV16','2026-08-18 10:15:00','Khách vãng lai','Dịch vụ ổn áp',NULL,'KH16','NV12'),
+('PDV17','2026-09-19 14:20:00','Khách vãng lai','Sẽ giới thiệu bạn bè',NULL,'KH17','NV13'),
+('PDV18','2026-10-20 16:10:00','Khách vãng lai','Nhân viên chu đáo',NULL,'KH18','NV14'),
+('PDV19','2026-11-21 11:00:00','Khách vãng lai','Rất hài lòng với chất lượng',NULL,'KH19','NV15'),
+('PDV20','2026-12-22 15:45:00','Khách vãng lai','Không gian sạch sẽ',NULL,'KH20','NV16');
 /*!40000 ALTER TABLE `phieudichvu` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;

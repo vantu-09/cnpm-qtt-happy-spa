@@ -1,5 +1,5 @@
 {% extends 'layout/base.html' %}
-{% block title %}Lập phiếu dịch vụ{% endblock %}
+{% block title %}Lập hóa đơn{% endblock %}
 
 {% block content %}
 <div class="container mb-2">
@@ -18,15 +18,15 @@
             <button class="btn btn-accent" type="submit">Tìm</button>
         </form>
 
-        <form method="post" class="d-flex justify-content-end gap-3  col-4">
+        <div class="d-flex justify-content-end gap-3  col-4">
             <div class="d-flex gap-2 me-3">
                 <a class="btn btn-brand fw-bold" href="/"><span class=" me-1">&#x23CE;</span>Quay lại</a>
-                <a class="btn btn-brand fw-bold" href="/invoice"><span class="me-1">&#x2795;</span>Tạo mới</a>
+                <a class="btn btn-brand fw-bold" href="/invoice">Xóa</a>
                 <button class="btn btn-brand fw-bold" type="submit" form="payment-form"><span
                         class="me-1">&#x2714;</span>Thanh toán</button>
 
             </div>
-        </form>
+        </div>
     </div>
     <div class="row g-3 p-2">
         <div class="col-12">
@@ -79,9 +79,8 @@
                         </div>
 
                         <div class="d-flex  col-6">
-                            <label class="me-2 col-4">Học và tên:</label>
-                            <div class="fw-bold me-5" name="customer_name">{{customer.user_name if customer else
-                                '---'}}
+                            <label class="me-2 col-4">Họ và tên:</label>
+                            <div class="fw-bold me-5" name="customer_name">{{customer.user_name if customer else '---'}}
                             </div>
                         </div>
                     </div>
@@ -165,15 +164,13 @@
                         </div>
                         <div class="row ">
                             <div class="d-flex ps-3 align-items-center col-6">
-                                <input class="form-check-input" type="radio" value="card" onchange="checkPayment()"
-                                       name="payment"/>
+                                <input class="form-check-input" type="radio" value="card" name="payment"/>
                                 <label class="form-check-label ms-2"><span>&#x1F4B3; </span>Thẻ ngân hàng (Bank
                                     Card)</label>
                             </div>
 
                             <div class="d-flex ps-3 align-items-center col-6">
-                                <input class="form-check-input" type="radio" value="wallet" onchange="checkPayment()"
-                                       name="payment"/>
+                                <input class="form-check-input" type="radio" value="wallet"  name="payment"/>
                                 <label class="form-check-label ms-2"><span>&#x1F45B; </span>Ví điện tử
                                     (E-wallet)</label>
                             </div>

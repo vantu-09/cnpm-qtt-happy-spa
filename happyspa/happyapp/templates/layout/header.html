@@ -17,9 +17,13 @@
                     <a class="nav-link text-white" href="/booking">Đặt lịch</a>
                 </li>
 
-                {% if  current_user.is_authenticated and current_user.has_role('Khách hàng') %}
+                {% if current_user.is_authenticated and current_user.has_role('Khách hàng') %}
                 <li class="nav-item">
-                    <a href="/cart">&#x1F552;<span class="text-light cart-counter">0</span></a>
+                    <a href="/schedule">&#x1F552;
+                        {% if pending_booking_count > 0 %}
+                        <span class="text-light cart-counter">{{ pending_booking_count }}</span>
+                        {% endif %}
+                    </a>
                 </li>
                 {% endif %}
 
@@ -33,7 +37,7 @@
                 </li>
                 {% endif %}
 
-                 {% if current_user.is_authenticated and current_user.has_role('Kỹ thuật viên') %}
+                {% if current_user.is_authenticated and current_user.has_role('Kỹ thuật viên') %}
                 <li class="nav-item">
                     <a class="nav-link text-white" href="/receipt_service">Lập phiếu dịch vụ</a>
                 </li>
@@ -48,7 +52,8 @@
 
             <a class="navbar-brand rounded-pill px-4 py-1 text-center brand-emblem my-2 my-lg-0 lh-1"
                href="/index">
-                <small class="d-block text-uppercase" style="font-size: 0.6rem; letter-spacing: 2px;">Spa &amp; Store</small>
+                <small class="d-block text-uppercase" style="font-size: 0.6rem; letter-spacing: 2px;">Spa &amp;
+                    Store</small>
                 <span class="fst-italic fw-semibold fs-5">Happy Spa</span>
             </a>
 
