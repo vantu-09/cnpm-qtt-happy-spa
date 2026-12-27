@@ -37,7 +37,7 @@
                         </div>
                         <div class="mb-3">
                             <label class="form-label" for="ma_ktv">Kỹ thuật viên</label>
-                            <select class="form-select" id="ma_ktv" name="ma_ktv" required>
+                            <select class="form-select" id="ma_ktv" name="ma_ktv">
                                 <option value="">-- Chọn kỹ thuật viên --</option>
                                 {% for emp in staff %}
                                 <option value="{{ emp.id }}">{{ emp.last_name }} {{ emp.first_name }}</option>
