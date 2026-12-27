@@ -13,6 +13,7 @@ from happyapp.utils import role_required
 from happyapp import app,utils
 from happyapp.models import Invoice
 
+
 #-----------------------Nguyên Văn Tú-------------#
 
 
@@ -401,7 +402,7 @@ def receipt_service():
                             success_msg = 'Lưu phản hồi thành công!'
                             services_booking = dao.get_services_by_booking(receipts.booking_id)
             else:
-                err_msg='khách hàng chưa đặt lịch!'
+                err_msg='Khách hàng chưa đặt lịch hoặc lịch đặt đã hoàn thành/hủy!'
         except ValueError as ex:
             err_msg=str(ex)
 
@@ -424,10 +425,13 @@ def invoice():
         try:
             customer = dao.get_receipt_data_by_customer(kw)
             if not customer:
-                err_msg = 'Không tìm thấy thông tin khách hàng!'
+                err_msg = 'Không có hóa đơn để thanh toán! (Khách hàng chưa đặt lịch hoặc đã thanh toán)'
             else:
                 status = dao.get_status_invoice(customer.booking_id)
-                raw_services = dao.get_invoice_data_by_customer(customer.id)
+                raw_services = dao.get_invoice_data_by_booking(customer.booking_id)
+                if not raw_services:
+                    err_msg = 'Khách hàng chưa có phiếu dịch vụ để thanh toán!'
+                    customer = None
                 for s in raw_services:
                     price = float(s.unit_price)
                     if price >= 1000000:
@@ -455,8 +459,8 @@ def invoice():
 
     if request.method == 'POST' and not err_msg:
         payment_method = request.form.get('payment')
-        if not customer and not services:
-            err_msg = 'Không có thông tin khách hàng hoặc dịch vụ để thanh toán!'
+        if not customer or not services:
+            err_msg = 'Không có hóa đơn thanh toán!'
         elif not payment_method:
             err_msg = 'Vui lòng chọn phương thức thanh toán!'
         else:
@@ -484,54 +488,20 @@ def invoice():
 
 
 
-@app.route('/cart')
+@app.route('/schedule')
 @role_required('Khách hàng')
-def cart():
-    return render_template('cart.html')
+def schedule():
+    schedules  = dao.load_customer_pending_bookings(current_user.id)
+    return render_template('schedule.html', schedules=schedules)
 
-@app.route('/api/carts', methods=['post'])
-def add_to_cart():
-    cart = session.get('cart')
-    if not cart:
-        cart = {}
-
-    id = str(request.json.get('id'))
-    if id in cart:
-        cart[id]["quantity"] += 1
-    else:
-        cart[id] = {
-            "id": id,
-            "name": request.json.get('name'),
-            "price": request.json.get('price'),
-            "quantity": 1
-        }
-
-    session['cart'] = cart
-
-    return utils.count_cart(cart)
-
-
-@app.route('/api/carts/<product_id>', methods=['put'])
-def update_cart(product_id):
-    cart = session.get('cart')
-
-    if cart and product_id in cart:
-        cart[product_id]['quantity'] = int(request.json.get('quantity', cart[product_id]['quantity']))
-
-        session['cart'] = cart
-
-    return utils.count_cart(cart)
-
-@app.route('/api/carts/<product_id>', methods=['delete'])
-def delete_cart(product_id):
-    cart = session.get('cart')
-
-    if cart and product_id in cart:
-        del cart[product_id]
-
-        session['cart'] = cart
-
-    return utils.count_cart(cart)
+@app.context_processor
+def common_response():
+    pending_booking_count = 0
+    if current_user.is_authenticated and current_user.has_role('Khách hàng'):
+        pending_booking_count = dao.count_customer_pending_bookings(current_user.id)
+    return {
+        'pending_booking_count': pending_booking_count
+    }
 
 # ------------------------Trần Anh Quốc--------------------#
 

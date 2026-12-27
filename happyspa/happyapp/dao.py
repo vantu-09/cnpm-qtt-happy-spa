@@ -506,21 +506,37 @@ def delete_customer(customer_id):
     db.session.commit()
 
 def get_receipt_data_by_customer(kw=None):
-    query  = ((db.session.query(User.id,func.concat(User.last_name, ' ', User.first_name).label('user_name'),
-                               User.phone_number,User.email,Booking.id.label('booking_id'), Booking.start_time,
-                               Booking.booking_date, Employee.id.label('staff_id'), func.concat(Employee.last_name , ' ' , Employee.first_name).label('staff_name'))
-              .join(Booking, Booking.customer_id==User.id))
-              .join(Employee, Booking.staff_id==Employee.id))
-
-    kw=kw.strip().lower()
-    if kw:
-        full_name = func.concat(User.last_name, ' ', User.first_name)
-        query = query.filter(or_(func.lower(User.first_name).collate('utf8mb3_bin').contains(kw),
-                                 func.lower(User.last_name).collate('utf8mb3_bin').contains(kw),
-                                 func.lower(full_name).collate('utf8mb3_bin').contains(kw),
-                                 User.phone_number.contains(kw)))
-    else:
+    if not kw or not kw.strip():
         raise ValueError('Vui lòng nhập thông tin khách hàng!')
+
+    kw = kw.strip().lower()
+    full_name = func.concat(User.last_name, ' ', User.first_name)
+
+    query = (db.session.query(
+        User.id,
+        full_name.label('user_name'),
+        User.phone_number,
+        User.email,
+        Booking.id.label('booking_id'),
+        Booking.start_time,
+        Booking.booking_date,
+        Employee.id.label('staff_id'),
+        func.concat(Employee.last_name, ' ', Employee.first_name).label('staff_name')
+    )
+    .join(Booking, Booking.customer_id == User.id)
+    .join(Employee, Booking.staff_id == Employee.id)
+    .outerjoin(Receipt, Receipt.booking_id == Booking.id)
+    .outerjoin(Invoice, Invoice.receipt_id == Receipt.id)
+    .filter(
+        Booking.status.notin_(['Đã hoàn thành', 'Đã hủy']),
+        Invoice.id.is_(None),
+        or_(
+            func.lower(User.first_name).collate('utf8mb3_bin').contains(kw),
+            func.lower(User.last_name).collate('utf8mb3_bin').contains(kw),
+            func.lower(full_name).collate('utf8mb3_bin').contains(kw),
+            User.phone_number.contains(kw)
+        )
+    ))
 
     return query.order_by(Booking.booking_date.desc(), Booking.start_time.desc()).first()
 
@@ -600,6 +616,9 @@ def update_booking_status(booking_id, new_status='Đã hoàn thành'):
     return booking
 
 def pay_invoice(booking_id, customer_id, staff_id, cashier_id, payment_method, total_discount, total_all, vat_rate=10.0):
+    if is_booking(booking_id):
+        raise ValueError('Không có hóa đơn để thanh toán! Hóa đơn này đã được thanh toán.')
+
     update_booking_status(booking_id, 'Đã hoàn thành')
     receipt = save_receipt_and_receipt_detail(booking_id, customer_id, staff_id)
     inv = save_invoice(receipt.id, cashier_id, payment_method, total_discount, total_all, vat_rate)
@@ -607,11 +626,39 @@ def pay_invoice(booking_id, customer_id, staff_id, cashier_id, payment_method, t
     db.session.commit()
     return inv.id
 
+def is_booking(booking_id):
+    if not booking_id:
+        return False
+
+    booking = Booking.query.get(booking_id)
+    if booking and booking.status == 'Đã hoàn thành':
+        return True
+
+    existing_invoice = (db.session.query(Invoice.id)
+                        .join(Receipt, Invoice.receipt_id == Receipt.id)
+                        .filter(Receipt.booking_id == booking_id)
+                        .first())
+    return existing_invoice
+
+
+
 def get_invoice_data_by_customer(customer_id):
     query = ((db.session.query(Services.id, Services.name, func.sum(ReceiptDetails.unit_price).label('unit_price'))
              .join(ReceiptDetails, ReceiptDetails.service_id == Services.id).group_by(Services.id))
              .join(Receipt, Receipt.id == ReceiptDetails.receipt_id).filter(Receipt.customer_id==customer_id))
     return query.all()
+
+def get_invoice_data_by_booking(booking_id):
+    return (db.session.query(
+                Services.id,
+                Services.name,
+                func.sum(ReceiptDetails.unit_price).label('unit_price')
+            )
+            .join(ReceiptDetails, ReceiptDetails.service_id == Services.id)
+            .join(Receipt, Receipt.id == ReceiptDetails.receipt_id)
+            .filter(Receipt.booking_id == booking_id)
+            .group_by(Services.id, Services.name)
+            .all())
 
 def get_status_invoice(booking_id):
     if not booking_id:
@@ -676,3 +723,21 @@ def stats_frequency_by_time(time, year=None):
     return (db.session.query(func.extract(time, Receipt.created_date), func.count(Receipt.id))
             .join(ReceiptDetails, ReceiptDetails.receipt_id==Receipt.id).filter(func.extract('year', Receipt.created_date)==year)
             .group_by(func.extract(time, Receipt.created_date)).all())
+
+def load_customer_pending_bookings(customer_id):
+    return (db.session.query(Booking, Services, Employee)
+            .join(BookingDetail, Booking.id == BookingDetail.booking_id)
+            .join(Services, BookingDetail.service_id == Services.id)
+            .outerjoin(Employee, Booking.staff_id == Employee.id)
+            .filter(
+                Booking.customer_id == customer_id,
+                Booking.status.in_(['Chờ xác nhận', 'Đã xác nhận'])
+            )
+            .order_by(Booking.booking_date.asc(), Booking.start_time.asc())
+            .all())
+
+def count_customer_pending_bookings(customer_id):
+    return Booking.query.filter(
+        Booking.customer_id == customer_id,
+        Booking.status.in_(['Chờ xác nhận', 'Đã xác nhận'])
+    ).count()
