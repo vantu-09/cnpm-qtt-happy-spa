@@ -537,8 +537,12 @@ def booking():
     selected_dv = request.args.get('ma_dv', '')
 
     if request.method == 'POST':
-        ho_ten = request.form.get('ho_ten')
-        sdt = request.form.get('sdt')
+        if current_user.is_authenticated and current_user.has_role('Khách hàng'):
+            ho_ten = f'{current_user.last_name} {current_user.first_name}'.strip()
+            sdt = current_user.phone_number
+        else:
+            ho_ten = request.form.get('ho_ten')
+            sdt = request.form.get('sdt')
         ngay_dat = request.form.get('ngay_dat')
         gio_dat  = request.form.get('gio_dat')
         ma_dv = request.form.get('ma_dv')
