@@ -1,5 +1,4 @@
 from datetime import time
-from idlelib.query import CustomRun
 
 from happyapp.models import User, Services, Employee, Booking, BookingDetail, UserRoleEnum
 
