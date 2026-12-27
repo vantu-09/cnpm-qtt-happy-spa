@@ -378,7 +378,7 @@ def stats():
                            frequency_service=frequency_service, frequency_times=frequency_times)
 
 @app.route('/receipt_service', methods=['GET', 'POST'])
-@role_required('Kỹ thuật viên')
+@role_required('Kỹ thuật viên', 'Quản lý')
 def receipt_service():
     err_msg = success_msg = receipts =None
     staffs = dao.load_staff()
@@ -410,7 +410,7 @@ def receipt_service():
                            staffs=staffs, services_booking=services_booking, success_msg=success_msg)
 
 @app.route('/invoice', methods=['GET', 'POST'])
-@role_required( 'Thu ngân')
+@role_required( 'Thu ngân', 'Quản lý')
 def invoice():
     err_msg = success_msg = customer =  None
     services=[]
