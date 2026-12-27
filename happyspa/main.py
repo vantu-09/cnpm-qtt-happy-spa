@@ -10,11 +10,11 @@ from flask_login import login_user, login_required, logout_user, current_user
 
 from happyapp import app as db_app, dao, login,db
 from happyapp.utils import role_required
-from happyapp import app,utils
-from happyapp.models import Invoice
+from happyapp import app
+from happyapp.models import Invoice, SystemConfig
 
 
-#-----------------------Nguyên Văn Tú-------------#
+
 
 
 @login.user_loader
@@ -346,7 +346,9 @@ def setting_service_price(service_id):
 
     target_url = url_for("setting", kw=kw) if kw else url_for("setting")
     return redirect(target_url + "#service-pricing")
-#------------------Võ Trọng Tú-------------------
+
+
+
 @app.route('/stats', methods = ['get'])
 @role_required("Quản lý")
 def stats():
@@ -432,16 +434,22 @@ def invoice():
                 if not raw_services:
                     err_msg = 'Khách hàng chưa có phiếu dịch vụ để thanh toán!'
                     customer = None
+
+                bill_tiers, booking_percent = dao.get_discount_rules()
+                vat_rate = dao.get_vat()
                 for s in raw_services:
                     price = float(s.unit_price)
-                    if price >= 1000000:
-                        discount = price * 0.1
-                    elif price >= 500000:
-                        discount = price * 0.05
-                    else:
-                        discount = 0
+                    discount_percent = 0
 
-                    vat = (price - discount) * 0.1
+                    for min_amount, percent in bill_tiers:
+                        if price >= min_amount:
+                            discount_percent = percent
+                            break
+                    if discount_percent == 0 and customer.booking_id:
+                        discount_percent = booking_percent
+
+                    discount = price * (discount_percent / 100)
+                    vat = (price - discount) * (vat_rate / 100)
                     total = price - discount + vat
                     total_discount += discount
                     total_all += total
@@ -503,7 +511,7 @@ def common_response():
         'pending_booking_count': pending_booking_count
     }
 
-# ------------------------Trần Anh Quốc--------------------#
+
 
 @app.route('/services')
 def services():
