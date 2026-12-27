@@ -1,3 +1,4 @@
+USE happyspa;
 -- MySQL dump 10.13  Distrib 8.0.46, for Win64 (x86_64)
 --
 -- Host: 127.0.0.1    Database: happyspa
@@ -30,7 +31,7 @@ CREATE TABLE `baocao` (
   PRIMARY KEY (`maBaoCao`),
   KEY `fk_baocao_maquantrivien` (`maQuanTriVien`),
   CONSTRAINT `fk_baocao_maquantrivien` FOREIGN KEY (`maQuanTriVien`) REFERENCES `nhanvien` (`maNhanVien`) ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -55,7 +56,7 @@ CREATE TABLE `baocaodoanhthu` (
   `doanhThu` decimal(15,2) NOT NULL,
   PRIMARY KEY (`maBaoCao`),
   CONSTRAINT `fk_baocaodoanhthu_mabaocao` FOREIGN KEY (`maBaoCao`) REFERENCES `baocao` (`maBaoCao`) ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -80,7 +81,7 @@ CREATE TABLE `baocaotansuatdichvu` (
   `thongKeTanSuatDichVu` text NOT NULL,
   PRIMARY KEY (`maBaoCao`),
   CONSTRAINT `fk_baocaotansuatdichvu_mabaocao` FOREIGN KEY (`maBaoCao`) REFERENCES `baocao` (`maBaoCao`) ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -107,7 +108,7 @@ CREATE TABLE `chitietlichdat` (
   KEY `fk_chitietlichdat_maDichVu` (`maDichVu`),
   CONSTRAINT `fk_chitietlichdat_maDat` FOREIGN KEY (`maDat`) REFERENCES `lichdat` (`maLichDat`) ON DELETE RESTRICT ON UPDATE CASCADE,
   CONSTRAINT `fk_chitietlichdat_maDichVu` FOREIGN KEY (`maDichVu`) REFERENCES `dichvu` (`maDichVu`) ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -135,7 +136,7 @@ CREATE TABLE `chitietphieudichvu` (
   KEY `fk_chitietphieudichvu_maDichVu` (`maDichVu`),
   CONSTRAINT `fk_chitietphieudichvu_maDichVu` FOREIGN KEY (`maDichVu`) REFERENCES `dichvu` (`maDichVu`) ON DELETE RESTRICT ON UPDATE CASCADE,
   CONSTRAINT `fk_chitietphieudichvu_maphieu` FOREIGN KEY (`maPhieu`) REFERENCES `phieudichvu` (`maPhieu`) ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -164,7 +165,7 @@ CREATE TABLE `dichvu` (
   `thoiLuong` int NOT NULL,
   `trangThai` tinyint NOT NULL DEFAULT '1',
   PRIMARY KEY (`maDichVu`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -194,7 +195,7 @@ CREATE TABLE `hethong` (
   PRIMARY KEY (`maHeThong`),
   UNIQUE KEY `maQuanLySpa_UNIQUE` (`maQuanLySpa`),
   CONSTRAINT `fk_hethong_maquanlyspa` FOREIGN KEY (`maQuanLySpa`) REFERENCES `nhanvien` (`maNhanVien`) ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -228,7 +229,7 @@ CREATE TABLE `hoadon` (
   KEY `fk_hoadon_mathungan` (`maThuNgan`),
   CONSTRAINT `fk_hoadon_maphieu` FOREIGN KEY (`maPhieu`) REFERENCES `phieudichvu` (`maPhieu`) ON DELETE RESTRICT ON UPDATE CASCADE,
   CONSTRAINT `fk_hoadon_mathungan` FOREIGN KEY (`maThuNgan`) REFERENCES `nhanvien` (`maNhanVien`) ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -249,7 +250,7 @@ DROP TABLE IF EXISTS `khachhang`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `khachhang` (
-  `maKhachHang` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `maKhachHang` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
   `ho` varchar(45) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL,
   `ten` varchar(45) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL,
   `soDienThoai` varchar(10) CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL,
@@ -259,7 +260,7 @@ CREATE TABLE `khachhang` (
   PRIMARY KEY (`maKhachHang`),
   UNIQUE KEY `soDienThoai_UNIQUE` (`soDienThoai`),
   UNIQUE KEY `email` (`email`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -294,7 +295,7 @@ CREATE TABLE `lichdat` (
   CONSTRAINT `fk_lichdat_kythuatvien` FOREIGN KEY (`maKyThuatVien`) REFERENCES `nhanvien` (`maNhanVien`) ON DELETE RESTRICT ON UPDATE CASCADE,
   CONSTRAINT `fk_lichdat_letan` FOREIGN KEY (`maLeTan`) REFERENCES `nhanvien` (`maNhanVien`) ON DELETE RESTRICT ON UPDATE CASCADE,
   CONSTRAINT `fk_lichdat_makhachang` FOREIGN KEY (`maKhachHang`) REFERENCES `khachhang` (`maKhachHang`) ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -315,16 +316,16 @@ DROP TABLE IF EXISTS `nhanvien`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `nhanvien` (
-  `maNhanVien` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `maNhanVien` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
   `chucVu` enum('Quản lý','Quản trị viên','Lễ tân','Thu ngân','Kỹ thuật viên') NOT NULL DEFAULT 'Kỹ thuật viên',
-  `ho` varchar(45) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
-  `ten` varchar(45) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
-  `soDienThoai` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `ho` varchar(45) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `ten` varchar(45) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `soDienThoai` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
   `matKhau` varchar(255) NOT NULL,
   `role_id` int DEFAULT NULL,
   PRIMARY KEY (`maNhanVien`),
   UNIQUE KEY `soDienThoai_UNIQUE` (`soDienThoai`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -359,7 +360,7 @@ CREATE TABLE `phieudichvu` (
   CONSTRAINT `fk_phieudichvu_madat` FOREIGN KEY (`maDat`) REFERENCES `lichdat` (`maLichDat`),
   CONSTRAINT `fk_phieudichvu_makhachhang` FOREIGN KEY (`maKhachHang`) REFERENCES `khachhang` (`maKhachHang`) ON DELETE RESTRICT ON UPDATE CASCADE,
   CONSTRAINT `fk_phieudichvu_makythuatvien` FOREIGN KEY (`maKyThuatVien`) REFERENCES `nhanvien` (`maNhanVien`) ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
