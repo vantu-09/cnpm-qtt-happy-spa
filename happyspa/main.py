@@ -378,7 +378,7 @@ def stats():
                            frequency_service=frequency_service, frequency_times=frequency_times)
 
 @app.route('/receipt_service', methods=['GET', 'POST'])
-@role_required('Kỹ thuật viên')
+@role_required('Kỹ thuật viên', 'Quản lý')
 def receipt_service():
     err_msg = success_msg = receipts =None
     staffs = dao.load_staff()
@@ -410,7 +410,7 @@ def receipt_service():
                            staffs=staffs, services_booking=services_booking, success_msg=success_msg)
 
 @app.route('/invoice', methods=['GET', 'POST'])
-@role_required( 'Thu ngân')
+@role_required( 'Thu ngân', 'Quản lý')
 def invoice():
     err_msg = success_msg = customer =  None
     services=[]
@@ -537,8 +537,12 @@ def booking():
     selected_dv = request.args.get('ma_dv', '')
 
     if request.method == 'POST':
-        ho_ten = request.form.get('ho_ten')
-        sdt = request.form.get('sdt')
+        if current_user.is_authenticated and current_user.has_role('Khách hàng'):
+            ho_ten = f'{current_user.last_name} {current_user.first_name}'.strip()
+            sdt = current_user.phone_number
+        else:
+            ho_ten = request.form.get('ho_ten')
+            sdt = request.form.get('sdt')
         ngay_dat = request.form.get('ngay_dat')
         gio_dat  = request.form.get('gio_dat')
         ma_dv = request.form.get('ma_dv')

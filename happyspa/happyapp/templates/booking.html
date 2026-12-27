@@ -17,6 +17,7 @@
                     {% endif %}
 
                     <form method="post" action="/booking">
+                        {%if not (current_user.is_authenticated and current_user.has_role('Khách hàng'))%}
                         <div class="mb-3">
                             <label class="form-label" for="ho_ten">Họ và tên</label>
                             <input type="text" class="form-control" id="ho_ten" name="ho_ten" required>
@@ -25,6 +26,7 @@
                             <label class="form-label" for="sdt">Số điện thoại</label>
                             <input type="text" class="form-control" id="sdt" name="sdt" maxlength="10" required>
                         </div>
+                        {%endif%}
                         <div class="mb-3">
                             <label class="form-label" for="ngay_dat">Ngày đặt lịch</label>
                             <input type="date" class="form-control" id="ngay_dat" name="ngay_dat" required>

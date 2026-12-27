@@ -37,13 +37,13 @@
                 </li>
                 {% endif %}
 
-                {% if current_user.is_authenticated and current_user.has_role('Kỹ thuật viên') %}
+                {% if current_user.is_authenticated and current_user.has_role('Kỹ thuật viên', 'Quản lý') %}
                 <li class="nav-item">
                     <a class="nav-link text-white" href="/receipt_service">Lập phiếu dịch vụ</a>
                 </li>
                 {% endif %}
 
-                {% if current_user.is_authenticated and current_user.has_role('Thu ngân') %}
+                {% if current_user.is_authenticated and current_user.has_role('Thu ngân', 'Quản lý') %}
                 <li class="nav-item">
                     <a class="nav-link text-white" href="/invoice">Lập hóa đơn</a>
                 </li>
