@@ -688,7 +688,7 @@ def stats_revenue_by_service(service_id, year=None):
     if service_id and service_id!='all':
         query = query.filter(Services.id==service_id)
 
-    return query.group_by(Services.id, Services.name).all()
+    return query.group_by(Services.id, Services.name).order_by(func.sum(ReceiptDetails.unit_price)).all()
 
 def stats_revenue_by_time(time, year=None):
     if not year:
@@ -696,7 +696,7 @@ def stats_revenue_by_time(time, year=None):
 
     return (db.session.query(func.extract(time, Receipt.created_date), func.sum(ReceiptDetails.unit_price))
             .join(ReceiptDetails, ReceiptDetails.receipt_id==Receipt.id).filter(func.extract('year', Receipt.created_date)==year)
-            .group_by(func.extract(time, Receipt.created_date)).all())
+            .group_by(func.extract(time, Receipt.created_date)).order_by(func.extract(time, Receipt.created_date)).all())
 
 def stats_frequency_by_service(service_id, year=None):
 
@@ -710,7 +710,7 @@ def stats_frequency_by_service(service_id, year=None):
     if service_id and service_id!='all':
         query = query.filter(Services.id==service_id)
 
-    return query.group_by(Services.id, Services.name).all()
+    return query.group_by(Services.id, Services.name).order_by(func.sum(ReceiptDetails.unit_price)).all()
 
 def stats_frequency_by_time(time, year=None):
     if not year:
@@ -718,7 +718,7 @@ def stats_frequency_by_time(time, year=None):
 
     return (db.session.query(func.extract(time, Receipt.created_date), func.count(Receipt.id))
             .join(ReceiptDetails, ReceiptDetails.receipt_id==Receipt.id).filter(func.extract('year', Receipt.created_date)==year)
-            .group_by(func.extract(time, Receipt.created_date)).all())
+            .group_by(func.extract(time, Receipt.created_date)).order_by(func.extract(time, Receipt.created_date)).all())
 
 def load_customer_pending_bookings(customer_id):
     return (db.session.query(Booking, Services, Employee)
