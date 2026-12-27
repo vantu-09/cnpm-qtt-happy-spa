@@ -81,10 +81,6 @@ def load_manage_services(kw=None, status=None):
     return query.order_by(Services.id.asc()).all()
 
 
-# def get_service_by_id(service_id):
-#     return Services.query.get(service_id)
-
-
 def add_service(service_id, name, description, price, duration, status=1):
     service_id = service_id.strip().upper()
     if Services.query.get(service_id):
@@ -199,7 +195,7 @@ def update_service_price(service_id, new_price):
     db.session.commit()
     return s
 
-#===========================================
+
 
 def load_services(kw=None, tags=None, page=1):
     query = Services.query.filter(Services.status.__eq__(1))
@@ -741,3 +737,43 @@ def count_customer_pending_bookings(customer_id):
         Booking.customer_id == customer_id,
         Booking.status.in_(['Chờ xác nhận', 'Đã xác nhận'])
     ).count()
+
+def get_vat():
+    vat = db.session.query(SystemConfig.vat_rate).scalar()
+    return float(vat)
+
+import re
+
+def get_discount_rules():
+    policy = db.session.query(SystemConfig.discount_policy).scalar() or ""
+    bill_tiers = []
+    booking_percent = 0
+
+    for part in policy.split(';'):
+        p = part.strip().lower()
+
+
+        pct = re.search(r'(\d+(?:[.,]\d+)?)\s*%', p)
+        if not pct:
+            continue
+        percent = float(pct.group(1).replace(',', '.'))
+
+        tr = re.search(r'(\d+(?:[.,]\d+)?)\s*(?:tr|triệu)', p)
+        k= re.search(r'(\d+(?:[.,]\d+)?)\s*(?:k|nghìn|ngàn)', p)
+        d = re.search(r'(\d{1,3}(?:[.,]\d{3})+|\d+)\s*(?:đ|vnd|vnđ|VNĐ)', p)
+
+        if tr:
+            amount = float(tr.group(1).replace(',', '.')) * 1000000
+            bill_tiers.append((amount, percent))
+        elif k:
+            amount = float(k.group(1).replace(',', '.')) * 1000
+            bill_tiers.append((amount, percent))
+        elif d:
+            amount = float(d.group(1).replace('.', '').replace(',', ''))
+            bill_tiers.append((amount, percent))
+        elif 'đặt lịch' in p:
+            booking_percent = percent
+
+    bill_tiers.sort(reverse=True)
+    return bill_tiers, booking_percent
+

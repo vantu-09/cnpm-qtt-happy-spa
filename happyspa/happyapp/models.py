@@ -40,7 +40,7 @@ class User(BaseModel, UserMixin):
     email = Column('email', String(100), nullable=False, unique=True)
     role_id = Column(Integer,nullable=False)
 
-    # user_role = Column(Enum(UserRoleEnum), default=UserRoleEnum.KHACHHANG)
+
 
     @property
     def name(self):
