@@ -264,7 +264,7 @@ def create_customer_user(full_name, phone, email=None):
 
     ma_kh = next_customer_id()
     if not email:
-        email = f'{phone}@happyspa.vn'
+        email = f'{phone}@gmail.com'
 
     u = User(
         id=ma_kh,
@@ -446,7 +446,7 @@ def add_customer(ho, ten, phone, email=None):
         raise ValueError('Số điện thoại này đã tồn tại!')
 
     if not email or not email.strip():
-        email = f'{phone}@happyspa.vn'
+        email = f'{phone}@gmail.com'
     else:
         email = email.strip()
 
