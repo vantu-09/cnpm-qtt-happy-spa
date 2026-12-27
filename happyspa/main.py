@@ -29,7 +29,16 @@ def login_view():
 @app.route("/")
 @app.route("/index")
 def index():
-    return render_template("index.html")
+    kw = request.args.get("kw")
+    if kw:
+        ds_dich_vu = dao.load_services(kw=kw, page=1)[:3]
+    else:
+        ds_dich_vu = dao.load_all_services()[:3]
+    return render_template("index.html",
+                           products = ds_dich_vu,
+                           service_images = dao.SERVICE_IMAGES,
+                           default_image = dao.DEFAULT_SERVICE_IMAGE,
+                           pages=0)
 
 @app.route("/login", methods=["POST"])
 def login_process():

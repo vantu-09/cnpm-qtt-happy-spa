@@ -234,26 +234,26 @@ def get_service_by_id(service_id):
 DEFAULT_SERVICE_IMAGE = 'https://placehold.co/800x500/c98f76/ffffff?text=Happy+Spa'
 
 SERVICE_IMAGES = {
-    'DV01': '/static/images/dv01.jpg',
-    'DV02': '/static/images/dv02.jpg',
-    'DV03': '/static/images/dv03.jpg',
-    'DV04': '/static/images/dv04.jpg',
-    'DV05': '/static/images/dv05.jpg',
-    'DV06': '/static/images/dv06.jpg',
-    'DV07': '/static/images/dv07.jpg',
-    'DV08': '/static/images/dv08.jpg',
-    'DV09': '/static/images/dv09.jpg',
-    'DV10': '/static/images/dv10.jpg',
-    'DV11': '/static/images/dv11.jpg',
-    'DV12': '/static/images/dv12.jpg',
-    'DV13': '/static/images/dv13.jpg',
-    'DV14': '/static/images/dv14.jpg',
-    'DV15': '/static/images/dv15.jpg',
-    'DV16': '/static/images/dv16.jpg',
-    'DV17': '/static/images/dv17.jpg',
-    'DV18': '/static/images/dv18.jpg',
-    'DV19': '/static/images/dv19.jpg',
-    'DV20': '/static/images/dv20.jpg',
+    'DV01': 'https://res.cloudinary.com/xalupvvp/image/upload/v1798366648/DV01.jpg',
+    'DV02': 'https://res.cloudinary.com/xalupvvp/image/upload/v1798366649/DV02.jpg',
+    'DV03': 'https://res.cloudinary.com/xalupvvp/image/upload/v1798366648/DV03.jpg',
+    'DV04': 'https://res.cloudinary.com/xalupvvp/image/upload/v1798366649/DV04.jpg',
+    'DV05': 'https://res.cloudinary.com/xalupvvp/image/upload/v1798366648/DV05.jpg',
+    'DV06': 'https://res.cloudinary.com/xalupvvp/image/upload/v1798366649/DV06.jpg',
+    'DV07': 'https://res.cloudinary.com/xalupvvp/image/upload/v1798366649/DV07.jpg',
+    'DV08': 'https://res.cloudinary.com/xalupvvp/image/upload/v1798366650/DV08.jpg',
+    'DV09': 'https://res.cloudinary.com/xalupvvp/image/upload/v1798366650/DV09.jpg',
+    'DV10': 'https://res.cloudinary.com/xalupvvp/image/upload/v1798366650/DV10.jpg',
+    'DV11': 'https://res.cloudinary.com/xalupvvp/image/upload/v1798366650/DV11.jpg',
+    'DV12': 'https://res.cloudinary.com/xalupvvp/image/upload/v1798366650/DV12.jpg',
+    'DV13': 'https://res.cloudinary.com/xalupvvp/image/upload/v1798366651/DV13.jpg',
+    'DV14': 'https://res.cloudinary.com/xalupvvp/image/upload/v1798366652/DV14.jpg',
+    'DV15': 'https://res.cloudinary.com/xalupvvp/image/upload/v1798366652/DV15.jpg',
+    'DV16': 'https://res.cloudinary.com/xalupvvp/image/upload/v1798366653/DV16.jpg',
+    'DV17': 'https://res.cloudinary.com/xalupvvp/image/upload/v1798366655/DV17.jpg',
+    'DV18': 'https://res.cloudinary.com/xalupvvp/image/upload/v1798366655/DV18.jpg',
+    'DV19': 'https://res.cloudinary.com/xalupvvp/image/upload/v1798366655/DV19.jpg',
+    'DV20': 'https://res.cloudinary.com/xalupvvp/image/upload/v1798366655/DV20.jpg',
 }
 
 def create_customer_user(full_name, phone, email=None):
@@ -264,7 +264,7 @@ def create_customer_user(full_name, phone, email=None):
 
     ma_kh = next_customer_id()
     if not email:
-        email = f'{phone}@happyspa.vn'
+        email = f'{phone}@gmail.com'
 
     u = User(
         id=ma_kh,
@@ -446,7 +446,7 @@ def add_customer(ho, ten, phone, email=None):
         raise ValueError('Số điện thoại này đã tồn tại!')
 
     if not email or not email.strip():
-        email = f'{phone}@happyspa.vn'
+        email = f'{phone}@gmail.com'
     else:
         email = email.strip()
 
