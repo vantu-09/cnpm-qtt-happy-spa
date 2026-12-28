@@ -1,20 +1,17 @@
 import traceback
 from decimal import Decimal, InvalidOperation
 from datetime import datetime
-from flask import request, redirect,session,flash, url_for
+from flask import request, redirect, session, flash, url_for
 from flask import Flask, render_template
 from sqlalchemy.exc import SQLAlchemyError
 import math
 
 from flask_login import login_user, login_required, logout_user, current_user
 
-from happyapp import app as db_app, dao, login,db
+from happyapp import app as db_app, dao, login, db
 from happyapp.utils import role_required
 from happyapp import app
 from happyapp.models import Invoice, SystemConfig
-
-
-
 
 
 @login.user_loader
@@ -25,6 +22,7 @@ def load_user(account_token):
 @app.route("/login", methods=["GET"])
 def login_view():
     return render_template("login.html")
+
 
 @app.route("/")
 @app.route("/index")
@@ -39,6 +37,7 @@ def index():
                            service_images=dao.SERVICE_IMAGES,
                            default_image=dao.DEFAULT_SERVICE_IMAGE,
                            pages=0)
+
 
 @app.route("/login", methods=["POST"])
 def login_process():
@@ -56,11 +55,13 @@ def login_process():
 
     return render_template("login.html", err_msg="Số điện thoại hoặc mật khẩu không đúng!")
 
+
 @app.route("/logout")
 @login_required
 def logout_view():
     logout_user()
     return redirect("/index")
+
 
 @app.route("/manage")
 @role_required("Quản lý", "Quản trị viên")
@@ -195,6 +196,8 @@ def manage_open(service_id):
     except SQLAlchemyError:
         flash("Mất kết nối cơ sở dữ liệu. Vui lòng thử lại sau.", "danger")
     return redirect(url_for("manage"))
+
+
 def render_setting_page(kw="", errors=None, form_data=None):
     db_error = None
     config = None
@@ -357,13 +360,12 @@ def setting_service_price(service_id):
     return redirect(target_url + "#service-pricing")
 
 
-
-@app.route('/stats', methods = ['get'])
+@app.route('/stats', methods=['get'])
 @role_required("Quản lý")
 def stats():
-    err_msg=None
-    revenue_times = revenue_service= frequency_service= frequency_times=[]
-    services=dao.load_all_services()
+    err_msg = None
+    revenue_times = revenue_service = frequency_service = frequency_times = []
+    services = dao.load_all_services()
 
     if request.args:
         stats_type = request.args.get('stats_type')
@@ -384,49 +386,51 @@ def stats():
             else:
                 frequency_times = dao.stats_frequency_by_time(time, year)
 
-    return render_template("stats.html", services=services,err_msg=err_msg,
-                           revenue_service=revenue_service,revenue_times=revenue_times,
+    return render_template("stats.html", services=services, err_msg=err_msg,
+                           revenue_service=revenue_service, revenue_times=revenue_times,
                            frequency_service=frequency_service, frequency_times=frequency_times)
+
 
 @app.route('/receipt_service', methods=['GET', 'POST'])
 @role_required('Kỹ thuật viên', 'Quản lý')
 def receipt_service():
-    err_msg = success_msg = receipts =None
+    err_msg = success_msg = receipts = None
     staffs = dao.load_staff()
-    services_booking=[]
+    services_booking = []
     fb = request.form.get('fb')
     note = request.form.get('note')
 
     if request.args:
-        kw=(request.args.get('kw' , '')).strip()
+        kw = (request.args.get('kw', '')).strip()
         try:
-            receipts=dao.get_receipt_data_by_customer(kw)
+            receipts = dao.get_receipt_data_by_customer(kw)
             if receipts and receipts.booking_id:
                 services_booking = dao.get_services_by_booking(receipts.booking_id)
                 if request.method == 'POST' and services_booking:
                     if dao.update_note_feedback_and_create_receipt(receipt_id=services_booking[0].receipt_id,
-                                                                    note=note,
-                                                                    fb=fb,
-                                                                    booking_id=receipts.booking_id,
-                                                                    customer_id=receipts.id,
-                                                                    staff_id=receipts.staff_id):
-                            success_msg = 'Lưu phản hồi thành công!'
-                            services_booking = dao.get_services_by_booking(receipts.booking_id)
+                                                                   note=note,
+                                                                   fb=fb,
+                                                                   booking_id=receipts.booking_id,
+                                                                   customer_id=receipts.id,
+                                                                   staff_id=receipts.staff_id):
+                        success_msg = 'Lưu phản hồi thành công!'
+                        services_booking = dao.get_services_by_booking(receipts.booking_id)
             else:
-                err_msg='Khách hàng chưa đặt lịch hoặc lịch đặt đã hoàn thành/hủy!'
+                err_msg = 'Khách hàng chưa đặt lịch hoặc lịch đặt đã hoàn thành/hủy!'
         except ValueError as ex:
-            err_msg=str(ex)
+            err_msg = str(ex)
 
     return render_template("receipt_service.html", err_msg=err_msg, receipts=receipts,
                            staffs=staffs, services_booking=services_booking, success_msg=success_msg)
 
+
 @app.route('/invoice', methods=['GET', 'POST'])
-@role_required( 'Thu ngân', 'Quản lý')
+@role_required('Thu ngân', 'Quản lý')
 def invoice():
-    err_msg = success_msg = customer =  None
-    services=[]
+    err_msg = success_msg = customer = None
+    services = []
     invoice_id = dao.generate_id(Invoice)
-    total_all =0
+    total_all = 0
     total_discount = 0
     date_now = datetime.now().date()
     kw = (request.args.get('kw'))
@@ -491,7 +495,7 @@ def invoice():
                                          total_all=total_all)
                 invoice_id = inv_id
                 status = dao.get_status_invoice(customer.booking_id)
-                success_msg='Lưu hóa đơn thành công'
+                success_msg = 'Lưu hóa đơn thành công'
             except ValueError as ex:
                 db.session.rollback()
                 err_msg = str(ex)
@@ -499,17 +503,17 @@ def invoice():
                 db.session.rollback()
                 err_msg = 'Lưu hóa đơn thất bại: ' + str(ex)
 
-    return render_template('invoice.html', date_now=date_now,  err_msg=err_msg,
+    return render_template('invoice.html', date_now=date_now, err_msg=err_msg,
                            customer=customer, services=services, total_all=total_all, status=status,
-                           success_msg=success_msg,invoice_id=invoice_id)
-
+                           success_msg=success_msg, invoice_id=invoice_id)
 
 
 @app.route('/schedule')
 @role_required('Khách hàng')
 def schedule():
-    schedules  = dao.load_customer_pending_bookings(current_user.id)
+    schedules = dao.load_customer_pending_bookings(current_user.id)
     return render_template('schedule.html', schedules=schedules)
+
 
 @app.context_processor
 def common_response():
@@ -519,7 +523,6 @@ def common_response():
     return {
         'pending_booking_count': pending_booking_count
     }
-
 
 
 @app.route('/services')
@@ -539,13 +542,15 @@ def services():
                            pages=pages,
                            page=page)
 
+
 @app.route('/services/<service_id>')
 def service_detail(service_id):
     s = dao.get_service_by_id(service_id)
     if not s:
         return redirect('/services')
-    image_url=dao.SERVICE_IMAGES.get(s.id, dao.DEFAULT_SERVICE_IMAGE)
-    return render_template('detail_service.html',s=s, image_url=image_url)
+    image_url = dao.SERVICE_IMAGES.get(s.id, dao.DEFAULT_SERVICE_IMAGE)
+    return render_template('detail_service.html', s=s, image_url=image_url)
+
 
 @app.route('/booking', methods=['GET', 'POST'])
 def booking():
@@ -557,11 +562,13 @@ def booking():
         if current_user.is_authenticated and current_user.has_role('Khách hàng'):
             ho_ten = f'{current_user.last_name} {current_user.first_name}'.strip()
             sdt = current_user.phone_number
+            email = current_user.email
         else:
             ho_ten = request.form.get('ho_ten')
             sdt = request.form.get('sdt')
+            email = request.form.get('email') or None
         ngay_dat = request.form.get('ngay_dat')
-        gio_dat  = request.form.get('gio_dat')
+        gio_dat = request.form.get('gio_dat')
         ma_dv = request.form.get('ma_dv')
         ma_ktv = request.form.get('ma_ktv') or None
         selected_dv = ma_dv
@@ -572,7 +579,8 @@ def booking():
                                      ngay_dat=ngay_dat,
                                      gio_dat=gio_dat,
                                      ma_dv=ma_dv,
-                                     ma_ktv=ma_ktv)
+                                     ma_ktv=ma_ktv,
+                                     email=email)
             msg = 'Đặt lịch thành công!'
         except Exception as ex:
             db.session.rollback()
@@ -586,6 +594,7 @@ def booking():
                            selected_dv=selected_dv,
                            err_msg=err_msg,
                            msg=msg)
+
 
 @app.route('/bookings', methods=['GET', 'POST'])
 @role_required('Quản lý', 'Lễ tân')
@@ -618,6 +627,7 @@ def bookings():
                            err_msg=err_msg,
                            msg=msg)
 
+
 @app.route('/bookings/confirm/<booking_id>', methods=['POST'])
 @role_required('Quản lý', 'Lễ Tân')
 def confirm_booking(booking_id):
@@ -638,11 +648,12 @@ def confirm_booking(booking_id):
                            err_msg=err_msg,
                            msg=msg)
 
+
 @app.route('/bookings/cancel/<booking_id>')
 @role_required('Quản lý', 'Lễ Tân')
 def cancel_booking(booking_id):
     err_msg = None
-    msg= None
+    msg = None
 
     try:
         dao.cancel_booking(booking_id)
@@ -656,6 +667,7 @@ def cancel_booking(booking_id):
                            bookings=dao.load_booking(),
                            err_msg=err_msg,
                            msg=msg)
+
 
 @app.route('/customers', methods=['GET', 'POST'])
 @role_required('Quản lý', 'Lễ tân')
@@ -693,6 +705,7 @@ def customers():
                            err_msg=err_msg,
                            msg=msg)
 
+
 @app.route('/customers/delete/<customer_id>')
 @role_required('Quản lý', 'Lễ tân')
 def delete_customer(customer_id):
@@ -712,6 +725,7 @@ def delete_customer(customer_id):
                            kw=None,
                            err_msg=err_msg,
                            msg=msg)
+
 
 if __name__ == '__main__':
     with app.app_context():

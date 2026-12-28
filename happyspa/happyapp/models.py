@@ -37,7 +37,7 @@ class User(BaseModel, UserMixin):
     first_name = Column('ten', String(45), nullable=False)
     phone_number = Column('soDienThoai', String(10), nullable=False, unique=True)
     password = Column('matKhau', String(255), nullable=False)
-    email = Column('email', String(100), nullable=False, unique=True)
+    email = Column('email', String(100), nullable=True, unique=True)
     role_id = Column(Integer,nullable=False)
 
 
