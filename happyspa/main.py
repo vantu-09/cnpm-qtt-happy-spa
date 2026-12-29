@@ -361,7 +361,7 @@ def setting_service_price(service_id):
 
 
 @app.route('/stats', methods=['get'])
-@role_required("Quản lý")
+@role_required("Quản lý", "Quản trị viên")
 def stats():
     err_msg = None
     revenue_times = revenue_service = frequency_service = frequency_times = []
