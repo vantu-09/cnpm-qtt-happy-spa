@@ -285,15 +285,15 @@ def add_booking_customer(ho_ten, sdt, ngay_dat, gio_dat, ma_dv, ma_ktv=None, ema
         gio_dat = gio_dat + ':00'
     if gio_dat < '08:00:00' or gio_dat > '20:00:00':
         raise ValueError('Spa chỉ mở cửa từ 08:00 đến 20:00!')
-
+    maxk = int(get_limited_customer())
     if ma_ktv:
         daily_count = Booking.query.filter(
             Booking.staff_id.__eq__(ma_ktv),
             Booking.booking_date.__eq__(ngay_dat),
             Booking.status != 'Đã hủy'
         ).count()
-        if daily_count >= 5:
-            raise ValueError('Kỹ thuật viên này đã đủ tối đa 5 khách trong ngày!')
+        if daily_count >= maxk:
+            raise ValueError(f'Kỹ thuật viên này đã đủ tối đa {maxk} khách trong ngày!')
 
         existing = Booking.query.filter(
             Booking.staff_id.__eq__(ma_ktv),
@@ -343,11 +343,11 @@ def load_booking(booking_date=None):
 
     return query.order_by(Booking.booking_date.desc(), Booking.start_time.asc()).all()
 
-
 def get_limited_customer():
-    b = SystemConfig.query.get(SystemConfig.max_customers_per_staff)
-    return b
-
+    config = SystemConfig.query.first()
+    if config and config.max_customers_per_staff is not None:
+        return int(config.max_customers_per_staff)
+    return 0
 
 def add_booking(full_name, phone, service_id, staff_id, booking_date, start_time):
     if len(start_time) == 5:
