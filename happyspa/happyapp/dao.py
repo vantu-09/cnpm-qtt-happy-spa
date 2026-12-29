@@ -1,20 +1,11 @@
-from datetime import time
-from idlelib.query import CustomRun
-
-from happyapp.models import User, Services, Employee, Booking, BookingDetail, UserRoleEnum
-
-from flask_login import login_user
-from datetime import time, datetime
-
-from happyapp.models import User, Services, Employee, Booking, BookingDetail, Receipt, ReceiptDetails, User, \
+from happyapp.models import  UserRoleEnum
+from datetime import  datetime
+from happyapp.models import  Services, Employee, Booking, BookingDetail, Receipt, ReceiptDetails, User, \
     SystemConfig, Invoice
-
 from happyapp import app, db
-import hashlib
 from sqlalchemy import func, or_
-import cloudinary.uploader
-from flask_login import current_user
 import re
+
 
 
 def authenticate(username, password):
@@ -704,13 +695,12 @@ def get_status_invoice(booking_id):
 
 def stats_revenue_by_service(service_id, year=None):
     query = (db.session.query(Services.id, Services.name, func.sum(ReceiptDetails.unit_price))
-             .join(ReceiptDetails, ReceiptDetails.service_id == Services.id).group_by(Services.id))
+             .join(ReceiptDetails, ReceiptDetails.service_id == Services.id)
+             .join(Receipt, ReceiptDetails.receipt_id == Receipt.id))
 
     if year:
-        query = (
-            query.join(Receipt, ReceiptDetails.receipt_id == Receipt.id)
-            .filter(func.extract('year', Receipt.created_date) == year)
-        )
+        query = (query.filter(func.extract('year', Receipt.created_date) == year))
+
 
     if service_id and service_id != 'all':
         query = query.filter(Services.id == service_id)
@@ -718,18 +708,22 @@ def stats_revenue_by_service(service_id, year=None):
     return query.group_by(Services.id, Services.name).order_by(func.sum(ReceiptDetails.unit_price)).all()
 
 
-def stats_revenue_by_time(time, year=None):
+def stats_revenue_by_time(time, year=None, service_id=None):
     if not year:
         year = datetime.now().year
 
-    return (db.session.query(func.extract(time, Receipt.created_date), func.sum(ReceiptDetails.unit_price))
-            .join(ReceiptDetails, ReceiptDetails.receipt_id == Receipt.id).filter(
-        func.extract('year', Receipt.created_date) == year)
-            .group_by(func.extract(time, Receipt.created_date)).order_by(
-        func.extract(time, Receipt.created_date)).all())
+    query = (db.session.query(func.extract(time, Receipt.created_date),func.sum(ReceiptDetails.unit_price))
+    .join(ReceiptDetails, ReceiptDetails.receipt_id == Receipt.id)
+    .filter(func.extract('year', Receipt.created_date) == year))
+
+    if service_id and service_id != 'all':
+        query = query.filter(ReceiptDetails.service_id == service_id)
+
+    return (query.group_by(func.extract(time, Receipt.created_date))
+            .order_by(func.extract(time, Receipt.created_date)).all())
 
 
-def stats_frequency_by_service(service_id, year=None):
+def stats_frequency_by_service(service_id ,year=None):
     query = (db.session.query(Services.id, Services.name, func.count(Receipt.id))
              .join(ReceiptDetails, ReceiptDetails.service_id == Services.id)
              .join(Receipt, ReceiptDetails.receipt_id == Receipt.id))
@@ -743,15 +737,22 @@ def stats_frequency_by_service(service_id, year=None):
     return query.group_by(Services.id, Services.name).order_by(func.sum(ReceiptDetails.unit_price)).all()
 
 
-def stats_frequency_by_time(time, year=None):
+def stats_frequency_by_time(time, year=None, service_id=None):
     if not year:
         year = datetime.now().year
 
-    return (db.session.query(func.extract(time, Receipt.created_date), func.count(Receipt.id))
-            .join(ReceiptDetails, ReceiptDetails.receipt_id == Receipt.id).filter(
-        func.extract('year', Receipt.created_date) == year)
-            .group_by(func.extract(time, Receipt.created_date)).order_by(
-        func.extract(time, Receipt.created_date)).all())
+    query = (db.session.query(
+        func.extract(time, Receipt.created_date),
+        func.count(Receipt.id)
+    )
+    .join(ReceiptDetails, ReceiptDetails.receipt_id == Receipt.id)
+    .filter(func.extract('year', Receipt.created_date) == year))
+
+    if service_id and service_id != 'all':
+        query = query.filter(ReceiptDetails.service_id == service_id)
+
+    return (query.group_by(func.extract(time, Receipt.created_date))
+            .order_by(func.extract(time, Receipt.created_date)).all())
 
 
 def load_customer_pending_bookings(customer_id):
@@ -778,38 +779,6 @@ def get_vat():
     vat = db.session.query(SystemConfig.vat_rate).scalar()
     return float(vat)
 
-
-import re
-
-
-def get_discount_rules():
-    policy = db.session.query(SystemConfig.discount_policy).scalar() or ""
-    bill_tiers = []
-    booking_percent = 0
-
-    for part in policy.split(';'):
-        p = part.strip().lower()
-
-        pct = re.search(r'(\d+(?:[.,]\d+)?)\s*%', p)
-        if not pct:
-            continue
-        percent = float(pct.group(1).replace(',', '.'))
-
-        tr = re.search(r'(\d+(?:[.,]\d+)?)\s*(?:tr|triệu)', p)
-        k = re.search(r'(\d+(?:[.,]\d+)?)\s*(?:k|nghìn|ngàn)', p)
-        d = re.search(r'(\d{1,3}(?:[.,]\d{3})+|\d+)\s*(?:đ|vnd|vnđ|VNĐ)', p)
-
-        if tr:
-            amount = float(tr.group(1).replace(',', '.')) * 1000000
-            bill_tiers.append((amount, percent))
-        elif k:
-            amount = float(k.group(1).replace(',', '.')) * 1000
-            bill_tiers.append((amount, percent))
-        elif d:
-            amount = float(d.group(1).replace('.', '').replace(',', ''))
-            bill_tiers.append((amount, percent))
-        elif 'đặt lịch' in p:
-            booking_percent = percent
-
-    bill_tiers.sort(reverse=True)
-    return bill_tiers, booking_percent
+def get_discount():
+    policy = db.session.query(SystemConfig.discount_policy).scalar()
+    return float(policy)

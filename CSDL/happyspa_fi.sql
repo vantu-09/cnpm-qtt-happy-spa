@@ -204,7 +204,7 @@ CREATE TABLE `hethong` (
 
 LOCK TABLES `hethong` WRITE;
 /*!40000 ALTER TABLE `hethong` DISABLE KEYS */;
-INSERT INTO `hethong` VALUES ('HT01','Happy Spa & Clinic',8.00,15,'Giảm 10% cho hóa đơn từ 1.000.000đ; Giảm 5% cho khách đặt lịch trước.','NV01');
+INSERT INTO `hethong` VALUES ('HT01','Happy Spa & Clinic',8.00,15,500000,'NV01');
 /*!40000 ALTER TABLE `hethong` ENABLE KEYS */;
 UNLOCK TABLES;
 

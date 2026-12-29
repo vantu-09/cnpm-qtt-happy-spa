@@ -1,17 +1,17 @@
-import traceback
+
 from decimal import Decimal, InvalidOperation
 from datetime import datetime
-from flask import request, redirect, session, flash, url_for
-from flask import Flask, render_template
+from flask import request, redirect,  flash, url_for
+from flask import  render_template
 from sqlalchemy.exc import SQLAlchemyError
 import math
 
 from flask_login import login_user, login_required, logout_user, current_user
 
-from happyapp import app as db_app, dao, login, db
+from happyapp import  dao, login, db
 from happyapp.utils import role_required
 from happyapp import app
-from happyapp.models import Invoice, SystemConfig
+from happyapp.models import Invoice
 
 
 @login.user_loader
@@ -376,15 +376,15 @@ def stats():
         if not service_id and not time:
             err_msg = 'Vui lòng chọn điền kiện thống kê!'
         elif stats_type == 'revenue':
-            if service_id:
+            if time:
+                revenue_times = dao.stats_revenue_by_time(time, year, service_id)
+            else:
                 revenue_service = dao.stats_revenue_by_service(service_id, year)
-            else:
-                revenue_times = dao.stats_revenue_by_time(time, year)
         else:
-            if service_id:
-                frequency_service = dao.stats_frequency_by_service(service_id, year)
+            if time:
+                frequency_times = dao.stats_frequency_by_time(time, year, service_id)
             else:
-                frequency_times = dao.stats_frequency_by_time(time, year)
+                frequency_service = dao.stats_frequency_by_service(service_id, year)
 
     return render_template("stats.html", services=services, err_msg=err_msg,
                            revenue_service=revenue_service, revenue_times=revenue_times,
@@ -448,20 +448,13 @@ def invoice():
                     err_msg = 'Khách hàng chưa có phiếu dịch vụ để thanh toán!'
                     customer = None
 
-                bill_tiers, booking_percent = dao.get_discount_rules()
+                min_price = dao.get_discount()
                 vat_rate = dao.get_vat()
+                discount=0
                 for s in raw_services:
                     price = float(s.unit_price)
-                    discount_percent = 0
-
-                    for min_amount, percent in bill_tiers:
-                        if price >= min_amount:
-                            discount_percent = percent
-                            break
-                    if discount_percent == 0 and customer.booking_id:
-                        discount_percent = booking_percent
-
-                    discount = price * (discount_percent / 100)
+                    if price > min_price:
+                        discount = price * 0.05
                     vat = (price - discount) * (vat_rate / 100)
                     total = price - discount + vat
                     total_discount += discount
