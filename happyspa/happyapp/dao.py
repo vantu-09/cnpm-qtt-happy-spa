@@ -344,6 +344,11 @@ def load_booking(booking_date=None):
     return query.order_by(Booking.booking_date.desc(), Booking.start_time.asc()).all()
 
 
+def get_limited_customer():
+    b = SystemConfig.query.get(SystemConfig.max_customers_per_staff)
+    return b
+
+
 def add_booking(full_name, phone, service_id, staff_id, booking_date, start_time):
     if len(start_time) == 5:
         start_time = start_time + ':00'
@@ -356,8 +361,9 @@ def add_booking(full_name, phone, service_id, staff_id, booking_date, start_time
         Booking.booking_date.__eq__(booking_date),
         Booking.status != 'Đã hủy'
     ).count()
-    if daily_count >= 5:
-        raise ValueError('Nhân viên này đã đủ tối đa 5 khách trong ngày!')
+    maxk = int(get_limited_customer())
+    if daily_count >= maxk:
+        raise ValueError(f'Nhân viên này đã đủ tối đa {maxk} khách trong ngày!')
 
     existing = Booking.query.filter(
         Booking.staff_id.__eq__(staff_id),
@@ -393,6 +399,7 @@ def add_booking(full_name, phone, service_id, staff_id, booking_date, start_time
 
 def confirm_booking(booking_id, staff_id):
     b = Booking.query.get(booking_id)
+
     if not b:
         raise ValueError('Không tìm thấy lịch đặt!')
     if not staff_id:
@@ -404,8 +411,9 @@ def confirm_booking(booking_id, staff_id):
         Booking.status != 'Đã hủy',
         Booking.id != booking_id
     ).count()
-    if daily_count >= 5:
-        raise ValueError('Nhân viên này đã đạt tối đa 5 khách trên ngày')
+    maxk = int(get_limited_customer())
+    if daily_count >= maxk:
+        raise ValueError(f'Nhân viên này đã đạt tối đa {maxk} khách trên ngày')
 
     existing = Booking.query.filter(
         Booking.staff_id.__eq__(staff_id),
