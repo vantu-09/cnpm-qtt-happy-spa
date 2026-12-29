@@ -9,7 +9,7 @@ from urllib.parse import quote_plus
 app = Flask(__name__)
 app.secret_key = 'JKHGIUGYUF(*&^&*^*YTTDYFJHGH*T^&T*T&GHKJHJGH'
 password = quote_plus("abc0321@")
-app.config["SQLALCHEMY_DATABASE_URI"] = f"mysql+pymysql://root:{password}@localhost/happyspa?charset=utf8mb4"
+app.config["SQLALCHEMY_DATABASE_URI"] = f"mysql+pymysql://root:root@localhost/happyspa?charset=utf8mb4"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = True
 app.config['PAGE_SIZE'] = 4
 
